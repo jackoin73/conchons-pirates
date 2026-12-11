@@ -84,15 +84,24 @@ Touche 5 fois de suite le titre **COCHONS PIRATES** dans le menu (il tremble à 
 | `DEJANTE` | Active ou coupe le contenu déjanté (gore, joints, mode GAB). Seul moyen de l'activer sur CrazyGames |
 | `RAZ` | Remet le profil à zéro |
 
-## Version tout public et pubs (CrazyGames)
+## Langues
 
-Le jeu est prêt à être publié sur CrazyGames. Le guide complet est dans [CRAZYGAMES.md](CRAZYGAMES.md).
+Le jeu existe en **français** et en **anglais** (titre anglais : *Pirate Pigs*). La langue suit celle du navigateur (français si le navigateur est en français, anglais sinon) et se change dans les réglages. La traduction est dans `i18n.js` : tout texte affiché passe par `T()`.
+
+## Premier lancement
+
+Un petit tutoriel guide la première partie : diriger, tirer, couler les navires. À la fin de chaque partie, le jeu affiche le prochain objet de la boutique à débloquer et combien il manque.
+
+## Portails, pubs et dons
+
+Le jeu est prêt pour CrazyGames, Poki, GameDistribution et itch.io. Les guides sont dans [CRAZYGAMES.md](CRAZYGAMES.md) et [PORTAILS.md](PORTAILS.md).
 
 - **Contenu déjanté** : le gore, les joints et le mode GAB (avec les Catapénis) sont regroupés derrière un seul réglage, « 🔞 Contenu déjanté ». Il est activé par défaut sur GitHub Pages. Sur CrazyGames, le jeu démarre en version tout public (PEGI 12) et ce réglage n'apparaît qu'après le code `DEJANTE`.
-- **Pubs récompensées** (uniquement sur CrazyGames, toujours au choix) : continuer la partie après un naufrage (une fois par partie, ou en payant des doublons), doubler le butin de fin de partie, doubler le coffre du jour.
+- **Pubs récompensées** (uniquement sur les portails à pub, toujours au choix) : continuer la partie après un naufrage (une fois par partie, ou en payant des doublons), doubler le butin de fin de partie, doubler le coffre du jour.
 - **Pub entre deux parties** quand on appuie sur Rejouer, au plus une toutes les 3 minutes.
-- Le SDK CrazyGames est chargé par `index.html` et géré par `portal.js`. Ailleurs, il ne fait rien.
-- `tools/build-crazygames.sh` crée le zip à envoyer, `tools/covers.js` les couvertures et `tools/video.js` les vidéos de présentation.
+- `portal.js` gère les SDK de CrazyGames, Poki et GameDistribution. Sur GitHub Pages, aucun ne fait rien.
+- `sh tools/build.sh crazygames|poki|gd|itch` crée le zip de chaque portail. `tools/covers.js` fait les couvertures et `tools/video.js` les vidéos de présentation.
+- **Dons** : un bouton « ❤️ Soutenir le jeu » apparaît dans le menu de la version GitHub dès qu'un lien est mis dans `DONATE_URL` (`portal.js`). Jamais sur les portails.
 
 ## Google Play
 
@@ -100,4 +109,4 @@ Mis de côté pour le moment. Le guide [GOOGLE_PLAY.md](GOOGLE_PLAY.md) reste di
 
 ## Technique
 
-HTML5 Canvas + JavaScript pur, aucune dépendance (à part le SDK CrazyGames, facultatif) : sons et musique sont synthétisés avec la Web Audio API. `game.js` contient le moteur, `meta.js` la progression (profil, boutique, succès, contrats, codes), `gab.js` le mode GAB, `portal.js` le SDK CrazyGames et les pubs. Fonctionne hors-ligne une fois chargé (service worker) et s'installe comme une appli (manifest PWA).
+HTML5 Canvas + JavaScript pur, aucune dépendance (à part le SDK CrazyGames, facultatif) : sons et musique sont synthétisés avec la Web Audio API. `game.js` contient le moteur, `meta.js` la progression (profil, boutique, succès, contrats, codes), `gab.js` le mode GAB, `portal.js` les portails et les pubs, `i18n.js` la traduction anglaise. Fonctionne hors-ligne une fois chargé (service worker) et s'installe comme une appli (manifest PWA).

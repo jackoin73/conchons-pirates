@@ -3,11 +3,11 @@ const out = process.argv[2];
 (async () => {
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const [name, w, h] of [['cover-landscape-1920x1080', 1920, 1080], ['cover-portrait-800x1200', 800, 1200], ['cover-square-800x800', 800, 800]]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: h } });
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: 'en-US' });
     await ctx.route('**/crazygames-sdk-v3.js', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
     const p = await ctx.newPage();
     await p.goto('http://localhost:8099/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('cp_sound', 'false'); localStorage.setItem('cp_wild', 'false'); localStorage.setItem('cp_music', 'false'); }); await p.reload(); await p.waitForTimeout(500);
-    await p.evaluate(() => { profile.name = ''; startGame(); drawMinimap = () => {}; drawOffscreenArrows = () => {}; });
+    await p.evaluate(() => { profile.name = ''; profile.tutoDone = true; startGame(); drawMinimap = () => {}; drawOffscreenArrows = () => {}; });
     await p.waitForTimeout(2500);
     await p.evaluate(() => {
       const g = window.__game, P = g.player;
@@ -26,7 +26,7 @@ const out = process.argv[2];
         font-size: ${Math.round(Math.min(w, h) * 0.16)}px; line-height: 0.95; color: #ffd166; -webkit-text-stroke: ${Math.round(Math.min(w, h) * 0.012)}px #1a1a1a;
         text-shadow: 0 ${Math.round(Math.min(w, h) * 0.012)}px 0 #1a1a1a; transform: rotate(-3deg); }
       #coverTitle span { display: block; color: #ff6b9a; }` });
-    await p.evaluate(() => { const d = document.createElement('div'); d.id = 'coverTitle'; d.innerHTML = 'COCHONS<span>PIRATES</span>'; document.body.appendChild(d); });
+    await p.evaluate(() => { const d = document.createElement('div'); d.id = 'coverTitle'; d.innerHTML = 'PIRATE<span>PIGS</span>'; document.body.appendChild(d); });
     await p.waitForTimeout(200);
     await p.screenshot({ path: `${out}/${name}.png` });
     await ctx.close();

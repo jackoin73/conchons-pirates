@@ -19,10 +19,11 @@
 <canvas id="game"></canvas>
 
 <div id="hud" class="hidden">
+  <div id="tuto" class="hidden"></div>
   <div id="topbar">
     <div class="bar"><div id="hpfill"></div><span id="hptext">Coque</span></div>
     <div class="bar rum"><div id="drunkfill"></div><span>Ivresse</span></div>
-    <div class="bar weed"><div id="highfill"></div><span>Planage</span></div>
+    <div class="bar weed wildonly"><div id="highfill"></div><span>Planage</span></div>
     <div id="info"><span id="wave">Vague 1</span> · <span id="score">0</span> pts · 🪙 <span id="coinsRun">0</span> <span id="combo"></span></div>
   </div>
   <div id="bossbar" class="hidden"><span id="bossname">Boss</span><div><div id="bossfill"></div></div></div>
@@ -57,6 +58,7 @@
         <button id="settingsBtn"><span>⚙️</span>Réglages</button>
         <button id="helpBtn"><span>❓</span>Aide</button>
       </div>
+      <a id="donateBtn" class="donate hidden" target="_blank" rel="noopener">❤️ Soutenir le jeu</a>
       <div id="cheatBox" class="hidden"><input id="cheatInput" placeholder="Code secret" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cheatOk">OK</button></div>
     </div>
     <div class="mcol side">
@@ -106,6 +108,7 @@
       <label class="opt wildonly"><span>🩸 Gore</span><input type="checkbox" id="optGore" checked></label>
       <label class="opt"><span>🍺 Mode bourré permanent</span><input type="checkbox" id="optDrunk"></label>
       <label class="opt wildonly"><span>🌿 Mode planant permanent</span><input type="checkbox" id="optHigh"></label>
+      <label class="opt"><span>🌐 Langue</span><select id="optLang"><option value="fr">Français</option><option value="en">English</option></select></label>
       <label class="opt" id="optWildRow"><span>🔞 Contenu déjanté (gore, joints, mode GAB)</span><input type="checkbox" id="optWild"></label>
     </div>
   </div>
@@ -176,6 +179,7 @@
 <div id="announce"></div>
 <div id="rotate">Tourne ton téléphone en mode paysage pour mieux voir les cochons 🐷↻</div>
 
+<script src="i18n.js"></script>
 <script src="portal.js"></script>
 <script src="meta.js"></script>
 <script src="gab.js"></script>

@@ -301,3 +301,15 @@ body.inad::after { content: ''; position: fixed; inset: 0; z-index: 9999; backgr
 #adOffers button { width: auto; margin: 0; padding: 8px 10px; font-size: 14px; line-height: 1.2; min-height: 0; }
 #adOffers .adbtn, #daily .adbtn { background: #9be564 !important; color: #1a1a1a !important; }
 #adOffers .coinbtn { background: #ffd166 !important; color: #1a1a1a !important; }
+#optLang { font: inherit; font-size: 15px; padding: 4px 8px; border: 2px solid #1a1a1a; border-radius: 8px; background: #fff8e7; }
+/* tutoriel */
+.tuto { position: fixed; z-index: 30; pointer-events: none; font-weight: 900; font-size: 20px; color: #fff; padding: 8px 14px; border-radius: 12px;
+  background: rgba(20, 20, 20, 0.75); border: 3px solid #ffd166; animation: tutoPulse 1s ease-in-out infinite; white-space: nowrap; }
+.tuto.left { left: 6%; top: 50%; }
+.tuto.fire { right: max(150px, 18vw); bottom: 60px; }
+.tuto.top { left: 50%; top: 22%; transform: translateX(-50%); animation: none; }
+@keyframes tutoPulse { 50% { transform: scale(1.08); } }
+.tuto.hidden { display: none; }
+.goal { color: #7b2cbf; font-weight: bold; }
+.donate { display: block; text-align: center; margin-top: 8px; color: #d62828; font-weight: bold; text-decoration: none; }
+.donate.hidden { display: none; }

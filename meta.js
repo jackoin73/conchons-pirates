@@ -322,7 +322,7 @@ function nextToast() {
 }
 
 function refreshWallet() {
-  for (const el of document.querySelectorAll('.wallet')) el.textContent = '🪙 ' + profile.coins.toLocaleString('fr-FR') + ' doublons';
+  for (const el of document.querySelectorAll('.wallet')) el.textContent = '🪙 ' + profile.coins.toLocaleString(LOCALE) + ' doublons';
   const lv = document.getElementById('levelInfo');
   if (lv) {
     lv.querySelector('b').textContent = 'Niv. ' + profile.level + ' · ' + rankName(profile.level);
@@ -354,7 +354,7 @@ function renderShop() {
       const btn = document.createElement('button');
       if (maxed) { btn.textContent = 'MAX'; btn.disabled = true; }
       else {
-        btn.textContent = cost.toLocaleString('fr-FR') + ' 🪙';
+        btn.textContent = cost.toLocaleString(LOCALE) + ' 🪙';
         btn.className = profile.coins >= cost ? 'buy' : 'buy no';
         btn.onclick = () => {
           if (profile.coins < cost) { toast('🪙', 'Pas assez de doublons', 'Coule des navires et trouve des trésors !'); return; }
@@ -385,7 +385,7 @@ function renderShop() {
     else if (owned) { btn.textContent = 'Équiper'; btn.onclick = () => { profile.equip[shopTab] = id; saveProfile(); renderShop(); }; }
     else {
       const [amt, cur] = it.cost;
-      btn.textContent = amt.toLocaleString('fr-FR') + ' 🪙';
+      btn.textContent = amt.toLocaleString(LOCALE) + ' 🪙';
       const can = profile.coins >= amt;
       btn.className = can ? 'buy' : 'buy no';
       btn.onclick = () => {

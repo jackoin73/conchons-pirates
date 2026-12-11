@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const [,, out, vw, vh, ow, oh, name] = process.argv;
 (async () => {
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
-  const ctx = await b.newContext({ viewport: { width: +vw, height: +vh }, recordVideo: { dir: '/tmp/t/vid', size: { width: +ow, height: +oh } } });
+  const ctx = await b.newContext({ viewport: { width: +vw, height: +vh }, locale: 'en-US', recordVideo: { dir: '/tmp/t/vid', size: { width: +ow, height: +oh } } });
   await ctx.route('**/crazygames-sdk-v3.js', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
   const p = await ctx.newPage();
   await p.goto('http://localhost:8099/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('cp_sound', 'false'); localStorage.setItem('cp_wild', 'false'); }); await p.reload(); await p.waitForTimeout(300);
@@ -13,10 +13,10 @@ const [,, out, vw, vh, ow, oh, name] = process.argv;
     #coverTitle span { display: block; color: #ff6b9a; } body { cursor: none; }` });
   const t0 = Date.now();
   await p.evaluate(() => {
-    document.body.classList.add('intro'); profile.name = ''; startGame(); drawMinimap = () => {}; drawOffscreenArrows = () => {};
+    document.body.classList.add('intro'); profile.name = ''; profile.tutoDone = true; startGame(); drawMinimap = () => {}; drawOffscreenArrows = () => {};
     const g = window.__game;
     ZOOM = Math.min(W, H) / 330;
-    const d = document.createElement('div'); d.id = 'coverTitle'; d.innerHTML = 'COCHONS<span>PIRATES</span>'; document.body.appendChild(d);
+    const d = document.createElement('div'); d.id = 'coverTitle'; d.innerHTML = 'PIRATE<span>PIGS</span>'; document.body.appendChild(d);
     window.__frames = 0; const cnt = () => { window.__frames++; requestAnimationFrame(cnt); }; requestAnimationFrame(cnt);
     setInterval(() => {
       const P = g.player; if (!P) return;

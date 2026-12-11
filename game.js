@@ -356,6 +356,7 @@ function startGame() {
   game.paidCoins = 0; game.paidXp = 0; game.continued = false; game.doubled = false; game.lastEarned = 0;
   const sw = save.get('startWave', 0);
   if (sw) { game.wave = sw; game.waveReady = true; save.set('startWave', 0); }
+  game.tuto = profile.tutoDone ? null : { step: 0, t: 0, moved: 0, fired: false };
   profile.stats.games++; saveProfile();
   game.islands = makeIslands();
   game.player = makeShip('player', WORLD / 2, WORLD / 2, 0);
@@ -2353,7 +2354,22 @@ function drawMenuBackground() {
 // ---------- HUD ----------
 const hud = { hp: $('hpfill'), hpt: $('hptext'), drunk: $('drunkfill'), wave: $('wave'), score: $('score'), combo: $('combo'), rum: $('rumCount'), ammo: $('ammo'), high: $('highfill'), joints: $('weedCount'), coins: $('coinsRun'), rage: $('ragefill'), mega: $('megaBtn'), bossbar: $('bossbar'), bossname: $('bossname'), bossfill: $('bossfill') };
 let hudT = 0;
+// ---------- Tutoriel du premier lancement ----------
+function updateTuto(dt) {
+  const tu = game.tuto, el = $('tuto');
+  if (!tu) { el.classList.add('hidden'); return; }
+  tu.t += dt;
+  const k = input.keys, steering = input.jActive || k.ArrowLeft || k.ArrowRight || k.ArrowUp || k.KeyA || k.KeyD || k.KeyW || k.KeyQ || k.KeyZ;
+  if (steering) tu.moved += dt;
+  if (input.fire) tu.fired = true;
+  let txt = '', cls = '';
+  if (tu.step === 0) { txt = '👈 Glisse ici pour diriger'; cls = 'left'; if (tu.moved > 0.8 || tu.t > 9) { tu.step = 1; tu.t = 0; } }
+  else if (tu.step === 1) { txt = 'Tire avec FEU 👉'; cls = 'fire'; if (tu.fired || tu.t > 9) { tu.step = 2; tu.t = 0; } }
+  else if (tu.step === 2) { txt = 'Coule les navires ennemis !'; cls = 'top'; if (tu.t > 3) { game.tuto = null; profile.tutoDone = true; saveProfile(); } }
+  el.textContent = txt; el.className = 'tuto ' + cls;
+}
 function updateHud(dt) {
+  updateTuto(dt);
   hudT -= dt; if (hudT > 0) return; hudT = 0.1;
   const p = game.player; if (!p) return;
   hud.hp.style.width = (Math.max(0, p.hp) / p.maxHp * 100).toFixed(1) + '%';
@@ -2404,10 +2420,19 @@ function gameOver() {
   saveProfile();
   checkProfileAchievements();
   const stat = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
-  $('overText').innerHTML = (profile.name ? `<div class="full">Capitaine ${profile.name.replace(/[&<>"']/g, '')}${game.gab ? ' ⚡' : ''}</div>` : '') + stat(game.score.toLocaleString('fr-FR'), 'points') + stat(game.wave, 'vague') + stat(game.kills, 'navires coulés')
-    + stat('+' + earned.toLocaleString('fr-FR') + ' 🪙', 'doublons') + stat('+' + xp, 'XP')
+  $('overText').innerHTML = (profile.name ? `<div class="full">Capitaine ${profile.name.replace(/[&<>"']/g, '')}${game.gab ? ' ⚡' : ''}</div>` : '') + stat(game.score.toLocaleString(LOCALE), 'points') + stat(game.wave, 'vague') + stat(game.kills, 'navires coulés')
+    + stat('+' + earned.toLocaleString(LOCALE) + ' 🪙', 'doublons') + stat('+' + xp, 'XP')
     + (profile.level > lvlBefore ? '<div class="full" style="color:#2a9d8f">⭐ NIVEAU ' + profile.level + ' : ' + rankName(profile.level) + ' !</div>' : '')
-    + (record ? '<div class="full" style="color:#d62828">🏆 NOUVEAU RECORD !</div>' : `<div class="full">Record : ${best.toLocaleString('fr-FR')}</div>`);
+    + (record ? '<div class="full" style="color:#d62828">🏆 NOUVEAU RECORD !</div>' : `<div class="full">Record : ${best.toLocaleString(LOCALE)}</div>`);
+  // objectif suivant : le prochain objet à débloquer, pour donner envie de rejouer
+  const goals = [];
+  for (const tab of ['ship', 'pig', 'map']) for (const id in COSMETICS[tab]) { const it = COSMETICS[tab][id]; if (it.cost && !profile.owned[tab].includes(id)) goals.push([it.cost[0], it.name]); }
+  goals.sort((a, b) => a[0] - b[0]);
+  const g0 = goals.find(g => g[0] > profile.coins);
+  if (goals.length && goals[0][0] <= profile.coins) $('overText').innerHTML += `<div class="full goal">🛒 ${T('Tu peux débloquer')} ${T(goals[0][1])}${LANG === 'fr' ? ' !' : '!'}</div>`;
+  else if (g0) $('overText').innerHTML += `<div class="full goal">🎯 ${T('Encore')} ${(g0[0] - profile.coins).toLocaleString(LOCALE)} 🪙 ${T('pour débloquer')} ${T(g0[1])}</div>`;
+  if (record) Ads.happy();
+  $('tuto').className = 'hidden';
   showOnly('over');
   renderAdOffers();
 }
@@ -2435,15 +2460,15 @@ function renderAdOffers() {
   if (P && P.dead && !game.continued) {
     if (Ads.available()) add('📺 Pub : <b>continuer la partie</b>', 'adbtn', () => Ads.rewarded(doContinue, adFail));
     const cost = continueCost();
-    add('🪙 Continuer pour <b>' + cost.toLocaleString('fr-FR') + '</b>', 'coinbtn', () => {
+    add('🪙 Continuer pour <b>' + cost.toLocaleString(LOCALE) + '</b>', 'coinbtn', () => {
       if (profile.coins < cost) { toast('🪙', 'Pas assez de doublons', ''); return; }
       profile.coins -= cost; saveProfile(); refreshWallet(); doContinue();
     }, profile.coins < cost);
   }
   if (!game.doubled && game.lastEarned > 0 && Ads.available()) {
-    add('📺 Pub : <b>doubler le butin (+' + game.lastEarned.toLocaleString('fr-FR') + ' 🪙)</b>', 'adbtn', () => Ads.rewarded(() => {
+    add('📺 Pub : <b>doubler le butin (+' + game.lastEarned.toLocaleString(LOCALE) + ' 🪙)</b>', 'adbtn', () => Ads.rewarded(() => {
       game.doubled = true; profile.coins += game.lastEarned; saveProfile(); refreshWallet();
-      toast('💰', 'Butin doublé !', '+' + game.lastEarned.toLocaleString('fr-FR') + ' 🪙');
+      toast('💰', 'Butin doublé !', '+' + game.lastEarned.toLocaleString(LOCALE) + ' 🪙');
       renderAdOffers();
     }, adFail));
   }
@@ -2571,3 +2596,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !PORTAL) {
 
 // Accès pour les tests
 window.__game = game;
+$('optLang').value = LANG;
+if (DONATE_URL && !PORTAL) { $('donateBtn').href = DONATE_URL; $('donateBtn').classList.remove('hidden'); }
+$('optLang').onchange = e => setLang(e.target.value);

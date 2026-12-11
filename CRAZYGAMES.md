@@ -12,16 +12,17 @@ Le jeu est prêt pour CrazyGames : SDK v3 intégré, pubs récompensées, versio
   - La récompense n'est donnée que si la pub va jusqu'au bout (`adFinished`). Le son est coupé pendant la pub.
 - **Pub entre deux parties** (midgame) quand on appuie sur Rejouer, mais jamais juste après une offre « continuer ». CrazyGames limite lui-même la fréquence à une toutes les 3 minutes.
 - **Version tout public** sur CrazyGames : pas de gore, pas de joints et pas de mode GAB (donc pas de Catapénis). Le code secret `DEJANTE` (taper 5 fois le titre) réactive tout. Sur GitHub Pages, rien ne change : le contenu déjanté reste activé par défaut.
-- **Première visite** sur CrazyGames : le joueur atterrit directement en jeu, comme demandé pour la Full Launch.
+- **Première visite** sur CrazyGames : le joueur atterrit directement en jeu, comme demandé pour la Full Launch, avec un petit tutoriel (diriger, tirer, couler).
+- **Langue** : anglais par défaut, français si le navigateur est en français. Réglable dans les réglages.
 - `user-select: none`, son coupable dans les réglages, pas de service worker sur le portail.
 
 ## Fichiers à envoyer
 
-Ils sont dans le dossier du projet `crazygames/`. Pour les refaire : `sh tools/build-crazygames.sh` (zip), `node tools/covers.js <dossier>` (images) et `node tools/video.js` (vidéos), avec le serveur local lancé.
+Ils sont dans le dossier du projet `crazygames/`. Pour les refaire : `sh tools/build.sh crazygames` (zip), `node tools/covers.js <dossier>` (images) et `node tools/video.js` (vidéos), avec le serveur local lancé. Les visuels sont en anglais, avec le titre **Pirate Pigs**.
 
 | Fichier | Usage |
 |---|---|
-| `cochons-pirates-crazygames.zip` | le jeu (environ 100 Ko) |
+| `cochons-pirates-crazygames.zip` | le jeu (environ 120 Ko) |
 | `cover-landscape-1920x1080.png` | couverture 16:9 |
 | `cover-portrait-800x1200.png` | couverture 2:3 |
 | `cover-square-800x800.png` | couverture carrée |
@@ -40,7 +41,7 @@ Ils sont dans le dossier du projet `crazygames/`. Pour les refaire : `sh tools/b
 
 ### Fiche du jeu (à coller)
 
-**Titre** : Cochons Pirates
+**Titre** : Pirate Pigs (le jeu s'affiche en anglais, ou en français si le navigateur du joueur est en français)
 
 **Description (EN)** : Command a pirate ship and fire broadsides of flying pigs at enemy fleets! Sink ships, defeat giant bosses like the Kraken and Mamie Truie, dig up treasure, and use rum to heal at the cost of a wobbly view. Earn doubloons to buy ships, pig skins, maps and permanent upgrades, complete daily missions and unlock 33 achievements.
 
@@ -50,8 +51,7 @@ Ils sont dans le dossier du projet `crazygames/`. Pour les refaire : `sh tools/b
 
 ## Pour gagner plus ensuite
 
-- **Traduire le jeu en anglais**. CrazyGames est surtout anglophone, et un jeu uniquement en français perd une grosse partie du public. C'est le chantier qui compte le plus.
 - **Classement et sauvegarde liés au compte CrazyGames** (modules User et Data du SDK). C'est requis pour la Full Launch quand le jeu a une progression.
-- **Autres portails** (Poki, GameDistribution) avec le même principe : un SDK et des pubs récompensées.
+- **Autres portails** : voir [PORTAILS.md](PORTAILS.md) pour Poki, GameDistribution et itch.io.
 
 Les règles officielles sont sur [docs.crazygames.com](https://docs.crazygames.com/requirements/intro/).
