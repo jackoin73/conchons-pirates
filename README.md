@@ -57,6 +57,7 @@ Si tu t'appelles **gab** (majuscules ou pas), tu passes en **MODE GAB** :
 - Toi : coque ×3, dégâts ×2,5, rechargement 2× plus rapide, +30 % de vitesse, régénération, 3 cochons de plus par bordée, aimant géant, réserves de rhum, joints et cochons dorés.
 - Les ennemis : deux fois plus nombreux, plus rapides, tirent sans arrêt et des boss surprise débarquent dès la vague 2.
 - Partout : feux d'artifice, explosions en chaîne à chaque navire coulé, traînée et aura arc-en-ciel, écran qui pulse en couleurs.
+- Le chaos version mèmes : pluie d'emojis, légendes géantes en Impact et Comic Sans (« CHEH », « NOSCOPE 360 », « SKILL ISSUE »...), fausses pop-ups façon vieux Windows (« Télécharger plus de RAM ? », « Ton ex : cc ça va ? »), marqueurs d'impact qui claquent, klaxon de stade à chaque kill, image « frite » saturée avec reflets de lentille, glitchs, écran qui penche, zoome et fait parfois un tour complet, séries « DOUBLE KILL... GAB DIEU », lunettes de soleil pixelisées qui tombent sur ton navire, et les ennemis qui hurlent « MAMAN » en paniquant.
 
 ### Son
 Bruitages et musique (« What shall we do with a drunken sailor », air traditionnel) entièrement synthétisés. La musique accélère pendant les boss, devient bancale quand tu es bourré et ralentit quand tu planes. Son et musique se coupent dans le menu.
