@@ -1,7 +1,7 @@
 # 🐷 Cochons Pirates
 
 Jeu web arcade pour téléphone : des bateaux pirates se font la guerre à coups de **cochons volants**.
-Sang, débris, requins affamés… et du **rhum** qui te fait voir double.
+Sang, débris, requins affamés, boss géants, tempêtes… du **rhum** qui te fait voir double et des joints qui font planer.
 
 ## Jouer
 
@@ -14,33 +14,62 @@ Sur iPhone/Android : « Ajouter à l'écran d'accueil » pour le lancer en plein
 |---|---|---|
 | Glisser à gauche de l'écran | ZQSD / flèches | Diriger le navire |
 | **FEU** (maintenir) | Espace | Bordée de cochons du côté de l'ennemi |
-| **🍾** | R | Boire du rhum (répare, + dégâts, + cadence… mais vision trouble et virages difficiles) |
-| **🌿** | F | Fumer un joint (temps ralenti, réparation lente… mais rechargement lent et hallucinations) |
+| **🐗 MÉGA** (quand la jauge est pleine) | E | Lancer le méga-cochon |
+| **🍾** | R | Boire du rhum |
+| **🌿** | F | Fumer un joint |
 | **II** | P / Échap | Pause |
 
 ## Mécaniques
 
+### Combat
 - **Bordées latérales** : les cochons partent sur les flancs, il faut se placer de côté. Le bouton FEU tire automatiquement du côté où se trouve l'ennemi.
-- **Rhum** : chaque gorgée répare 25 % de la coque et augmente l'ivresse. Ivre, tes cochons font plus mal et tu recharges plus vite, mais l'écran tangue, tu vois double et la barre ne répond plus droit. Trop bu → tu vomis par-dessus bord et ton navire est sonné.
-- **Mode bourré permanent** (option du menu) : toute la partie en vision d'ivrogne.
-- **Joint** : le temps ralentit, la coque se répare doucement, couleurs psychédéliques, traînées et hallucinations (poissons et cochons arc-en-ciel). En contrepartie : rechargement plus lent et barre qui répond en retard. Trop fumer = bad trip, le capitaine s'endort. Option **Mode planant permanent**.
-- **Boss** : tous les 5 vagues (Le Jambon Noir, le Kraken et ses tentacules, le Hollandais Volant qui se téléporte, Mamie Truie qui largue des cochons-bombes), et parfois en surprise.
-- **Trésors** : un X doré apparaît sur la carte ; ralentis dessus pour remonter le coffre (doublons, perles, rhum). Des coffres flottent aussi parfois.
-- **Boutique** : 6 navires, 6 cochons et 5 cartes (Mer Glacée qui glisse, Mer de Sang pleine de requins, Océan de Rhum, Lagune Toxique…), payés en doublons gagnés en jouant ou en perles noires (achats Google Play dans l'appli Android).
-- **26 succès** avec récompenses en doublons et perles.
 - **Éperonnage** : fonce de face dans un navire pour l'éventrer.
+- **Méga-cochon** : la jauge sous le bouton FEU se remplit en faisant des dégâts. Pleine, elle lance un cochon géant qui écrase tous les navires sur son passage.
+- **Séries** : enchaîne les navires coulés pour multiplier les points (TRIPLÉ, MASSACRE, CARNAGE… jusqu'à LÉGENDE PORCINE).
+- **Ennemis** : sloops rapides, bricks, galions blindés, brûlots kamikazes en feu.
+- **Boss**, tous les 5 vagues et parfois en surprise : Le Jambon Noir, le Kraken et ses tentacules, le Hollandais Volant qui se téléporte, Mamie Truie qui largue des cochons-bombes.
+- **Améliorations de partie** entre les vagues : plus de cochons, bacon flambé, cochons explosifs, éperon en acier, foie de pirate, grappin…
+
+### Rhum et joint
+- **🍾 Rhum** : répare 25 % de la coque, cochons plus violents et rechargement plus rapide. En contrepartie, l'écran tangue, tu vois double, la barre répond en retard, le navire tourne mal et dérive tout seul. Trop de rhum et tu vomis par-dessus bord.
+- **🌿 Joint** : le temps ralentit et la coque se répare doucement. En contrepartie, couleurs psychédéliques, traînées, hallucinations (poissons et cochons arc-en-ciel), rechargement plus lent et barre molle. Trop fumer, c'est le bad trip : le capitaine s'endort.
+- Options **Mode bourré permanent** et **Mode planant permanent** dans le menu.
+
+### Monde
+- **Météo** : tempêtes (pluie, vent qui pousse les navires, éclairs qui frappent et mettent le feu) et brouillard qui cache les ennemis.
+- **Trésors** : un X doré apparaît sur la carte ; ralentis dessus pour remonter le coffre. Des coffres flottent aussi parfois.
 - **Requins** : attirés par les pirates à l'eau. Chaque ennemi dévoré rapporte des points.
-- **Cochons repêchés** : passe sur les cochons qui barbotent pour gagner parfois une bordée dorée.
-- **Ennemis** : sloops rapides, bricks, galions blindés, brûlots kamikazes en feu, et tous les 5 vagues le boss **Le Jambon Noir**.
-- **Améliorations** entre les vagues : plus de cochons, bacon flambé (incendie), cochons à la poudre (explosifs), éperon en acier, foie de pirate, grappin magnétique…
-- **Objets flottants** : 🍾 rhum, 🐖 caisse de cochons dorés (explosifs), 🔨 réparation.
-- **Combo** : enchaîne les navires coulés pour multiplier les points. Record sauvegardé sur le téléphone.
-- Option **Gore** désactivable.
+- **Objets flottants** : 🍾 rhum, 🌿 herbe, 🐖 cochons dorés explosifs, 🔨 réparation, 💰 coffre.
+
+### Progression
+- **Doublons** gagnés en jouant (navires coulés, trésors, score). Tout se débloque avec, rien ne se paie en vrai argent.
+- **Boutique** : 6 navires, 6 cochons, 5 cartes (Mer Glacée qui glisse, Mer de Sang pleine de requins, Océan de Rhum, Lagune Toxique…).
+- **Améliorations permanentes** : coque, canonniers, dégâts, voilure, cave à rhum, plantation, pillage, grappin, rage porcine.
+- **Niveaux de capitaine** : de Mousse à Roi des pirates, avec des doublons à chaque niveau.
+- **Contrats du jour** (3 missions qui changent chaque jour) et **coffre quotidien** avec bonus de série.
+- **32 succès** avec récompenses.
+- Record, progression et réglages sauvegardés sur le téléphone.
+
+### Son
+Bruitages et musique (« What shall we do with a drunken sailor », air traditionnel) entièrement synthétisés. La musique accélère pendant les boss, devient bancale quand tu es bourré et ralentit quand tu planes. Son et musique se coupent dans le menu.
+
+## Codes secrets
+
+Touche 5 fois le titre **COCHONS PIRATES** dans le menu pour faire apparaître le champ de code (sur ordinateur, tu peux aussi taper le code directement au clavier dans le menu).
+
+| Code | Effet |
+|---|---|
+| `GROUIK` | +100 000 doublons |
+| `JAMBONDOR` | +1 000 000 doublons |
+| `TOUTDEBLOQUE` | Débloque toute la boutique |
+| `MAXOUT` | Toutes les améliorations permanentes au maximum |
+| `KRAKEN` | La prochaine partie commence à la vague 10 (boss) |
+| `RAZ` | Remet le profil à zéro |
 
 ## Google Play
 
-Voir [GOOGLE_PLAY.md](GOOGLE_PLAY.md).
+Mis de côté pour le moment. Le guide [GOOGLE_PLAY.md](GOOGLE_PLAY.md) reste disponible, mais il décrit l'ancienne boutique avec achats réels, qui a été retirée.
 
 ## Technique
 
-HTML5 Canvas + JavaScript pur, aucun fichier externe ni dépendance : les sons sont synthétisés avec la Web Audio API. Fonctionne hors-ligne une fois chargé (service worker) et s'installe comme une appli (manifest PWA).
+HTML5 Canvas + JavaScript pur, aucun fichier externe ni dépendance : sons et musique sont synthétisés avec la Web Audio API. `game.js` contient le moteur, `meta.js` la progression (profil, boutique, succès, contrats, codes). Fonctionne hors-ligne une fois chargé (service worker) et s'installe comme une appli (manifest PWA).

@@ -10,7 +10,7 @@ const profile = (() => {
     equip: { ship: 'classic', pig: 'pink', map: 'caraibes' },
     ach: {},
     stats: { kills: 0, eaten: 0, chests: 0, bosses: 0, rums: 0, games: 0, saved: 0, vomits: 0 },
-    purchases: [],
+    purchases: [], up: {}, xp: 0, level: 1, daily: null, lastChest: null, streak: 0,
   };
   try {
     const raw = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
@@ -21,6 +21,9 @@ const profile = (() => {
       base.stats = Object.assign({ kills: 0, eaten: 0, chests: 0, bosses: 0, rums: 0, games: 0, saved: 0, vomits: 0 }, raw.stats);
     }
   } catch (e) { /* profil neuf */ }
+  base.up = base.up || {};
+  // anciennes perles converties en doublons
+  if (base.gems) { base.coins += base.gems * 40; base.gems = 0; }
   return base;
 })();
 function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) { /* rien */ } }
@@ -32,89 +35,172 @@ const SHIP_SKINS = {
   boucher:  { name: 'La Boucherie', desc: 'Voiles tachées de sang, coque rouge sombre.', cost: [1500, 'coins'], hull: '#6b0f0f', deck: '#a33a2a', sail: '#e9d8cf', flag: '#1a1a1a', mark: '#8a0000', pattern: 'blood' },
   marine:   { name: 'Corsaire Royal', desc: 'Bleu marine et voiles rayées.', cost: [2500, 'coins'], hull: '#1d3557', deck: '#457b9d', sail: '#f1faee', flag: '#e63946', mark: '#1d3557', pattern: 'stripes' },
   dore:     { name: 'Le Lingot', desc: 'Coque plaquée or. Ça brille, ça coule pareil.', cost: [6000, 'coins'], hull: '#c9a227', deck: '#ffe08a', sail: '#fff4d1', flag: '#8a5a00', mark: '#8a5a00', pattern: 'gold' },
-  fantome:  { name: 'Navire Fantôme', desc: 'Translucide et verdâtre. Hou hou.', cost: [150, 'gems'], hull: '#2f5d50', deck: '#6fbf9f', sail: '#c8ffe8', flag: '#0b3d2e', mark: '#0b3d2e', pattern: 'ghost' },
-  licorne:  { name: 'Licorne de Guerre', desc: 'Voiles arc-en-ciel. Les ennemis pleurent.', cost: [250, 'gems'], hull: '#f7a8d8', deck: '#ffd6f0', sail: '#fff', flag: '#7b2cbf', mark: '#7b2cbf', pattern: 'rainbow' },
+  fantome:  { name: 'Navire Fantôme', desc: 'Translucide et verdâtre. Hou hou.', cost: [6000, 'coins'], hull: '#2f5d50', deck: '#6fbf9f', sail: '#c8ffe8', flag: '#0b3d2e', mark: '#0b3d2e', pattern: 'ghost' },
+  licorne:  { name: 'Licorne de Guerre', desc: 'Voiles arc-en-ciel. Les ennemis pleurent.', cost: [10000, 'coins'], hull: '#f7a8d8', deck: '#ffd6f0', sail: '#fff', flag: '#7b2cbf', mark: '#7b2cbf', pattern: 'rainbow' },
 };
 const PIG_SKINS = {
   pink:     { name: 'Cochon rose', desc: 'Le classique. Il a peur.', cost: null, body: '#ff9eb5', dark: '#e5738f' },
   sanglier: { name: 'Sanglier', desc: 'Poilu, avec des défenses.', cost: [800, 'coins'], body: '#7a5236', dark: '#4e3322', tusks: true },
   zombie:   { name: 'Cochon zombie', desc: 'Vert, puant, déjà mort.', cost: [2000, 'coins'], body: '#8fbf6a', dark: '#5f8a3f', zombie: true },
   robot:    { name: 'Robo-Cochon', desc: 'Groin en titane.', cost: [3500, 'coins'], body: '#b0b8c0', dark: '#6c757d', robot: true },
-  disco:    { name: 'Cochon disco', desc: 'Il change de couleur en volant.', cost: [120, 'gems'], body: 'disco', dark: '#333' },
-  licorne:  { name: 'Cochicorne', desc: 'Une corne et une traînée arc-en-ciel.', cost: [200, 'gems'], body: '#ffffff', dark: '#f7a8d8', horn: true, trail: true },
+  disco:    { name: 'Cochon disco', desc: 'Il change de couleur en volant.', cost: [5000, 'coins'], body: 'disco', dark: '#333' },
+  licorne:  { name: 'Cochicorne', desc: 'Une corne et une traînée arc-en-ciel.', cost: [8000, 'coins'], body: '#ffffff', dark: '#f7a8d8', horn: true, trail: true },
 };
 const MAPS = {
   caraibes: { name: 'Mer des Caraïbes', desc: 'Eau turquoise, plages et palmiers.', cost: null, water: '#1679a6', wave: '#3aa0cc', shallow: '#4fc3e0', sand: '#f1d38b', grass: '#5aa947', border: '#0b3d5c', palm: '#2f8a2f' },
   glace:    { name: 'Mer Glacée', desc: 'Icebergs et navires qui glissent.', cost: [2500, 'coins'], water: '#5d8fb0', wave: '#a9cde3', shallow: '#cfe9f5', sand: '#f4fbff', grass: '#d6ecf7', border: '#2d4f66', palm: '#9fc3d8', icy: true },
   sang:     { name: 'Mer de Sang', desc: 'Eau rouge. Deux fois plus de requins.', cost: [4000, 'coins'], water: '#7a1010', wave: '#a32020', shallow: '#b33a3a', sand: '#d9b48a', grass: '#4a3a2a', border: '#3a0505', palm: '#3a2a1a', sharks: 2 },
-  rhum:     { name: 'Océan de Rhum', desc: 'Tout le monde est un peu pompette. Rhum partout.', cost: [180, 'gems'], water: '#b8731a', wave: '#d99a3f', shallow: '#e8b866', sand: '#f6deb0', grass: '#8a5a1a', border: '#5a3300', palm: '#6b8e23', rum: true },
-  toxique:  { name: 'Lagune Toxique', desc: 'Eau radioactive : +25 % de dégâts pour tout le monde.', cost: [300, 'gems'], water: '#2e7d32', wave: '#76ff03', shallow: '#9ccc65', sand: '#c5e1a5', grass: '#33691e', border: '#0d3b10', palm: '#1b5e20', toxic: true },
+  rhum:     { name: 'Océan de Rhum', desc: 'Tout le monde est un peu pompette. Rhum partout.', cost: [7000, 'coins'], water: '#b8731a', wave: '#d99a3f', shallow: '#e8b866', sand: '#f6deb0', grass: '#8a5a1a', border: '#5a3300', palm: '#6b8e23', rum: true },
+  toxique:  { name: 'Lagune Toxique', desc: 'Eau radioactive : +25 % de dégâts pour tout le monde.', cost: [12000, 'coins'], water: '#2e7d32', wave: '#76ff03', shallow: '#9ccc65', sand: '#c5e1a5', grass: '#33691e', border: '#0d3b10', palm: '#1b5e20', toxic: true },
 };
 const COSMETICS = { ship: SHIP_SKINS, pig: PIG_SKINS, map: MAPS };
 
-// ---------- Packs payants (Google Play Billing via l'appli Android) ----------
-const GEM_PACKS = [
-  { sku: 'perles_100', name: 'Bourse de perles', desc: '100 perles noires', gems: 100, fallback: '0,99 €' },
-  { sku: 'perles_550', name: 'Coffret de perles', desc: '550 perles noires (+10 %)', gems: 550, fallback: '4,99 €' },
-  { sku: 'perles_1200', name: 'Trésor de perles', desc: '1 200 perles noires (+20 %)', gems: 1200, fallback: '9,99 €' },
-  { sku: 'coffre_capitaine', name: 'Coffre du Capitaine', desc: '500 perles + 5 000 doublons. Achat unique.', gems: 500, coins: 5000, once: true, fallback: '2,99 €' },
+// ---------- Améliorations permanentes (achetées avec les doublons) ----------
+const PERM_UPS = [
+  { id: 'hull',   ic: '🛡️', name: 'Coque renforcée', desc: '+15 de coque max', max: 10, base: 300 },
+  { id: 'reload', ic: '⏱️', name: 'Canonniers entraînés', desc: 'Rechargement -4 %', max: 8, base: 400 },
+  { id: 'dmg',    ic: '💪', name: 'Cochons musclés', desc: 'Dégâts +6 %', max: 10, base: 450 },
+  { id: 'speed',  ic: '⛵', name: 'Voilure améliorée', desc: 'Vitesse +4 %', max: 8, base: 350 },
+  { id: 'cellar', ic: '🍾', name: 'Cave à rhum', desc: '+1 rhum au départ', max: 4, base: 500 },
+  { id: 'weed',   ic: '🌿', name: 'Plantation secrète', desc: '+1 joint au départ', max: 3, base: 500 },
+  { id: 'loot',   ic: '🪙', name: 'Pillage', desc: '+10 % de doublons gagnés', max: 10, base: 600 },
+  { id: 'magnet', ic: '🧲', name: 'Grappin', desc: 'Attire les objets de plus loin', max: 5, base: 300 },
+  { id: 'rage',   ic: '🐗', name: 'Rage porcine', desc: 'Le méga-cochon se charge 12 % plus vite', max: 5, base: 700 },
 ];
+const upLevel = id => (profile.up && profile.up[id]) || 0;
+const upCost = u => Math.round(u.base * Math.pow(1.7, upLevel(u.id)) / 10) * 10;
 
-const Billing = {
-  service: null, prices: {}, ready: false,
-  async init() {
-    if (!('getDigitalGoodsService' in window)) return;
-    try {
-      this.service = await window.getDigitalGoodsService('https://play.google.com/billing');
-      if (!this.service) return;
-      const details = await this.service.getDetails(GEM_PACKS.map(p => p.sku));
-      for (const d of details) {
-        try { this.prices[d.itemId] = new Intl.NumberFormat(navigator.language, { style: 'currency', currency: d.price.currency }).format(d.price.value); }
-        catch (e) { this.prices[d.itemId] = d.price.value + ' ' + d.price.currency; }
-      }
-      this.ready = true;
-      await this.restore();
-    } catch (e) { this.service = null; }
-  },
-  // Livre les achats payés mais pas encore livrés
-  async restore() {
-    if (!this.service) return;
-    try {
-      const list = await this.service.listPurchases();
-      for (const p of list) {
-        const pack = GEM_PACKS.find(g => g.sku === p.itemId);
-        if (!pack) continue;
-        // achat payé mais pas encore livré (appli fermée pendant le paiement…)
-        try { await this.service.consume(p.purchaseToken); grantPack(pack); } catch (e) { /* déjà livré */ }
-      }
-    } catch (e) { /* rien */ }
-  },
-  async buy(pack) {
-    if (!this.service || !window.PaymentRequest) { toast('🛒', 'Achats réels', 'Disponibles dans l\'appli Android (Google Play).'); return; }
-    if (pack.once && profile.purchases.includes(pack.sku)) { toast('✅', 'Déjà acheté', pack.name); return; }
-    try {
-      const req = new PaymentRequest([{ supportedMethods: 'https://play.google.com/billing', data: { sku: pack.sku } }],
-        { total: { label: 'Total', amount: { currency: 'EUR', value: '0' } } });
-      const res = await req.show();
-      const token = res.details.purchaseToken;
-      // « consume » valide l'achat auprès de Google Play (sinon il est remboursé au bout de 3 jours)
-      await this.service.consume(token);
-      await res.complete('success');
-      grantPack(pack);
-    } catch (e) {
-      toast('⚠️', 'Achat annulé', '');
-    }
-  },
-  priceOf(pack) { return this.prices[pack.sku] || pack.fallback; },
-};
-function grantPack(pack) {
-  profile.gems += pack.gems || 0;
-  profile.coins += pack.coins || 0;
-  if (pack.once && !profile.purchases.includes(pack.sku)) profile.purchases.push(pack.sku);
+// ---------- Niveau de capitaine ----------
+const RANKS = ['Mousse', 'Matelot', 'Gabier', 'Canonnier', 'Bosco', 'Quartier-maître', 'Second', 'Capitaine', 'Corsaire', 'Flibustier', 'Terreur des mers', 'Légende vivante', 'Roi des pirates'];
+const xpFor = lvl => Math.round(400 * Math.pow(lvl, 1.45));
+function rankName(lvl) { return RANKS[Math.min(RANKS.length - 1, Math.floor((lvl - 1) / 2))]; }
+function addXp(xp) {
+  profile.xp += xp;
+  let ups = 0;
+  while (profile.xp >= xpFor(profile.level)) {
+    profile.xp -= xpFor(profile.level);
+    profile.level++;
+    ups++;
+    const reward = 250 * profile.level;
+    profile.coins += reward;
+    toast('⭐', 'Niveau ' + profile.level + ' : ' + rankName(profile.level), '+' + reward + ' 🪙');
+  }
   saveProfile();
-  toast('💎', 'Merci capitaine !', '+' + pack.gems + ' perles' + (pack.coins ? ' et +' + pack.coins + ' doublons' : ''));
+  return ups;
+}
+
+// ---------- Contrats du jour et coffre quotidien ----------
+const MISSION_POOL = [
+  { id: 'kills', txt: n => `Couler ${n} navires`, goals: [15, 25, 40], reward: 1 },
+  { id: 'boss', txt: n => `Vaincre ${n} boss`, goals: [1, 2], reward: 2.5 },
+  { id: 'chests', txt: n => `Remonter ${n} trésors`, goals: [2, 3, 5], reward: 1.5 },
+  { id: 'rums', txt: n => `Boire ${n} rhums`, goals: [5, 8], reward: 1 },
+  { id: 'joints', txt: n => `Fumer ${n} joints`, goals: [3, 5], reward: 1 },
+  { id: 'combo', txt: n => `Faire un combo x${n}`, goals: [3, 4, 5], reward: 1.5 },
+  { id: 'wave', txt: n => `Atteindre la vague ${n}`, goals: [5, 7, 10], reward: 2 },
+  { id: 'eaten', txt: n => `Faire dévorer ${n} pirates`, goals: [8, 15], reward: 1 },
+  { id: 'ram', txt: n => `Éperonner ${n} navires`, goals: [3, 6], reward: 1.2 },
+  { id: 'mega', txt: n => `Lancer ${n} méga-cochons`, goals: [2, 4], reward: 1.3 },
+  { id: 'saved', txt: n => `Repêcher ${n} cochons`, goals: [5, 10], reward: 1 },
+];
+function todayKey() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function seeded(seed) { let x = 0; for (const c of seed) x = (x * 31 + c.charCodeAt(0)) >>> 0; return () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
+function ensureDaily() {
+  const key = todayKey();
+  if (profile.daily && profile.daily.date === key) return;
+  const r = seeded(key + 'cochons');
+  const pool = MISSION_POOL.slice();
+  const ms = [];
+  while (ms.length < 3) {
+    const m = pool.splice(Math.floor(r() * pool.length), 1)[0];
+    const gi = Math.floor(r() * m.goals.length);
+    const goal = m.goals[gi];
+    ms.push({ id: m.id, goal, prog: 0, claimed: false, reward: Math.round((300 + gi * 250) * m.reward / 10) * 10 });
+  }
+  profile.daily = { date: key, missions: ms };
+  saveProfile();
+}
+// kind : 'kills', 'boss'… ; mode 'add' (cumul) ou 'max' (record de la partie)
+function mission(kind, amount = 1, mode = 'add') {
+  ensureDaily();
+  for (const m of profile.daily.missions) {
+    if (m.id !== kind || m.claimed) continue;
+    const before = m.prog >= m.goal;
+    m.prog = mode === 'max' ? Math.max(m.prog, amount) : m.prog + amount;
+    if (!before && m.prog >= m.goal) toast('📜', 'Contrat rempli !', MISSION_POOL.find(p => p.id === m.id).txt(m.goal));
+  }
+}
+function claimMission(i) {
+  const m = profile.daily.missions[i];
+  if (!m || m.claimed || m.prog < m.goal) return;
+  m.claimed = true;
+  profile.coins += m.reward;
+  saveProfile();
+  toast('💰', 'Récompense', '+' + m.reward + ' 🪙');
+  renderDaily();
+}
+function dailyChestReady() { return profile.lastChest !== todayKey(); }
+function openDailyChest() {
+  if (!dailyChestReady()) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const yKey = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+  profile.streak = profile.lastChest === yKey ? Math.min(7, (profile.streak || 0) + 1) : 1;
+  profile.lastChest = todayKey();
+  const reward = 300 + profile.streak * 150 + Math.floor(Math.random() * 200);
+  profile.coins += reward;
+  saveProfile();
+  toast('🎁', 'Coffre du jour (série ' + profile.streak + ' j)', '+' + reward + ' 🪙');
+  if (typeof Sound !== 'undefined') Sound.pickup();
+  renderDaily();
+}
+function renderDaily() {
+  ensureDaily();
+  const box = document.getElementById('daily');
+  if (!box) return;
+  box.innerHTML = '';
+  const chest = document.createElement('button');
+  chest.className = 'chestbtn' + (dailyChestReady() ? ' ready' : '');
+  chest.textContent = dailyChestReady() ? '🎁 Ouvrir le coffre du jour' : '🎁 Coffre du jour ouvert (série ' + (profile.streak || 1) + ' j). Reviens demain !';
+  chest.disabled = !dailyChestReady();
+  chest.onclick = openDailyChest;
+  box.appendChild(chest);
+  profile.daily.missions.forEach((m, i) => {
+    const row = document.createElement('div'); row.className = 'mission' + (m.claimed ? ' done' : '');
+    const t = document.createElement('span'); t.textContent = MISSION_POOL.find(p => p.id === m.id).txt(m.goal);
+    const bar = document.createElement('div'); bar.className = 'mbar';
+    const fill = document.createElement('div'); fill.style.width = Math.min(100, m.prog / m.goal * 100) + '%'; bar.appendChild(fill);
+    const b = document.createElement('button');
+    b.textContent = m.claimed ? '✓' : m.prog >= m.goal ? '+' + m.reward + ' 🪙' : Math.min(m.prog, m.goal) + '/' + m.goal;
+    b.disabled = m.claimed || m.prog < m.goal;
+    if (!b.disabled) b.className = 'claim';
+    b.onclick = () => claimMission(i);
+    row.append(t, bar, b);
+    box.appendChild(row);
+  });
+}
+
+// ---------- Codes secrets ----------
+const CHEATS = {
+  GROUIK: () => { profile.coins += 100000; return '+100 000 doublons'; },
+  JAMBONDOR: () => { profile.coins += 1000000; return '+1 000 000 doublons'; },
+  TOUTDEBLOQUE: () => {
+    for (const tab of ['ship', 'pig', 'map']) for (const id in COSMETICS[tab]) if (!profile.owned[tab].includes(id)) profile.owned[tab].push(id);
+    return 'Toute la boutique est débloquée';
+  },
+  MAXOUT: () => { for (const u of PERM_UPS) profile.up[u.id] = u.max; return 'Améliorations au maximum'; },
+  KRAKEN: () => { save.set('startWave', 9); return 'Prochaine partie : vague 9 (boss en approche)'; },
+  RAZ: () => { localStorage.removeItem(PROFILE_KEY); setTimeout(() => location.reload(), 600); return 'Profil remis à zéro'; },
+};
+function tryCheat(code) {
+  const c = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
+  const fn = CHEATS[c];
+  if (!fn) { toast('❌', 'Code inconnu', ''); return false; }
+  const msg = fn();
+  saveProfile();
+  toast('🏴‍☠️', 'Code secret activé', msg);
+  if (typeof Sound !== 'undefined') Sound.pickup();
   refreshWallet();
-  if (typeof renderShop === 'function') renderShop();
+  return true;
 }
 
 // ---------- Succès ----------
@@ -142,10 +228,17 @@ const ACHIEVEMENTS = [
   { id: 'ram', ic: '🦏', name: 'Bélier', desc: 'Couler un navire en l\'éperonnant', coins: 300 },
   { id: 'treasure', ic: '💰', name: 'Chasseur de trésor', desc: 'Remonter 10 trésors', coins: 800, gems: 10 },
   { id: 'saver', ic: '🛟', name: 'SPA des mers', desc: 'Repêcher 30 cochons', coins: 400 },
-  { id: 'rich', ic: '🪙', name: 'Rentier', desc: 'Avoir 10 000 doublons', gems: 20 },
+  { id: 'rich', ic: '🪙', name: 'Rentier', desc: 'Avoir 10 000 doublons', coins: 800 },
+  { id: 'mega', ic: '🐗', name: 'Méga-cochon', desc: 'Écraser 3 navires avec un seul méga-cochon', coins: 600 },
+  { id: 'storm', ic: '⛈️', name: 'Dompteur de tempête', desc: 'Survivre à une tempête', coins: 400 },
+  { id: 'lvl10', ic: '⭐', name: 'Gradé', desc: 'Atteindre le niveau 10', coins: 2000 },
+  { id: 'daily3', ic: '📜', name: 'Pirate assidu', desc: 'Ouvrir le coffre du jour 3 jours de suite', coins: 1000 },
+  { id: 'upgrader', ic: '⚓', name: 'Armateur', desc: 'Acheter 20 niveaux d\'améliorations', coins: 1500 },
   { id: 'collector', ic: '🎨', name: 'Collectionneur', desc: 'Posséder 6 objets de la boutique', coins: 1000, gems: 15 },
   { id: 'untouched', ic: '🛡️', name: 'Intouchable', desc: 'Finir une vague sans dégâts', coins: 400 },
 ];
+
+for (const a of ACHIEVEMENTS) { a.coins = (a.coins || 0) + (a.gems || 0) * 40; a.gems = 0; }
 
 function unlock(id) {
   if (profile.ach[id]) return;
@@ -153,9 +246,8 @@ function unlock(id) {
   if (!a) return;
   profile.ach[id] = Date.now();
   profile.coins += a.coins || 0;
-  profile.gems += a.gems || 0;
   saveProfile();
-  toast(a.ic, 'Succès : ' + a.name, [a.coins ? '+' + a.coins + ' 🪙' : '', a.gems ? '+' + a.gems + ' 💎' : ''].filter(Boolean).join('  '));
+  toast(a.ic, 'Succès : ' + a.name, '+' + a.coins + ' 🪙');
   if (typeof Sound !== 'undefined') Sound.pickup();
   if (['jambon', 'kraken', 'ghost', 'sow'].every(k => profile.ach[k])) unlock('all_bosses');
 }
@@ -170,6 +262,9 @@ function checkProfileAchievements() {
   if (profile.coins >= 10000) unlock('rich');
   const owned = profile.owned.ship.length + profile.owned.pig.length + profile.owned.map.length - 3;
   if (owned >= 6) unlock('collector');
+  if (profile.level >= 10) unlock('lvl10');
+  if ((profile.streak || 0) >= 3) unlock('daily3');
+  if (Object.values(profile.up || {}).reduce((a, b) => a + b, 0) >= 20) unlock('upgrader');
 }
 
 // ---------- Notifications (toasts) ----------
@@ -195,7 +290,12 @@ function nextToast() {
 }
 
 function refreshWallet() {
-  for (const el of document.querySelectorAll('.wallet')) el.textContent = '🪙 ' + profile.coins.toLocaleString('fr-FR') + '   💎 ' + profile.gems.toLocaleString('fr-FR');
+  for (const el of document.querySelectorAll('.wallet')) el.textContent = '🪙 ' + profile.coins.toLocaleString('fr-FR') + ' doublons';
+  const lv = document.getElementById('levelInfo');
+  if (lv) {
+    lv.querySelector('b').textContent = 'Niv. ' + profile.level + ' · ' + rankName(profile.level);
+    lv.querySelector('i').style.width = Math.min(100, profile.xp / xpFor(profile.level) * 100) + '%';
+  }
 }
 
 // ---------- Boutique ----------
@@ -205,23 +305,32 @@ function renderShop() {
   for (const b of document.querySelectorAll('#shopTabs button')) b.classList.toggle('on', b.dataset.tab === shopTab);
   const grid = document.getElementById('shopGrid');
   grid.innerHTML = '';
-  if (shopTab === 'gems') {
-    const note = document.createElement('p'); note.className = 'note';
-    note.textContent = Billing.ready ? 'Paiement sécurisé par Google Play.' : 'Les achats avec de l\'argent réel se font dans l\'appli Android (Google Play). Les perles se gagnent aussi avec les succès.';
-    grid.appendChild(note);
-    for (const pack of GEM_PACKS) {
-      const owned = pack.once && profile.purchases.includes(pack.sku);
+  if (shopTab === 'up') {
+    for (const u of PERM_UPS) {
+      const lvl = upLevel(u.id), maxed = lvl >= u.max, cost = upCost(u);
       const card = document.createElement('div'); card.className = 'item';
-      card.innerHTML = '<div class="prev big">' + (pack.coins ? '🧰' : '💎') + '</div>';
+      const prev = document.createElement('div'); prev.className = 'prev big up';
+      prev.textContent = u.ic;
+      const pips = document.createElement('div'); pips.className = 'pips';
+      for (let i = 0; i < u.max; i++) { const d = document.createElement('i'); if (i < lvl) d.className = 'on'; pips.appendChild(d); }
+      prev.appendChild(pips);
       const info = document.createElement('div'); info.className = 'iinfo';
-      const n = document.createElement('b'); n.textContent = pack.name;
-      const d = document.createElement('span'); d.textContent = pack.desc;
+      const n = document.createElement('b'); n.textContent = u.name + ' (' + lvl + '/' + u.max + ')';
+      const d = document.createElement('span'); d.textContent = u.desc;
       info.append(n, d);
       const btn = document.createElement('button');
-      btn.textContent = owned ? 'Acheté' : Billing.priceOf(pack);
-      btn.disabled = owned;
-      btn.onclick = () => Billing.buy(pack);
-      card.append(info, btn);
+      if (maxed) { btn.textContent = 'MAX'; btn.disabled = true; }
+      else {
+        btn.textContent = cost.toLocaleString('fr-FR') + ' 🪙';
+        btn.className = profile.coins >= cost ? 'buy' : 'buy no';
+        btn.onclick = () => {
+          if (profile.coins < cost) { toast('🪙', 'Pas assez de doublons', 'Coule des navires et trouve des trésors !'); return; }
+          profile.coins -= cost; profile.up[u.id] = lvl + 1; saveProfile();
+          if (typeof Sound !== 'undefined') Sound.pickup();
+          renderShop();
+        };
+      }
+      card.append(prev, info, btn);
       grid.appendChild(card);
     }
     return;
@@ -243,15 +352,12 @@ function renderShop() {
     else if (owned) { btn.textContent = 'Équiper'; btn.onclick = () => { profile.equip[shopTab] = id; saveProfile(); renderShop(); }; }
     else {
       const [amt, cur] = it.cost;
-      btn.textContent = amt.toLocaleString('fr-FR') + (cur === 'gems' ? ' 💎' : ' 🪙');
-      const can = (cur === 'gems' ? profile.gems : profile.coins) >= amt;
+      btn.textContent = amt.toLocaleString('fr-FR') + ' 🪙';
+      const can = profile.coins >= amt;
       btn.className = can ? 'buy' : 'buy no';
       btn.onclick = () => {
-        if ((cur === 'gems' ? profile.gems : profile.coins) < amt) {
-          if (cur === 'gems') { shopTab = 'gems'; renderShop(); } else toast('🪙', 'Pas assez de doublons', 'Coule des navires et trouve des trésors !');
-          return;
-        }
-        if (cur === 'gems') profile.gems -= amt; else profile.coins -= amt;
+        if (profile.coins < amt) { toast('🪙', 'Pas assez de doublons', 'Coule des navires et trouve des trésors !'); return; }
+        profile.coins -= amt;
         profile.owned[shopTab].push(id);
         profile.equip[shopTab] = id;
         saveProfile();
@@ -281,7 +387,7 @@ function renderAchievements() {
     const d = document.createElement('span'); d.textContent = a.desc;
     info.append(n, d);
     const r = document.createElement('small');
-    r.textContent = [a.coins ? a.coins + ' 🪙' : '', a.gems ? a.gems + ' 💎' : ''].filter(Boolean).join(' ');
+    r.textContent = a.coins + ' 🪙';
     row.append(ic, info, r);
     box.appendChild(row);
   }
@@ -290,4 +396,4 @@ function renderAchievements() {
     `Parties : ${st.games} · Navires coulés : ${st.kills} · Boss : ${st.bosses} · Trésors : ${st.chests} · Pirates dévorés : ${st.eaten} · Rhums bus : ${st.rums}`;
 }
 
-Billing.init();
+ensureDaily();

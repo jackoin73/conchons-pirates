@@ -27,6 +27,7 @@
   <div id="bossbar" class="hidden"><span id="bossname">Boss</span><div><div id="bossfill"></div></div></div>
   <button id="pauseBtn" aria-label="Pause">II</button>
   <div id="buttons">
+    <button id="megaBtn" class="btn megabtn hidden">🐗<small>MÉGA</small></button>
     <div class="col">
       <button id="weedBtn" class="btn rumbtn weedbtn">🌿<small id="weedCount">2</small></button>
       <button id="rumBtn" class="btn rumbtn">🍾<small id="rumCount">3</small></button>
@@ -34,22 +35,29 @@
     <button id="fireBtn" class="btn firebtn">FEU<small>🐷</small></button>
   </div>
   <div id="ammo"></div>
+  <div id="ragebar"><div id="ragefill"></div></div>
 </div>
 
 <div id="menu" class="overlay">
   <div class="panel">
-    <h1>COCHONS<br><span>PIRATES</span></h1>
+    <h1 id="title">COCHONS<br><span>PIRATES</span></h1>
     <p class="tag">Des bateaux. Des cochons volants. Beaucoup de sang. Du rhum.</p>
+    <div id="levelInfo"><b></b><div><i></i></div></div>
     <p class="wallet"></p>
     <button id="playBtn" class="big">À L'ABORDAGE !</button>
     <div class="row2">
       <button id="shopBtn">🛒 Boutique</button>
       <button id="achBtn">🏆 Succès</button>
     </div>
+    <div id="daily"></div>
+    <div id="cheatBox" class="hidden"><input id="cheatInput" placeholder="Code secret" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cheatOk">OK</button></div>
+    <div class="opts">
     <label class="opt"><input type="checkbox" id="optDrunk"> 🍺 Mode bourré permanent</label>
     <label class="opt"><input type="checkbox" id="optHigh"> 🌿 Mode planant permanent</label>
     <label class="opt"><input type="checkbox" id="optSound" checked> 🔊 Son</label>
+    <label class="opt"><input type="checkbox" id="optMusic" checked> 🎵 Musique</label>
     <label class="opt"><input type="checkbox" id="optGore" checked> 🩸 Gore</label>
+    </div>
     <p id="best"></p>
     <details>
       <summary>Comment jouer</summary>
@@ -60,10 +68,13 @@
         <li>Bourré, ton navire tourne mal et dérive. Trop de rhum = tu vomis par-dessus bord.</li>
         <li><b>🌿 Joint</b> : le temps ralentit et ta coque se répare doucement, mais tu recharges moins vite, la barre répond en retard et tu hallucines. Trop fumer = bad trip, tu t'endors.</li>
         <li>Fonce dans les navires pour les éperonner. Les requins adorent le sang.</li>
+        <li><b>🐗 Méga-cochon</b> : la jauge sous le bouton FEU se remplit en faisant des dégâts. Pleine, lance un cochon géant qui écrase tout sur son passage.</li>
+        <li>Gagne des doublons pour la boutique et les améliorations permanentes. Remplis les contrats du jour et ouvre le coffre quotidien.</li>
+        <li>Attention aux tempêtes (éclairs) et au brouillard.</li>
         <li>Ramasse les bouteilles, l'herbe, les caisses de cochons dorés, les marteaux et les coffres qui flottent.</li>
         <li>🗺️ Quand un trésor est signalé, va sur le X doré et ralentis pour le remonter.</li>
         <li>Des boss surprises peuvent débarquer : Kraken, Hollandais Volant, Mamie Truie…</li>
-        <li>Clavier : ZQSD / flèches, Espace = feu, R = rhum, F = joint, P = pause.</li>
+        <li>Clavier : ZQSD / flèches, Espace = feu, E = méga-cochon, R = rhum, F = joint, P = pause.</li>
       </ul>
     </details>
   </div>
@@ -77,7 +88,7 @@
       <button data-tab="ship">⛵ Navires</button>
       <button data-tab="pig">🐷 Cochons</button>
       <button data-tab="map">🗺️ Cartes</button>
-      <button data-tab="gems">💎 Perles</button>
+      <button data-tab="up">⚓ Améliorations</button>
     </div>
     <div id="shopGrid"></div>
     <button class="back">Retour</button>
@@ -121,6 +132,7 @@
 </div>
 
 <div id="toast"></div>
+<div id="announce"></div>
 <div id="rotate">Tourne ton téléphone en mode paysage pour mieux voir les cochons 🐷↻</div>
 
 <script src="meta.js"></script>

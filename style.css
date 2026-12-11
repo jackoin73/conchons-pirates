@@ -156,3 +156,34 @@ h2 small { font-size: 16px; color: #2b1a0e; text-shadow: none; }
 #buttons .col { display: flex; flex-direction: column; gap: 10px; }
 .weedbtn { background: radial-gradient(circle at 35% 30%, #c8f5a8, #4f9a2a); }
 @media (max-height: 420px) { .rumbtn { width: 58px; height: 58px; font-size: 24px; } #buttons .col { gap: 6px; } }
+
+#levelInfo { margin: 2px auto 4px; max-width: 300px; font-size: 14px; }
+#levelInfo > div { height: 10px; background: #00000030; border: 2px solid #1a1a1a; border-radius: 6px; overflow: hidden; margin-top: 3px; }
+#levelInfo i { display: block; height: 100%; background: linear-gradient(90deg, #ffd166, #f77f00); width: 0; }
+#daily { text-align: left; margin-top: 6px; }
+#daily .chestbtn { font-size: 15px; padding: 8px; }
+#daily .chestbtn.ready { background: #ffd166; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { transform: scale(1.03); } }
+.mission { display: grid; grid-template-columns: minmax(0, 1fr) 70px auto; gap: 8px; align-items: center; font-size: 13px; font-weight: bold; margin: 4px 0; }
+.mission.done { opacity: .5; text-decoration: line-through; }
+.mbar { height: 8px; background: #00000025; border-radius: 4px; overflow: hidden; }
+.mbar div { height: 100%; background: #2a9d8f; }
+.mission button { margin: 0 !important; padding: 4px 8px !important; font-size: 13px !important; width: auto !important; box-shadow: 0 2px 0 #1a1a1a !important; border-width: 2px !important; }
+.mission button.claim { background: #ffd166; }
+#cheatBox { display: flex; gap: 6px; margin-top: 6px; }
+#cheatBox input { flex: 1; min-width: 0; font-size: 16px; padding: 8px; border: 3px solid #1a1a1a; border-radius: 10px; font-family: inherit; text-transform: uppercase; }
+#cheatBox button { width: auto; margin: 0; }
+.item .prev.up { flex-direction: column; background: #3d2a1a; font-size: 40px; gap: 4px; }
+.pips { display: flex; gap: 3px; }
+.pips i { width: 9px; height: 9px; border-radius: 50%; background: #ffffff30; border: 1px solid #000; }
+.pips i.on { background: #ffd166; }
+.megabtn { width: 76px; height: 76px; background: radial-gradient(circle at 35% 30%, #ffb3c6, #c9184a); font-size: 30px; animation: pulse 0.8s infinite; }
+.megabtn small { font-size: 11px; color: #fff; text-shadow: 1px 1px 0 #000; }
+#ragebar { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(6px, env(safe-area-inset-bottom)); width: 104px; height: 8px; background: #000a; border: 2px solid #1a1a1a; border-radius: 4px; overflow: hidden; }
+#ragefill { height: 100%; width: 0; background: linear-gradient(90deg, #ff8fab, #c9184a); }
+#announce { position: fixed; left: 0; right: 0; top: 28%; text-align: center; pointer-events: none; font-weight: 900; font-size: clamp(30px, 7vw, 64px); color: #ffd166; text-shadow: 4px 4px 0 #1a1a1a, -2px -2px 0 #1a1a1a; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .2s; }
+#announce.show { opacity: 1; transform: scale(1); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 10px; margin: 6px 0; }
+.opts .opt { justify-content: flex-start; font-size: 14px; margin: 3px 0; }
+.opts .opt input { width: 18px; height: 18px; }
+.opts .opt { text-align: left; gap: 8px; }
