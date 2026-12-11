@@ -357,6 +357,16 @@ function startGame() {
   $('hud').classList.remove('hidden');
   document.body.classList.add('playing');
   floatText(game.player.x, game.player.y - 80, 'À L\'ABORDAGE !', '#ffd166', 30);
+  game.gab = isGab();
+  if (game.gab) {
+    const P = game.player;
+    perks.pigs += 3; perks.dmg *= 2.5; perks.reload *= 0.45; perks.speed *= 1.3; perks.regen += 3; perks.explodeChance += 0.3; perks.magnet += 250;
+    P.maxHp = P.hp = P.maxHp * 3;
+    game.rum += 5; game.joints += 3; game.golden += 5;
+    game.gabT = 0;
+    setTimeout(() => announce('⚡ GAB EST LÀ ⚡', '#ff4fd8'), 400);
+    setTimeout(() => announce('LES ENNEMIS DEVIENNENT FOUS', '#ffd166'), 2000);
+  }
 }
 
 function spawnWave() {
@@ -370,8 +380,8 @@ function spawnWave() {
     for (let i = 0; i < Math.floor(n / 5); i++) list.push('sloop');
   } else {
     // boss surprise de temps en temps
-    if (n >= 3 && Math.random() < 0.22) { bossType = pick(['kraken', 'ghost', 'sow', 'boss']); surprise = true; list.push(bossType); }
-    const count = Math.max(1, 2 + Math.floor(n * 1.2) - (surprise ? 3 : 0));
+    if ((n >= 3 && Math.random() < 0.22) || (game.gab && n >= 2 && Math.random() < 0.6)) { bossType = pick(['kraken', 'ghost', 'sow', 'boss']); surprise = true; list.push(bossType); }
+    const count = Math.max(1, 2 + Math.floor(n * 1.2) - (surprise ? 3 : 0)) * (game.gab ? 2 : 1);
     for (let i = 0; i < count; i++) {
       const r = Math.random();
       if (n >= 3 && r < 0.12 + n * 0.01) list.push('galleon');
@@ -389,6 +399,7 @@ function spawnWave() {
       tries++;
     } while (tries < 30 && (game.islands.some(o => dist2(x, y, o.x, o.y) < (o.r + 120) ** 2) || dist2(x, y, p.x, p.y) < 700 ** 2));
     const s = makeShip(type, x, y, 1);
+    if (game.gab) s.T = Object.assign({}, s.T, { speed: s.T.speed * 1.6, turn: s.T.turn * 1.5, reload: Math.min(s.T.reload, 99) * 0.5, pigs: s.T.pigs ? s.T.pigs + 1 : 0 });
     if (type === 'sow' || type === 'kraken') { const a = rand(0, TAU); s.x = clamp(p.x + Math.cos(a) * 650, 150, WORLD - 150); s.y = clamp(p.y + Math.sin(a) * 650, 150, WORLD - 150); }
     // les ennemis deviennent plus coriaces au fil des vagues
     const k = 1 + (n - 1) * 0.08;
@@ -1000,6 +1011,32 @@ function announce(txt, color = '#ffd166') {
   announceTimer = setTimeout(() => el.classList.remove('show'), 1400);
 }
 
+// ---------- Mode GAB ----------
+function isGab() { return (profile.name || '').trim().toLowerCase() === 'gab'; }
+function firework(x, y, size = 1) {
+  const hue = rand(0, 360);
+  for (let i = 0; i < 26 * size; i++) {
+    const a = rand(0, TAU), sp = rand(120, 380) * size;
+    part({ k: 'spark', x, y, z: rand(40, 120), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, vz: rand(-40, 160), life: rand(0.6, 1.1), max: 1.1, c: `hsl(${(hue + rand(-30, 30)) % 360},100%,${rand(55, 75)}%)`, s: rand(2.5, 4.5) });
+  }
+  part({ k: 'ring', x, y, life: 0.5, max: 0.5, s: 20 * size, c: `hsl(${hue},100%,70%)` });
+  fireBurst(x, y, 6, size);
+}
+function updateGab(dt) {
+  const P = game.player; if (!P || P.dead) return;
+  game.gabT = (game.gabT || 0) - dt;
+  if (game.gabT <= 0) {
+    game.gabT = rand(0.12, 0.3);
+    firework(P.x + rand(-500, 500), P.y + rand(-320, 320), rand(0.7, 1.5));
+    if (Math.random() < 0.35) { Sound.boom(0.25); shake(2); }
+  }
+  // traînée arc-en-ciel derrière le navire
+  if (P.speed > 30) part({ k: 'spark', x: P.x - Math.cos(P.a) * 40 + rand(-8, 8), y: P.y - Math.sin(P.a) * 40 + rand(-8, 8), z: 5, vx: rand(-20, 20), vy: rand(-20, 20), vz: rand(20, 60), life: 0.8, max: 0.8, c: `hsl(${(game.t * 400) % 360},100%,60%)`, s: 4 });
+  if (Math.random() < dt * 0.5) floatText(P.x + rand(-60, 60), P.y - 70, pick(['GAB !!!', 'IMBATTABLE', 'LE BOSS C\'EST GAB', 'TROP FORT', 'GAAAAB']), `hsl(${rand(0, 360)},100%,65%)`, 22);
+  // les ennemis sont déchaînés : ils tirent dans tous les sens
+  for (const s of game.ships) if (!s.dead && s.team === 1 && !s.T.custom && Math.random() < dt * 0.6) { tryFire(s, -1); tryFire(s, 1); }
+}
+
 function damageShip(s, dmg, from, hx, hy) {
   if (s.dead) return;
   if (s.team === 0 && from === 'ram') dmg /= Math.sqrt(perks.ramMul);
@@ -1047,6 +1084,10 @@ function killShip(s, from) {
     if (opts.gore) for (let i = 0; i < 30; i++) part({ k: 'meat', x: s.x, y: s.y, z: 80, vx: rand(-350, 350), vy: rand(-350, 350), vz: rand(100, 400), rot: rand(0, TAU), vr: rand(-10, 10), life: 3, max: 3, s: rand(6, 12) });
     for (let i = 0; i < 6; i++) game.swimmers.push({ x: s.x + rand(-60, 60), y: s.y + rand(-60, 60), vx: 0, vy: 0, t: 0, life: rand(6, 10), kind: 'pig', a: rand(0, TAU) });
     Sound.squeal(1);
+  }
+  if (game.gab && s.team !== 0) {
+    for (let i = 0; i < 4; i++) setTimeout(() => firework(s.x + rand(-120, 120), s.y + rand(-120, 120), 1.4), i * 120);
+    setTimeout(() => explosion(s.x, s.y, 170, 45, 0), 150);
   }
   // le mât tombe
   if (!T.custom) part({ k: 'mast', x: s.x, y: s.y, z: 10, vx: rand(-60, 60), vy: rand(-60, 60), vz: 160, rot: s.a + Math.PI / 2, vr: rand(-4, 4), life: 3, max: 3, L: T.L * 0.8, c: T.sail });
@@ -1137,7 +1178,7 @@ function updatePig(g, dt) {
 }
 
 function pigHit(g, s) {
-  if (g.team === 0) game.rage = Math.min(1, game.rage + g.dmg / 320 * (1 + 0.12 * upLevel('rage')));
+  if (g.team === 0) game.rage = Math.min(1, game.rage + g.dmg / 320 * (1 + 0.12 * upLevel('rage')) * (game.gab ? 1.5 : 1));
   const v = Sound.vol(g.x, g.y);
   Sound.splat(v); Sound.crunch(v * 0.7);
   if (Math.random() < 0.4) Sound.squeal(v);
@@ -1351,6 +1392,7 @@ function update(dt) {
   updateBombs(dt);
   updateMegas(dt);
   updateWeather(dt);
+  if (game.gab) updateGab(dt);
   updateTreasure(dt);
 
   for (let i = game.decals.length - 1; i >= 0; i--) { game.decals[i].life -= dt; if (game.decals[i].life <= 0) game.decals.splice(i, 1); }
@@ -1719,6 +1761,12 @@ function drawShip(s) {
   }
   ctx.restore();
 
+  // pseudo au-dessus du navire du joueur
+  if (s.team === 0 && !s.dead && profile.name) {
+    ctx.font = '900 15px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 4; ctx.strokeStyle = OUTLINE; ctx.strokeText(profile.name, s.x, s.y - Wd - 26);
+    ctx.fillStyle = game.gab ? `hsl(${(game.t * 300) % 360},100%,65%)` : '#fff'; ctx.fillText(profile.name, s.x, s.y - Wd - 26);
+  }
   // barre de vie des ennemis
   if (!s.dead && s.team !== 0 && s.hp < s.maxHp) {
     const w = Math.min(80, L * 0.8);
@@ -2127,6 +2175,13 @@ function render() {
   }
   drawBombs();
   drawTreasure();
+  if (game.gab && game.player && !game.player.dead) {
+    const P = game.player, r = 70 + Math.sin(game.t * 6) * 8;
+    for (let i = 0; i < 3; i++) {
+      ctx.strokeStyle = `hsla(${(game.t * 300 + i * 120) % 360},100%,60%,0.7)`; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(P.x, P.y, r + i * 12, game.t * (3 + i), game.t * (3 + i) + Math.PI * 1.3); ctx.stroke();
+    }
+  }
   for (const m of game.megas) drawPig(m.x, m.y, 25, Math.atan2(m.vy, m.vx), m.wing, false, 3.6, profile.equip.pig);
   for (const b of game.bolts) {
     ctx.globalAlpha = b.life / 0.3;
@@ -2146,6 +2201,15 @@ function render() {
     const g = ctx.createRadialGradient(W / 2, H / 2, 90 * ZOOM * flick, W / 2, H / 2, 330 * ZOOM * flick);
     g.addColorStop(0, 'rgba(255,200,120,0.06)'); g.addColorStop(0.5, 'rgba(5,10,25,0.55)'); g.addColorStop(1, 'rgba(2,4,12,0.9)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  if (game.gab && game.state === 'play') {
+    const k = 0.07 + Math.max(0, Math.sin(game.t * 4)) * 0.08;
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, `hsla(${(game.t * 120 + i * 60) % 360},100%,55%,${k})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.font = '900 18px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.lineWidth = 4; ctx.strokeStyle = OUTLINE; ctx.strokeText('⚡ MODE GAB ⚡', W / 2, 10 + Math.sin(game.t * 5) * 3);
+    ctx.fillStyle = `hsl(${(game.t * 200) % 360},100%,65%)`; ctx.fillText('⚡ MODE GAB ⚡', W / 2, 10 + Math.sin(game.t * 5) * 3);
   }
   // ---- météo ----
   const wth = game.weather;
@@ -2218,6 +2282,7 @@ function render() {
     const hue = Math.sin(game.t * 0.6) * 20 * d + (hi > 0.05 ? (game.t * 25 * hi) % 360 * (hi > 0.6 ? 1 : 0) + Math.sin(game.t * 0.3) * 25 * hi : 0);
     if (Math.abs(hue) > 0.5) parts.push(`hue-rotate(${hue.toFixed(0)}deg)`);
     if (hi > 0.05) parts.push(`contrast(${(1 + hi * 0.15).toFixed(2)})`);
+    if (game.gab && game.state === 'play') parts.push(`saturate(1.5)`);
     if (d > 0.6) parts.push(`blur(${Math.min(0.7, (d - 0.6) * 1.2).toFixed(2)}px)`);
     const f = parts.length ? parts.join(' ') : 'none';
     if (f !== lastFilter) { canvas.style.filter = f; lastFilter = f; }
@@ -2307,7 +2372,7 @@ function gameOver() {
   saveProfile();
   checkProfileAchievements();
   const stat = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
-  $('overText').innerHTML = stat(game.score.toLocaleString('fr-FR'), 'points') + stat(game.wave, 'vague') + stat(game.kills, 'navires coulés')
+  $('overText').innerHTML = (profile.name ? `<div class="full">Capitaine ${profile.name.replace(/[&<>"']/g, '')}${game.gab ? ' ⚡' : ''}</div>` : '') + stat(game.score.toLocaleString('fr-FR'), 'points') + stat(game.wave, 'vague') + stat(game.kills, 'navires coulés')
     + stat('+' + earned.toLocaleString('fr-FR') + ' 🪙', 'doublons') + stat('+' + xp, 'XP')
     + (profile.level > lvlBefore ? '<div class="full" style="color:#2a9d8f">⭐ NIVEAU ' + profile.level + ' : ' + rankName(profile.level) + ' !</div>' : '')
     + (record ? '<div class="full" style="color:#d62828">🏆 NOUVEAU RECORD !</div>' : `<div class="full">Record : ${best.toLocaleString('fr-FR')}</div>`);
@@ -2316,7 +2381,7 @@ function gameOver() {
 function toMenu() {
   game.state = 'menu';
   game.player = null; game.ships = []; game.drunk = 0; game.high = 0; game.visions = []; game.bombs = []; game.treasure = null;
-  game.megas = []; game.weather = null; game.bolts = [];
+  game.megas = []; game.weather = null; game.bolts = []; game.gab = false;
   canvas.style.filter = 'none'; lastFilter = 'none';
   $('hud').classList.add('hidden');
   document.body.classList.remove('playing');
@@ -2336,6 +2401,11 @@ $('title').addEventListener('pointerup', e => {
 });
 $('cheatOk').onclick = () => { if (tryCheat($('cheatInput').value)) { $('cheatInput').value = ''; $('cheatBox').classList.add('hidden'); } };
 $('cheatInput').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('cheatOk').click(); });
+$('nameInput').value = profile.name || '';
+function refreshName() { $('gabHint').classList.toggle('hidden', !isGab()); $('title').classList.toggle('gabtitle', isGab()); }
+$('nameInput').addEventListener('input', e => { profile.name = e.target.value.replace(/[<>]/g, '').slice(0, 16); saveProfile(); refreshName(); });
+$('nameInput').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') e.target.blur(); });
+refreshName();
 $('playBtn').onclick = startGame;
 $('againBtn').onclick = startGame;
 $('menuBtn').onclick = toMenu;

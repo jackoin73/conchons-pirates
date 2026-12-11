@@ -276,3 +276,8 @@ h2 small { font-size: 16px; color: #2b1a0e; text-shadow: none; }
 #overText .full { grid-column: 1 / -1; font-weight: bold; }
 .overbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
 .overbtns .big { grid-column: 1 / -1; }
+.namefield { display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 14px; margin-bottom: 6px; }
+.namefield input { flex: 1; min-width: 0; font-family: inherit; font-size: 16px; font-weight: bold; padding: 6px 10px; border: 3px solid #1a1a1a; border-radius: 10px; background: #fff7e6; color: #1a1a1a; }
+#gabHint { margin: 0 0 6px; font-size: 13px; font-weight: 900; color: #c9184a; animation: pulse 0.8s infinite; }
+.gabtitle { animation: rainbow 1.2s linear infinite; }
+@keyframes rainbow { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }

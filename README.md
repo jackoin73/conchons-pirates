@@ -50,6 +50,14 @@ Sur iPhone/Android : « Ajouter à l'écran d'accueil » pour le lancer en plein
 - **33 succès** avec récompenses.
 - Record, progression et réglages sauvegardés sur le téléphone.
 
+### Pseudo et mode GAB
+Écris ton pseudo dans le menu (champ « Capitaine ») : il s'affiche au-dessus de ton navire et sur l'écran de fin de partie, et il est sauvegardé.
+
+Si tu t'appelles **gab** (majuscules ou pas), tu passes en **MODE GAB** :
+- Toi : coque ×3, dégâts ×2,5, rechargement 2× plus rapide, +30 % de vitesse, régénération, 3 cochons de plus par bordée, aimant géant, réserves de rhum, joints et cochons dorés.
+- Les ennemis : deux fois plus nombreux, plus rapides, tirent sans arrêt et des boss surprise débarquent dès la vague 2.
+- Partout : feux d'artifice, explosions en chaîne à chaque navire coulé, traînée et aura arc-en-ciel, écran qui pulse en couleurs.
+
 ### Son
 Bruitages et musique (« What shall we do with a drunken sailor », air traditionnel) entièrement synthétisés. La musique accélère pendant les boss, devient bancale quand tu es bourré et ralentit quand tu planes. Son et musique se coupent dans le menu.
 
