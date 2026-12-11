@@ -6,7 +6,7 @@ html, body {
   user-select: none; -webkit-user-select: none; touch-action: none;
   overscroll-behavior: none;
 }
-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 .hidden { display: none !important; }
 
 button { font-family: inherit; cursor: pointer; touch-action: none; }
@@ -105,3 +105,54 @@ details ul { padding-left: 18px; margin: 8px 0 0; font-size: 14px; }
   .opt { margin: 4px 0; font-size: 15px; }
   .firebtn { width: 92px; height: 92px; }
 }
+
+/* ---- Boutique, succès, boss, toasts ---- */
+.wallet { font-weight: 900; font-size: 18px; margin: 4px 0 6px; color: #2b1a0e; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row2 button { margin: 4px 0; }
+.panel.wide { max-width: 760px; }
+#shopTabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+#shopTabs button { margin: 0; padding: 8px 4px; font-size: 14px; }
+#shopTabs button.on { background: #d62828; color: #fff; }
+#shopGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; text-align: left; }
+.item { display: flex; flex-direction: column; gap: 6px; background: #fff7e6; border: 3px solid #1a1a1a; border-radius: 12px; padding: 8px; }
+.item.eq { background: #ffe8a3; }
+.item .prev { width: 100%; height: 90px; border-radius: 8px; border: 2px solid #1a1a1a; background: #1679a6; }
+.item .prev.big { display: flex; align-items: center; justify-content: center; font-size: 50px; background: #2b1a3e; }
+.iinfo b { display: block; font-size: 16px; }
+.iinfo span { font-size: 13px; }
+.item button { margin: 0 !important; padding: 8px !important; font-size: 16px !important; }
+.item button.buy { background: #ffd166; }
+.item button.no { opacity: .6; }
+.item button:disabled { background: #cfe8cf; box-shadow: none; }
+.note { font-size: 13px; font-style: italic; grid-column: 1 / -1; margin: 4px 0; }
+#achList { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; text-align: left; }
+.ach { display: flex; gap: 10px; align-items: center; background: #e9dcc0; border: 3px solid #1a1a1a; border-radius: 10px; padding: 6px 8px; opacity: .7; }
+.ach.ok { background: #ffe8a3; opacity: 1; }
+.ach b { display: block; font-size: 15px; }
+.ach span { font-size: 12px; }
+.ach small { margin-left: auto; font-weight: bold; white-space: nowrap; font-size: 12px; }
+.tic { font-size: 28px; }
+h2 small { font-size: 16px; color: #2b1a0e; text-shadow: none; }
+
+#toast {
+  position: fixed; left: 50%; top: max(10px, env(safe-area-inset-top)); transform: translate(-50%, -150%);
+  display: flex; gap: 10px; align-items: center; background: #f4e1b5; color: #2b1a0e; border: 4px solid #1a1a1a; border-radius: 14px;
+  padding: 8px 14px; box-shadow: 0 6px 0 #1a1a1a; transition: transform .3s; z-index: 50; pointer-events: none; min-width: 240px;
+}
+#toast.show { transform: translate(-50%, 0); }
+#toast b { display: block; }
+#toast small { font-weight: bold; color: #8a4b0f; }
+
+#bossbar {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(44vw, 380px); text-align: center; font-weight: 900; text-shadow: 2px 2px 0 #000; font-size: 15px;
+}
+#bossbar > div { height: 16px; background: #000a; border: 3px solid #1a1a1a; border-radius: 8px; overflow: hidden; }
+#bossfill { height: 100%; width: 100%; background: linear-gradient(#ff6fa1, #b0124a); transition: width .15s; }
+@media (orientation: portrait) { #bossbar { bottom: auto; top: 110px; width: 70vw; } }
+
+.bar.weed > div { background: linear-gradient(#9be564, #3a7d1a); width: 0; }
+#buttons .col { display: flex; flex-direction: column; gap: 10px; }
+.weedbtn { background: radial-gradient(circle at 35% 30%, #c8f5a8, #4f9a2a); }
+@media (max-height: 420px) { .rumbtn { width: 58px; height: 58px; font-size: 24px; } #buttons .col { gap: 6px; } }

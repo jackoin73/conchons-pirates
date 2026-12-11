@@ -1,0 +1,25 @@
+{
+  "packageId": "io.github.jackoin73.cochonspirates",
+  "host": "jackoin73.github.io",
+  "name": "Cochons Pirates",
+  "launcherName": "Cochons Pirates",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "themeColor": "#0b3d5c",
+  "navigationColor": "#0b3d5c",
+  "backgroundColor": "#0b3d5c",
+  "enableNotifications": false,
+  "startUrl": "/conchons-pirates/",
+  "iconUrl": "https://jackoin73.github.io/conchons-pirates/icon-512.png",
+  "maskableIconUrl": "https://jackoin73.github.io/conchons-pirates/icon-512.png",
+  "webManifestUrl": "https://jackoin73.github.io/conchons-pirates/manifest.json",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "signingKey": { "path": "./cochons-pirates.keystore", "alias": "cochons" },
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": { "enabled": true }
+  },
+  "minSdkVersion": 21
+}

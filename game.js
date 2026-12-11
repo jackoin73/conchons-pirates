@@ -17,7 +17,7 @@ const WORLD = 3200;
 
 // ---------- Canvas ----------
 const canvas = $('game');
-const ctx = canvas.getContext('2d');
+let ctx = canvas.getContext('2d');
 let W = 0, H = 0, DPR = 1, ZOOM = 1;
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -33,11 +33,13 @@ const save = {
   get(k, d) { try { const v = localStorage.getItem('cp_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('cp_' + k, JSON.stringify(v)); } catch (e) { /* rien */ } },
 };
-const opts = { drunk: save.get('drunk', false), sound: save.get('sound', true), gore: save.get('gore', true) };
+const opts = { drunk: save.get('drunk', false), high: save.get('high', false), sound: save.get('sound', true), gore: save.get('gore', true) };
 $('optDrunk').checked = opts.drunk;
 $('optSound').checked = opts.sound;
 $('optGore').checked = opts.gore;
 $('optDrunk').onchange = e => { opts.drunk = e.target.checked; save.set('drunk', opts.drunk); };
+$('optHigh').checked = opts.high;
+$('optHigh').onchange = e => { opts.high = e.target.checked; save.set('high', opts.high); };
 $('optSound').onchange = e => { opts.sound = e.target.checked; save.set('sound', opts.sound); };
 $('optGore').onchange = e => { opts.gore = e.target.checked; save.set('gore', opts.gore); };
 
@@ -95,6 +97,8 @@ const Sound = {
   pickup() { if (!this.ok()) return; this.tone('square', 600, 1200, 0.1, 0.12); this.tone('square', 900, 1800, 0.12, 0.1, 0.08); },
   bigBoom(v = 1) { if (!this.ok() || v <= 0.02) return; this.noise(1.2, 250, 1.0 * v); this.tone('sine', 90, 25, 0.9, 0.9 * v); },
   chomp(v = 1) { if (!this.ok() || v <= 0.02) return; this.noise(0.1, 800, 0.6 * v); this.noise(0.1, 800, 0.6 * v, 'lowpass', 0.12); },
+  cough() { if (!this.ok()) return; for (let i = 0; i < 3; i++) this.noise(0.15, 900, 0.5, 'bandpass', i * 0.22); },
+  giggle() { if (!this.ok()) return; for (let i = 0; i < 4; i++) this.tone('triangle', 700 - i * 40, 500 - i * 40, 0.09, 0.12, i * 0.12); },
   vomit() { if (!this.ok()) return; this.tone('sawtooth', 160, 70, 0.7, 0.25); this.noise(0.8, 700, 0.4); },
 };
 
@@ -132,6 +136,7 @@ fireBtn.addEventListener('pointerup', fireUp);
 fireBtn.addEventListener('pointercancel', fireUp);
 fireBtn.addEventListener('pointerleave', fireUp);
 rumBtn.addEventListener('pointerdown', e => { e.preventDefault(); Sound.init(); drinkRum(); });
+$('weedBtn').addEventListener('pointerdown', e => { e.preventDefault(); Sound.init(); smokeJoint(); });
 $('pauseBtn').addEventListener('click', () => setPause(true));
 window.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -140,6 +145,7 @@ window.addEventListener('keydown', e => {
   input.keys[e.code] = true;
   if (e.code === 'Space') input.fire = true;
   if (e.code === 'KeyR') drinkRum();
+  if (e.code === 'KeyF') smokeJoint();
   if (e.code === 'KeyP' || e.code === 'Escape') { if (game.state === 'play') setPause(true); else if (game.state === 'pause') setPause(false); }
 });
 window.addEventListener('keyup', e => { input.keys[e.code] = false; if (e.code === 'Space') input.fire = false; });
@@ -151,8 +157,13 @@ const SHIPS = {
   brig:    { name: 'Brick', L: 82, Wd: 28, hp: 90, speed: 120, turn: 1.5, pigs: 3, reload: 2.8, dmg: 8, hull: '#3b4a5a', deck: '#7d8a96', sail: '#d9d0c0', flag: '#1a1a1a', crew: 8, score: 200 },
   galleon: { name: 'Galion', L: 115, Wd: 40, hp: 200, speed: 85, turn: 1.0, pigs: 5, reload: 3.3, dmg: 9, hull: '#5a2a2a', deck: '#9e6b4a', sail: '#e8dcc0', flag: '#2a2a2a', crew: 14, score: 450 },
   brulot:  { name: 'Brûlot', L: 52, Wd: 20, hp: 28, speed: 200, turn: 2.4, pigs: 0, reload: 99, dmg: 0, hull: '#2a2a2a', deck: '#5a4030', sail: '#ff7b00', flag: '#ff3b00', crew: 3, score: 150, kamikaze: true },
-  boss:    { name: 'Le Jambon Noir', L: 160, Wd: 54, hp: 700, speed: 78, turn: 0.8, pigs: 7, reload: 2.4, dmg: 10, hull: '#151515', deck: '#3a2a20', sail: '#2a2a2a', flag: '#ff2a6d', crew: 24, score: 3000, boss: true },
+  boss:    { name: 'Le Jambon Noir', L: 160, Wd: 54, hp: 700, speed: 78, turn: 0.8, pigs: 7, reload: 2.4, dmg: 10, hull: '#151515', deck: '#3a2a20', sail: '#2a2a2a', flag: '#ff2a6d', crew: 24, score: 3000, boss: true, ach: 'jambon', coins: 300 },
+  ghost:   { name: 'Le Hollandais Volant', L: 120, Wd: 40, hp: 520, speed: 150, turn: 1.6, pigs: 5, reload: 1.9, dmg: 9, hull: '#2f5d50', deck: '#5f9f86', sail: '#c8ffe8', flag: '#76ff03', crew: 12, score: 3500, boss: true, ghost: true, ach: 'ghost', coins: 350 },
+  kraken:  { name: 'Le Kraken', L: 130, Wd: 130, hp: 650, speed: 45, turn: 1.2, pigs: 0, reload: 99, dmg: 0, hull: '#5b2a86', deck: '#7b3fa8', sail: '#000', flag: '#000', crew: 0, score: 4000, boss: true, custom: 'kraken', ach: 'kraken', coins: 400 },
+  tentacle:{ name: 'Tentacule', L: 70, Wd: 48, hp: 45, speed: 0, turn: 0, pigs: 0, reload: 99, dmg: 0, hull: '#7b3fa8', deck: '#9d5cc9', sail: '#000', flag: '#000', crew: 0, score: 80, custom: 'tentacle', noCollide: true },
+  sow:     { name: 'Mamie Truie', L: 150, Wd: 100, hp: 600, speed: 125, turn: 1.4, pigs: 0, reload: 99, dmg: 0, hull: '#ff9eb5', deck: '#e5738f', sail: '#000', flag: '#000', crew: 0, score: 4000, boss: true, custom: 'sow', noCollide: true, ach: 'sow', coins: 400 },
 };
+const BOSS_CYCLE = ['boss', 'kraken', 'ghost', 'sow'];
 
 // ---------- État du jeu ----------
 const game = {
@@ -160,10 +171,16 @@ const game = {
   player: null, ships: [], pigs: [], parts: [], decals: [], swimmers: [], sharks: [], pickups: [], texts: [], islands: [],
   cam: { x: 0, y: 0, shake: 0, rot: 0 },
   drunk: 0, rum: 3, golden: 0, waveDelay: 0, flash: 0, hicT: 5,
+  bombs: [], treasure: null, coinsRun: 0, rumsDrunk: 0, waveDamage: 0, map: null,
+  high: 0, joints: 2, jointsSmoked: 0, gigT: 4, visions: [],
 };
 
 function makeShip(type, x, y, team) {
-  const T = SHIPS[type];
+  let T = SHIPS[type];
+  if (type === 'player') {
+    const sk = SHIP_SKINS[profile.equip.ship] || SHIP_SKINS.classic;
+    T = Object.assign({}, T, { hull: sk.hull, deck: sk.deck, sail: sk.sail, flag: sk.flag, mark: sk.mark, pattern: sk.pattern });
+  }
   return {
     type, T, x, y, a: rand(0, TAU), vx: 0, vy: 0, speed: 0, team,
     hp: T.hp, maxHp: T.hp, reloadL: rand(0.5, 1.5), reloadR: rand(0.5, 1.5),
@@ -200,7 +217,11 @@ function startGame() {
     state: 'play', t: 0, wave: 0, score: 0, combo: 1, comboT: 0, kills: 0,
     ships: [], pigs: [], parts: [], decals: [], swimmers: [], sharks: [], pickups: [], texts: [],
     drunk: opts.drunk ? 0.7 : 0, rum: 3, golden: 0, waveDelay: 1.2, waveReady: false, waveEnding: false, flash: 0, hicT: 5,
+    bombs: [], treasure: null, coinsRun: 0, rumsDrunk: 0, waveDamage: 0,
+    high: opts.high ? 0.65 : 0, joints: 2, jointsSmoked: 0, gigT: 4, visions: [],
   });
+  game.map = MAPS[profile.equip.map] || MAPS.caraibes;
+  profile.stats.games++; saveProfile();
   game.islands = makeIslands();
   game.player = makeShip('player', WORLD / 2, WORLD / 2, 0);
   game.player.a = -Math.PI / 2;
@@ -216,11 +237,15 @@ function spawnWave() {
   game.wave++;
   const n = game.wave;
   const list = [];
+  let bossType = null, surprise = false;
   if (n % 5 === 0) {
-    list.push('boss');
+    bossType = BOSS_CYCLE[(n / 5 - 1) % BOSS_CYCLE.length];
+    list.push(bossType);
     for (let i = 0; i < Math.floor(n / 5); i++) list.push('sloop');
   } else {
-    const count = 2 + Math.floor(n * 1.2);
+    // boss surprise de temps en temps
+    if (n >= 3 && Math.random() < 0.22) { bossType = pick(['kraken', 'ghost', 'sow', 'boss']); surprise = true; list.push(bossType); }
+    const count = Math.max(1, 2 + Math.floor(n * 1.2) - (surprise ? 3 : 0));
     for (let i = 0; i < count; i++) {
       const r = Math.random();
       if (n >= 3 && r < 0.12 + n * 0.01) list.push('galleon');
@@ -238,14 +263,35 @@ function spawnWave() {
       tries++;
     } while (tries < 30 && (game.islands.some(o => dist2(x, y, o.x, o.y) < (o.r + 120) ** 2) || dist2(x, y, p.x, p.y) < 700 ** 2));
     const s = makeShip(type, x, y, 1);
+    if (type === 'sow' || type === 'kraken') { const a = rand(0, TAU); s.x = clamp(p.x + Math.cos(a) * 650, 150, WORLD - 150); s.y = clamp(p.y + Math.sin(a) * 650, 150, WORLD - 150); }
     // les ennemis deviennent plus coriaces au fil des vagues
     const k = 1 + (n - 1) * 0.08;
     s.maxHp = s.hp = Math.round(s.T.hp * k);
     s.a = Math.atan2(p.y - y, p.x - x);
     game.ships.push(s);
   }
-  floatText(p.x, p.y - 90, n % 5 === 0 ? '☠ BOSS : LE JAMBON NOIR ☠' : 'VAGUE ' + n, n % 5 === 0 ? '#ff2a6d' : '#fff', 34, 2.5);
-  if (n % 5 === 0) Sound.bigBoom(0.6);
+  if (bossType) {
+    floatText(p.x, p.y - 120, (surprise ? 'SURPRISE ! ' : '') + '☠ ' + SHIPS[bossType].name.toUpperCase() + ' ☠', '#ff2a6d', 30, 3);
+    Sound.bigBoom(0.6);
+  }
+  floatText(p.x, p.y - 80, 'VAGUE ' + n, '#fff', 34, 2.5);
+  if (n >= 5) unlock('wave5');
+  if (n >= 10) unlock('wave10');
+  if (n >= 20) unlock('wave20');
+  game.waveDamage = 0;
+  // une épave au trésor apparaît parfois
+  if (!game.treasure && Math.random() < 0.65) spawnTreasure();
+}
+
+function spawnTreasure() {
+  const p = game.player;
+  let x, y, tries = 0;
+  do {
+    const a = rand(0, TAU), d = rand(450, 1100);
+    x = clamp(p.x + Math.cos(a) * d, 200, WORLD - 200); y = clamp(p.y + Math.sin(a) * d, 200, WORLD - 200); tries++;
+  } while (tries < 40 && game.islands.some(o => dist2(x, y, o.x, o.y) < (o.r + 80) ** 2));
+  game.treasure = { x, y, dig: 0, t: 0 };
+  floatText(p.x, p.y - 50, '🗺️ Un trésor est signalé !', '#ffd166', 20, 2);
 }
 
 // ---------- Particules, textes, décalques ----------
@@ -320,6 +366,7 @@ function broadside(s, side) {
       x: ox, y: oy, z: 14, vx: Math.cos(aa) * sp + s.vx * 0.6, vy: Math.sin(aa) * sp + s.vy * 0.6, vz: 260,
       team: s.team, owner: s, dmg: (T.dmg * (isP ? perks.dmg : 1 + (game.wave - 1) * 0.04)) * drunkBoost, life: 1.05, wing: rand(0, TAU),
       golden: explosive, burn: isP && perks.burn, delay: i * 0.05,
+      skin: isP ? profile.equip.pig : (T.ghost ? 'ghost' : null), trail: isP && profile.equip.pig === 'licorne',
     });
     smokeBurst(ox, oy, 2, '#e6e6e6', 0.8);
   }
@@ -332,7 +379,7 @@ function broadside(s, side) {
 }
 
 function tryFire(s, side) {
-  const rl = s.team === 0 ? s.T.reload * perks.reload * (1 - game.drunk * 0.3) : s.T.reload;
+  const rl = s.team === 0 ? s.T.reload * perks.reload * (1 - game.drunk * 0.3) * (1 + Math.min(1, game.high) * 0.45) : s.T.reload;
   if (side < 0 && s.reloadL <= 0) { broadside(s, -1); s.reloadL = rl; return true; }
   if (side > 0 && s.reloadR <= 0) { broadside(s, 1); s.reloadR = rl; return true; }
   return false;
@@ -358,6 +405,8 @@ function drinkRum() {
   if (game.state !== 'play' || !game.player || game.player.dead) return;
   if (game.rum <= 0) { floatText(game.player.x, game.player.y - 60, 'Plus de rhum !', '#ffd166', 20); return; }
   game.rum--;
+  game.rumsDrunk++; profile.stats.rums++;
+  if (game.rumsDrunk >= 6) unlock('drunk6');
   const p = game.player;
   p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.25);
   game.drunk += 0.38 / perks.liver;
@@ -365,6 +414,32 @@ function drinkRum() {
   floatText(p.x, p.y - 60, pick(['GLOU GLOU GLOU', 'YO HO HO !', 'À LA VÔTRE !', 'CUL SEC !']), '#ffd166', 24);
   for (let i = 0; i < 8; i++) part({ k: 'spark', x: p.x, y: p.y, z: 20, vx: rand(-100, 100), vy: rand(-100, 100), vz: rand(100, 200), life: 0.8, max: 0.8, c: '#ffd166', s: rand(3, 5) });
   if (game.drunk > 1.15) vomit();
+}
+
+// ---------- Joint ----------
+function smokeJoint() {
+  if (game.state !== 'play' || !game.player || game.player.dead) return;
+  if (game.joints <= 0) { floatText(game.player.x, game.player.y - 60, 'Plus d\'herbe…', '#9be564', 20); return; }
+  game.joints--;
+  game.jointsSmoked++;
+  const p = game.player;
+  game.high += 0.42;
+  p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.1);
+  Sound.cough();
+  floatText(p.x, p.y - 60, pick(['*KOF KOF*', 'Tranquiiille…', 'Peace & cochons', 'Oh la vache…']), '#9be564', 22);
+  for (let i = 0; i < 14; i++) part({ k: 'smoke', x: p.x + rand(-10, 10), y: p.y + rand(-10, 10), z: 20, vx: rand(-30, 30), vy: rand(-30, 30), vz: rand(20, 60), life: rand(1.5, 2.5), max: 2.5, c: '#cfe8c8', s: rand(10, 20) });
+  if (game.jointsSmoked >= 5) unlock('rasta');
+  if (game.high > 0.7 && game.drunk > 0.7) unlock('cocktail');
+  if (game.high > 1.2) badTrip();
+}
+
+function badTrip() {
+  const p = game.player;
+  floatText(p.x, p.y - 70, 'BAD TRIP… ZZZ', '#c77dff', 28, 2.5);
+  p.stun = 2.2;
+  game.high = opts.high ? 0.7 : 0.55;
+  for (let i = 0; i < 6; i++) setTimeout(() => game.player && floatText(game.player.x + rand(-30, 30), game.player.y - 40, 'Z', '#fff', 20 + i * 3, 1), i * 300);
+  unlock('badtrip');
 }
 
 function vomit() {
@@ -379,6 +454,8 @@ function vomit() {
   addDecal(p.x + Math.cos(a) * 60, p.y + Math.sin(a) * 60, 30, 'vomit');
   game.drunk = opts.drunk ? 0.8 : 0.6;
   p.stun = 1.2;
+  profile.stats.vomits++;
+  unlock('vomit');
 }
 
 // ---------- Ramassables ----------
@@ -386,9 +463,11 @@ const PICK = {
   rum:    { ic: '🍾', txt: '+1 RHUM' },
   golden: { ic: '🐖', txt: 'COCHONS DORÉS !' },
   repair: { ic: '🔨', txt: 'RÉPARATION' },
+  chest:  { ic: '💰', txt: 'COFFRE !' },
+  weed:   { ic: '🌿', txt: '+1 JOINT' },
 };
 function dropPickup(x, y, kind) {
-  kind = kind || pick(['rum', 'rum', 'golden', 'repair']);
+  kind = kind || (Math.random() < 0.12 ? 'chest' : pick(game.map && game.map.rum ? ['rum', 'rum', 'rum', 'weed', 'golden', 'repair'] : ['rum', 'rum', 'weed', 'golden', 'repair']));
   game.pickups.push({ x: x + rand(-20, 20), y: y + rand(-20, 20), kind, t: 0, life: 25 });
 }
 
@@ -438,6 +517,8 @@ function updateShip(s, dt) {
     return;
   }
   s.reloadL -= dt; s.reloadR -= dt;
+  if (T.custom) { updateCustom(s, dt); return; }
+  if (T.ghost) updateGhost(s, dt);
   s.stun = Math.max(0, s.stun - dt);
 
   let throttle = 0, turn = 0;
@@ -516,13 +597,23 @@ function updateShip(s, dt) {
   }
 
   const maxSp = T.speed * (s.team === 0 ? perks.speed : 1) * (s.hp < s.maxHp * 0.3 ? 0.8 : 1);
+  if (s.team === 0) {
+    // ivre : la barre est lourde, répond en retard et le navire tourne beaucoup moins bien
+    const dk = Math.min(1.2, game.drunk), hk = Math.min(1.2, game.high);
+    const resp = Math.max(1.2, 10 - dk * 7 - hk * 3);
+    s.helm = lerp(s.helm || 0, turn, 1 - Math.exp(-dt * resp));
+    turn = s.helm * (1 - dk * 0.5);
+    // et le rhum fait dériver le navire tout seul
+    turn += Math.sin(game.t * 0.8 + 1.3) * 0.35 * dk;
+  }
   s.a += turn * T.turn * dt * (0.4 + 0.6 * clamp(s.speed / maxSp + 0.3, 0, 1));
   const targetSp = throttle * maxSp;
   s.speed = lerp(s.speed, targetSp, 1 - Math.exp(-dt * 1.2));
   // vitesse dans l'axe du navire + dérive latérale amortie
   const fx = Math.cos(s.a), fy = Math.sin(s.a);
-  s.vx = lerp(s.vx, fx * s.speed, 1 - Math.exp(-dt * 3));
-  s.vy = lerp(s.vy, fy * s.speed, 1 - Math.exp(-dt * 3));
+  const grip = game.map && game.map.icy ? 0.8 : 3;
+  s.vx = lerp(s.vx, fx * s.speed, 1 - Math.exp(-dt * grip));
+  s.vy = lerp(s.vy, fy * s.speed, 1 - Math.exp(-dt * grip));
   s.x += s.vx * dt; s.y += s.vy * dt;
 
   // sillage
@@ -562,9 +653,144 @@ function updateShip(s, dt) {
   }
 }
 
+// ---------- Boss spéciaux ----------
+function retire(s) { s.dead = true; s.retired = true; s.sinkT = 2.5; }
+
+function updateGhost(s, dt) {
+  s.phaseT = (s.phaseT === undefined ? rand(4, 6) : s.phaseT) - dt;
+  if (s.phaseT <= 0) { s.phaseT = rand(5, 8); s.phase = 1.2; s.tele = false; Sound.splash(Sound.vol(s.x, s.y)); }
+  if (s.phase > 0) {
+    s.phase -= dt;
+    if (!s.tele && s.phase < 0.6) {
+      s.tele = true;
+      const p = game.player;
+      if (p) {
+        const a = rand(0, TAU), d = rand(260, 360);
+        s.x = clamp(p.x + Math.cos(a) * d, 100, WORLD - 100); s.y = clamp(p.y + Math.sin(a) * d, 100, WORLD - 100);
+        s.a = Math.atan2(p.y - s.y, p.x - s.x) + (Math.random() < 0.5 ? 1 : -1) * Math.PI / 2;
+        s.reloadL = Math.min(s.reloadL, 0.3); s.reloadR = Math.min(s.reloadR, 0.3);
+      }
+      smokeBurst(s.x, s.y, 12, '#9fffd0', 2);
+    }
+  }
+}
+
+function updateCustom(s, dt) {
+  const T = s.T, p = game.player;
+  const alive = p && !p.dead;
+  if (T.custom === 'kraken') {
+    if (alive) {
+      const d = Math.sqrt(dist2(s.x, s.y, p.x, p.y));
+      if (d > 280) { s.vx = (p.x - s.x) / d * T.speed; s.vy = (p.y - s.y) / d * T.speed; } else { s.vx *= 0.95; s.vy *= 0.95; }
+      s.spawnT = (s.spawnT || 1.5) - dt;
+      const tent = game.ships.filter(o => o.T.custom === 'tentacle' && !o.dead).length;
+      if (s.spawnT <= 0 && tent < 5) {
+        s.spawnT = s.hp < s.maxHp * 0.5 ? 1.6 : 2.6;
+        let x, y, tries = 0;
+        do { const a = rand(0, TAU), r = rand(90, 200); x = p.x + p.vx * 0.6 + Math.cos(a) * r; y = p.y + p.vy * 0.6 + Math.sin(a) * r; tries++; }
+        while (tries < 20 && game.islands.some(o => dist2(x, y, o.x, o.y) < (o.r + 30) ** 2));
+        const t = makeShip('tentacle', clamp(x, 60, WORLD - 60), clamp(y, 60, WORLD - 60), 1);
+        t.maxHp = t.hp = Math.round(45 * (1 + game.wave * 0.05));
+        t.life = 9; t.wind = 0; t.slam = 0.8; t.rise = 0;
+        game.ships.push(t);
+        splashAt(t.x, t.y, 1.4);
+        Sound.splash(Sound.vol(t.x, t.y));
+      }
+    }
+    s.a += dt * 0.2;
+  } else if (T.custom === 'tentacle') {
+    s.rise = Math.min(1, (s.rise || 0) + dt * 2);
+    s.life -= dt;
+    if (s.life <= 0) { splashAt(s.x, s.y, 1); retire(s); return; }
+    s.slam -= dt;
+    if (alive) {
+      const d = Math.sqrt(dist2(s.x, s.y, p.x, p.y));
+      s.a = Math.atan2(p.y - s.y, p.x - s.x);
+      if (s.wind > 0) {
+        s.wind -= dt;
+        if (s.wind <= 0) {
+          s.slam = 2.2;
+          splashAt(s.x + Math.cos(s.a) * 60, s.y + Math.sin(s.a) * 60, 1.5);
+          if (d < 135) {
+            damageShip(p, 15 * (1 + game.wave * 0.03), null, s.x + Math.cos(s.a) * 60, s.y + Math.sin(s.a) * 60);
+            debrisBurst(p.x, p.y, 10, p.T.hull, 1);
+            if (Math.random() < 0.5) ejectPirate(p, 1.2);
+            Sound.crunch(1); shake(12);
+            floatText(p.x, p.y - 40, 'SCHLAAAK !', '#c77dff', 22);
+          }
+        }
+      } else if (d < 125 && s.slam <= 0) s.wind = 0.8;
+    }
+    s.vx = s.vy = 0;
+  } else if (T.custom === 'sow') {
+    s.orbit = (s.orbit === undefined ? rand(0, TAU) : s.orbit) + dt * 0.55;
+    if (alive) {
+      const tx = p.x + Math.cos(s.orbit) * 270, ty = p.y + Math.sin(s.orbit) * 270;
+      const dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy) || 1;
+      const sp = Math.min(T.speed * 1.6, d * 2);
+      s.vx = lerp(s.vx, dx / d * sp, 1 - Math.exp(-dt * 2)); s.vy = lerp(s.vy, dy / d * sp, 1 - Math.exp(-dt * 2));
+      s.bombT = (s.bombT === undefined ? 2 : s.bombT) - dt;
+      if (s.bombT <= 0) {
+        s.bombT = s.hp < s.maxHp * 0.4 ? 0.9 : 1.5;
+        const n = s.hp < s.maxHp * 0.4 ? 3 : 1;
+        for (let i = 0; i < n; i++) game.bombs.push({ x: p.x + p.vx * 1.1 + rand(-70, 70), y: p.y + p.vy * 1.1 + rand(-70, 70), t: 1.3, max: 1.3, a: rand(0, TAU) });
+        Sound.oink(Sound.vol(s.x, s.y));
+      }
+    }
+    if (Math.hypot(s.vx, s.vy) > 10) s.a = Math.atan2(s.vy, s.vx);
+  }
+  s.x = clamp(s.x + s.vx * dt, 40, WORLD - 40); s.y = clamp(s.y + s.vy * dt, 40, WORLD - 40);
+  s.speed = Math.hypot(s.vx, s.vy);
+  if (s.fire > 0) { s.fire -= dt; s.hp -= 4 * dt; if (Math.random() < 0.5) fireBurst(s.x + rand(-20, 20), s.y + rand(-20, 20), 1, 0.8); if (s.hp <= 0) killShip(s, null); }
+}
+
+function updateBombs(dt) {
+  for (let i = game.bombs.length - 1; i >= 0; i--) {
+    const b = game.bombs[i];
+    b.t -= dt;
+    if (b.t <= 0) {
+      game.bombs.splice(i, 1);
+      explosion(b.x, b.y, 85, 22 * (1 + game.wave * 0.03), 1);
+      bloodBurst(b.x, b.y, 25, 1.2);
+      if (opts.gore) for (let k = 0; k < 4; k++) part({ k: 'meat', x: b.x, y: b.y, z: 15, vx: rand(-220, 220), vy: rand(-220, 220), vz: rand(150, 320), rot: rand(0, TAU), vr: rand(-10, 10), life: 2.5, max: 2.5, s: rand(4, 8) });
+    }
+  }
+}
+
+function updateTreasure(dt) {
+  const tr = game.treasure, p = game.player;
+  if (!tr || !p || p.dead) return;
+  tr.t += dt;
+  const near = dist2(tr.x, tr.y, p.x, p.y) < 85 * 85;
+  if (near && p.speed < 80) {
+    tr.dig += dt / 2.2;
+    if (Math.random() < 0.3) part({ k: 'drop', x: tr.x + rand(-20, 20), y: tr.y + rand(-20, 20), z: 2, vx: rand(-40, 40), vy: rand(-40, 40), vz: rand(80, 160), life: 0.6, max: 0.6, c: '#d8f3ff', s: 3 });
+  } else {
+    tr.dig = Math.max(0, tr.dig - dt * 0.4);
+    if (near && Math.random() < dt * 1.5) floatText(p.x, p.y - 50, 'Ralentis pour remonter le trésor !', '#ffd166', 14, 1);
+  }
+  if (tr.dig >= 1) {
+    const coins = Math.round(randi(150, 350) * (1 + game.wave * 0.1));
+    game.coinsRun += coins;
+    profile.stats.chests++;
+    let txt = '+' + coins + ' 🪙';
+    if (Math.random() < 0.3) { const g = randi(3, 10); profile.gems += g; txt += '  +' + g + ' 💎'; }
+    if (Math.random() < 0.5) { game.rum++; txt += '  +1 🍾'; }
+    saveProfile();
+    floatText(tr.x, tr.y - 40, 'TRÉSOR !', '#ffd166', 32, 2);
+    floatText(tr.x, tr.y - 5, txt, '#fff', 20, 2);
+    for (let i = 0; i < 40; i++) part({ k: 'spark', x: tr.x, y: tr.y, z: 10, vx: rand(-200, 200), vy: rand(-200, 200), vz: rand(150, 400), life: 1.2, max: 1.2, c: pick(['#ffd166', '#ffe08a', '#fff3b0']), s: rand(3, 6) });
+    Sound.pickup(); setTimeout(() => Sound.pickup(), 150);
+    game.treasure = null;
+    checkProfileAchievements();
+  }
+}
+
 function damageShip(s, dmg, from, hx, hy) {
   if (s.dead) return;
   if (s.team === 0 && from === 'ram') dmg /= Math.sqrt(perks.ramMul);
+  if (game.map && game.map.toxic) dmg *= 1.25;
+  if (s.team === 0) game.waveDamage += dmg;
   s.hp -= dmg;
   s.hitFlash = 1;
   // impact visible sur la coque (coordonnées locales)
@@ -587,21 +813,42 @@ function killShip(s, from) {
   debrisBurst(s.x, s.y, T.boss ? 80 : 35, T.hull, T.boss ? 1.6 : 1.2);
   smokeBurst(s.x, s.y, 14, '#444', 2);
   bloodBurst(s.x, s.y, T.boss ? 90 : 40, 1.4);
+  if (T.custom === 'kraken') {
+    for (const o of game.ships) if (o.T.custom === 'tentacle' && !o.dead) retire(o);
+    for (let i = 0; i < 6; i++) setTimeout(() => bloodBurst(s.x + rand(-60, 60), s.y + rand(-60, 60), 40, 1.6), i * 120);
+    if (opts.gore) for (let i = 0; i < 20; i++) part({ k: 'meat', x: s.x, y: s.y, z: 15, vx: rand(-300, 300), vy: rand(-300, 300), vz: rand(150, 400), rot: rand(0, TAU), vr: rand(-10, 10), life: 3, max: 3, s: rand(6, 12) });
+  }
+  if (T.custom === 'sow') {
+    for (let i = 0; i < 4; i++) setTimeout(() => bloodBurst(s.x + rand(-50, 50), s.y + rand(-50, 50), 50, 1.8), i * 100);
+    if (opts.gore) for (let i = 0; i < 30; i++) part({ k: 'meat', x: s.x, y: s.y, z: 80, vx: rand(-350, 350), vy: rand(-350, 350), vz: rand(100, 400), rot: rand(0, TAU), vr: rand(-10, 10), life: 3, max: 3, s: rand(6, 12) });
+    for (let i = 0; i < 6; i++) game.swimmers.push({ x: s.x + rand(-60, 60), y: s.y + rand(-60, 60), vx: 0, vy: 0, t: 0, life: rand(6, 10), kind: 'pig', a: rand(0, TAU) });
+    Sound.squeal(1);
+  }
   // le mât tombe
-  part({ k: 'mast', x: s.x, y: s.y, z: 10, vx: rand(-60, 60), vy: rand(-60, 60), vz: 160, rot: s.a + Math.PI / 2, vr: rand(-4, 4), life: 3, max: 3, L: T.L * 0.8, c: T.sail });
+  if (!T.custom) part({ k: 'mast', x: s.x, y: s.y, z: 10, vx: rand(-60, 60), vy: rand(-60, 60), vz: 160, rot: s.a + Math.PI / 2, vr: rand(-4, 4), life: 3, max: 3, L: T.L * 0.8, c: T.sail });
   while (s.crew > 0) ejectPirate(s, 1.3);
   if (T.kamikaze) {
     explosion(s.x, s.y, 130, 45, s.team);
   }
   if (s.team !== 0) {
     game.kills++;
+    profile.stats.kills++;
+    unlock('first_blood');
+    if (T.boss) profile.stats.bosses++;
+    if (T.ach) unlock(T.ach);
+    const coins = Math.round(T.score / 20) + (T.coins || 0);
+    game.coinsRun += coins;
     game.combo = game.comboT > 0 ? Math.min(game.combo + 1, 8) : 1;
     game.comboT = 4;
     const pts = T.score * game.combo;
     game.score += pts;
     floatText(s.x, s.y - 40, '+' + pts + (game.combo > 1 ? '  x' + game.combo : ''), '#ffd166', 24 + game.combo * 2);
+    floatText(s.x, s.y + 20, '+' + coins + ' 🪙', '#ffe08a', 16);
+    if (game.combo >= 5) unlock('combo5');
+    if (game.combo >= 8) unlock('combo8');
+    checkProfileAchievements();
     floatText(s.x, s.y - 10, pick(['COULÉ !', 'AU FOND !', 'BOUFFE DU POISSON !', 'GROUIK !', 'SAUCISSONNÉ !']), '#fff', 20);
-    if (Math.random() < 0.75 || T.boss) dropPickup(s.x, s.y);
+    if (Math.random() < (T.custom === 'tentacle' ? 0.12 : 0.75) || T.boss) dropPickup(s.x, s.y);
     if (T.boss) { dropPickup(s.x, s.y, 'rum'); dropPickup(s.x, s.y, 'golden'); dropPickup(s.x, s.y, 'repair'); }
   } else {
     setTimeout(gameOver, 2200);
@@ -633,7 +880,7 @@ function updatePig(g, dt) {
   if (g.golden && Math.random() < 0.5) part({ k: 'spark', x: g.x, y: g.y, z: g.z, vx: 0, vy: 0, vz: 0, life: 0.3, max: 0.3, c: '#ffd166', s: 3 });
   // collision avec les navires
   for (const s of game.ships) {
-    if (s.dead || s.team === g.team) continue;
+    if (s.dead || s.team === g.team || s.phase > 0) continue;
     const dx = g.x - s.x, dy = g.y - s.y;
     if (dx * dx + dy * dy > (s.T.L * 0.6) ** 2) continue;
     const c = Math.cos(s.a), sn = Math.sin(s.a);
@@ -681,7 +928,7 @@ function shipCollisions() {
   for (let i = 0; i < ships.length; i++) {
     const a = ships[i]; if (a.dead) continue;
     for (let j = i + 1; j < ships.length; j++) {
-      const b = ships[j]; if (b.dead) continue;
+      const b = ships[j]; if (b.dead || b.T.noCollide || a.T.noCollide) continue;
       const ra = a.T.L * 0.38, rb = b.T.L * 0.38;
       const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
       if (d >= ra + rb || d === 0) continue;
@@ -703,6 +950,7 @@ function shipCollisions() {
           const mulA = a.team === 0 ? perks.ramMul : 1, mulB = b.team === 0 ? perks.ramMul : 1;
           damageShip(b, base * (0.5 + Math.max(0, aFront)) * mulA, a.team === 0 ? 'player' : 'ram', hx, hy);
           damageShip(a, base * (0.5 + Math.max(0, bFront)) * mulB, b.team === 0 ? 'player' : 'ram', hx, hy);
+          if ((a.team === 0 && b.dead) || (b.team === 0 && a.dead)) unlock('ram');
           debrisBurst(hx, hy, 14, a.T.hull, 1);
           bloodBurst(hx, hy, 12, 0.8);
           if (Math.random() < 0.6) ejectPirate(Math.random() < 0.5 ? a : b, 1.2);
@@ -757,6 +1005,7 @@ function updateSwimmers(dt) {
     const p = game.player;
     if (s.kind === 'pig' && p && !p.dead && dist2(s.x, s.y, p.x, p.y) < 50 * 50) {
       Sound.oink(0.6);
+      profile.stats.saved++;
       if (Math.random() < 0.25) { game.golden++; floatText(s.x, s.y - 20, 'Cochon repêché ! +1 bordée dorée', '#ffd166', 16); }
       sw.splice(i, 1); continue;
     }
@@ -766,7 +1015,7 @@ function updateSwimmers(dt) {
 
 function updateSharks(dt) {
   const sw = game.swimmers.filter(s => s.kind === 'pirate' || s.kind === 'pig');
-  const want = Math.min(5, Math.ceil(sw.length / 3));
+  const want = Math.min(8, Math.ceil(sw.length / 3 * ((game.map && game.map.sharks) || 1)));
   const p = game.player;
   while (game.sharks.length < want && p) {
     const a = rand(0, TAU);
@@ -793,8 +1042,9 @@ function updateSharks(dt) {
       Sound.chomp(Sound.vol(s.x, s.y));
       bloodBurst(s.x, s.y, 30, 0.9);
       addDecal(s.x, s.y, 45, 'blood');
+      if (s.kind === 'pirate') { profile.stats.eaten++; }
       if (s.kind === 'pirate' && s.team === 1) { game.score += 25; floatText(s.x, s.y - 20, pick(['CROUNCH ! +25', 'MIAM ! +25', 'REQUIN NOURRI +25']), '#ff5a5a', 18); }
-      else if (s.kind === 'pig') floatText(s.x, s.y - 20, 'Pauvre cochon…', '#ff9eb5', 14);
+      else if (s.kind === 'pig' && Math.random() < 0.3) floatText(s.x, s.y - 20, 'Pauvre cochon…', '#ff9eb5', 14);
     }
     if (game.swimmers.length === 0 && p && dist2(k.x, k.y, p.x, p.y) > 1200 * 1200) game.sharks.splice(i, 1);
   }
@@ -816,6 +1066,8 @@ function updatePickups(dt) {
       if (k.kind === 'rum') game.rum++;
       if (k.kind === 'golden') game.golden += 3;
       if (k.kind === 'repair') p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.35);
+      if (k.kind === 'weed') game.joints++;
+      if (k.kind === 'chest') { const c = randi(40, 120); game.coinsRun += c; floatText(k.x, k.y - 45, '+' + c + ' 🪙', '#ffd166', 20); }
       game.pickups.splice(i, 1);
     }
   }
@@ -826,7 +1078,7 @@ function update(dt) {
   const p = game.player;
 
   // ivresse
-  const minDrunk = opts.drunk ? 0.7 : 0;
+  const minDrunk = opts.drunk ? 0.7 : (game.map && game.map.rum ? 0.3 : 0);
   game.drunk = Math.max(minDrunk, game.drunk - dt * 0.012 * perks.liver);
   if (game.drunk > 0.3) {
     game.hicT -= dt;
@@ -837,6 +1089,29 @@ function update(dt) {
     }
   }
 
+  // planage
+  const minHigh = opts.high ? 0.65 : 0;
+  game.high = Math.max(minHigh, game.high - dt * 0.015);
+  if (game.high > 0.25 && p && !p.dead) {
+    p.hp = Math.min(p.maxHp, p.hp + 1.5 * game.high * dt);
+    if (Math.random() < dt * 3 * game.high) part({ k: 'smoke', x: p.x + rand(-15, 15), y: p.y + rand(-15, 15), z: 25, vx: rand(-15, 15), vy: rand(-15, 15), vz: rand(20, 40), life: 2, max: 2, c: '#d9f2d0', s: rand(6, 12) });
+    game.gigT -= dt;
+    if (game.gigT <= 0) {
+      game.gigT = rand(4, 9) / game.high;
+      Sound.giggle();
+      floatText(p.x + rand(-40, 40), p.y - 50, pick(['Hihihi…', 'T\'as vu le ciel ?', 'J\'ai trop faim…', 'Les cochons… ils volent mec', 'On est bien là', 'C\'est quoi déjà la mission ?', 'Je sens plus mes jambes de bois']), '#9be564', 15);
+    }
+    // hallucinations : poissons et cochons arc-en-ciel qui traversent l'écran
+    if (Math.random() < dt * 0.8 * game.high && game.visions.length < 8) game.visions.push({ x: Math.random() < 0.5 ? -60 : W + 60, y: rand(60, H - 60), vx: 0, t: 0, kind: pick(['pig', 'fish', 'pig', 'eye']), s: rand(1.2, 3), hue: rand(0, 360) });
+  }
+  for (let i = game.visions.length - 1; i >= 0; i--) {
+    const v = game.visions[i];
+    v.t += dt;
+    if (!v.vx) v.vx = (v.x < 0 ? 1 : -1) * rand(60, 140);
+    v.x += v.vx * dt; v.y += Math.sin(v.t * 2) * 30 * dt;
+    if (v.x < -100 || v.x > W + 100) game.visions.splice(i, 1);
+  }
+
   for (const s of game.ships) updateShip(s, dt);
   shipCollisions();
   game.pigs = game.pigs.filter(g => updatePig(g, dt));
@@ -844,6 +1119,8 @@ function update(dt) {
   updateSwimmers(dt);
   updateSharks(dt);
   updatePickups(dt);
+  updateBombs(dt);
+  updateTreasure(dt);
 
   for (let i = game.decals.length - 1; i >= 0; i--) { game.decals[i].life -= dt; if (game.decals[i].life <= 0) game.decals.splice(i, 1); }
   for (let i = game.texts.length - 1; i >= 0; i--) { const t = game.texts[i]; t.life -= dt; t.y -= 30 * dt; if (t.life <= 0) game.texts.splice(i, 1); }
@@ -871,6 +1148,9 @@ function update(dt) {
         if (game.waveDelay <= 0) { game.waveReady = false; spawnWave(); }
       } else if (!game.waveEnding) {
         game.waveEnding = true;
+        if (game.drunk >= 0.9) unlock('pompette');
+        if (game.waveDamage <= 0) unlock('untouched');
+        checkProfileAchievements();
         setTimeout(() => { if (game.state === 'play' && game.player && !game.player.dead) showUpgrades(); }, 1600);
       }
     }
@@ -881,12 +1161,13 @@ function update(dt) {
 
 // ---------- Rendu ----------
 function drawWater(cx, cy, vw, vh) {
-  ctx.fillStyle = '#1679a6';
+  const M = game.map || MAPS.caraibes;
+  ctx.fillStyle = M.water;
   ctx.fillRect(cx - vw, cy - vh, vw * 2, vh * 2);
   // vagues stylisées
   const step = 90;
   const x0 = Math.floor((cx - vw) / step) * step, y0 = Math.floor((cy - vh) / step) * step;
-  ctx.strokeStyle = '#3aa0cc';
+  ctx.strokeStyle = M.wave;
   ctx.lineWidth = 3;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -902,7 +1183,7 @@ function drawWater(cx, cy, vw, vh) {
   }
   ctx.stroke();
   // bord du monde : récifs
-  ctx.strokeStyle = '#0b3d5c';
+  ctx.strokeStyle = M.border;
   ctx.lineWidth = 60;
   ctx.strokeRect(-30, -30, WORLD + 60, WORLD + 60);
 }
@@ -919,9 +1200,10 @@ function drawIsland(o) {
     }
     ctx.closePath();
   };
-  path(1.18); ctx.fillStyle = '#4fc3e0'; ctx.fill();
-  path(1); ctx.fillStyle = '#f1d38b'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = OUTLINE; ctx.stroke();
-  path(0.62); ctx.fillStyle = '#5aa947'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+  const M = game.map || MAPS.caraibes;
+  path(1.18); ctx.fillStyle = M.shallow; ctx.fill();
+  path(1); ctx.fillStyle = M.sand; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = OUTLINE; ctx.stroke();
+  path(0.62); ctx.fillStyle = M.grass; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
   if (o.skull) {
     ctx.fillStyle = '#eee'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(-o.r * 0.35, o.r * 0.55, 9, 0, TAU); ctx.fill(); ctx.stroke();
@@ -930,7 +1212,7 @@ function drawIsland(o) {
   for (const pl of o.palms) {
     const px = Math.cos(pl.a) * pl.d, py = Math.sin(pl.a) * pl.d;
     ctx.fillStyle = '#7a4a1e'; ctx.beginPath(); ctx.arc(px, py, 6 * pl.s, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#2f8a2f'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2.5;
+    ctx.fillStyle = M.palm; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2.5;
     for (let k = 0; k < 5; k++) {
       const a = k / 5 * TAU + Math.sin(game.t + pl.a) * 0.08;
       ctx.beginPath(); ctx.ellipse(px + Math.cos(a) * 18 * pl.s, py + Math.sin(a) * 18 * pl.s, 20 * pl.s, 7 * pl.s, a, 0, TAU); ctx.fill(); ctx.stroke();
@@ -951,9 +1233,16 @@ function drawDecal(d) {
 
 function drawShip(s) {
   const T = s.T, L = T.L, Wd = T.Wd;
+  if (T.custom) { drawCustom(s); return; }
   ctx.save();
   ctx.translate(s.x, s.y);
   ctx.rotate(s.a + Math.sin(s.bob) * 0.02);
+  if (T.ghost || T.pattern === 'ghost') {
+    let a = 0.6 + Math.sin(game.t * 3) * 0.1;
+    if (s.phase > 0) a *= Math.abs(s.phase - 0.6) / 0.6;
+    ctx.globalAlpha = a;
+    if (Math.random() < 0.2 && !s.dead) part({ k: 'smoke', x: s.x + rand(-L / 2, L / 2), y: s.y + rand(-Wd / 2, Wd / 2), z: 5, vx: 0, vy: 0, vz: 20, life: 1, max: 1, c: '#9fffd0', s: rand(5, 10) });
+  }
   if (s.dead) {
     const k = clamp(1 - s.sinkT / 3.5, 0, 1);
     ctx.globalAlpha = k;
@@ -1015,7 +1304,21 @@ function drawShip(s) {
     for (const m of masts) {
       const mx = m * L;
       const billow = 4 + clamp(s.speed / T.speed, 0, 1) * 6;
-      ctx.fillStyle = T.sail; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 3;
+      if (T.pattern === 'rainbow') {
+        const gr = ctx.createLinearGradient(0, -Wd, 0, Wd);
+        ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'].forEach((c, i) => gr.addColorStop(i / 4, c));
+        ctx.fillStyle = gr;
+      } else if (T.pattern === 'stripes') {
+        const gr = ctx.createLinearGradient(0, -Wd, 0, Wd);
+        for (let i = 0; i < 8; i++) { gr.addColorStop(i / 8, i % 2 ? '#e63946' : T.sail); gr.addColorStop((i + 1) / 8 - 0.001, i % 2 ? '#e63946' : T.sail); }
+        ctx.fillStyle = gr;
+      } else if (T.pattern === 'gold') {
+        const gr = ctx.createLinearGradient(0, -Wd, 0, Wd);
+        gr.addColorStop(0, '#fff4d1'); gr.addColorStop(0.5 + Math.sin(game.t * 3) * 0.3, '#ffd166'); gr.addColorStop(1, '#fff4d1');
+        ctx.fillStyle = gr;
+        if (Math.random() < 0.15) part({ k: 'spark', x: s.x + rand(-L / 2, L / 2), y: s.y + rand(-Wd / 2, Wd / 2), z: 20, vx: 0, vy: 0, vz: 30, life: 0.5, max: 0.5, c: '#fff3b0', s: 2.5 });
+      } else ctx.fillStyle = T.sail;
+      ctx.strokeStyle = OUTLINE; ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(mx - 3, -Wd * 0.85);
       ctx.quadraticCurveTo(mx + billow * 2, 0, mx - 3, Wd * 0.85);
@@ -1024,8 +1327,9 @@ function drawShip(s) {
       ctx.closePath(); ctx.fill(); ctx.stroke();
       if (T.boss || s.team === 0) {
         // tête de mort sur la voile
-        ctx.fillStyle = s.team === 0 ? '#d62828' : '#fff';
+        ctx.fillStyle = s.team === 0 ? (T.mark || '#d62828') : '#fff';
         ctx.beginPath(); ctx.arc(mx + billow * 0.7, 0, 5, 0, TAU); ctx.fill();
+        if (T.pattern === 'blood') { ctx.fillStyle = '#8a0000'; ctx.beginPath(); ctx.arc(mx + billow * 0.5, -Wd * 0.4, 4, 0, TAU); ctx.arc(mx + billow * 0.6, Wd * 0.3, 3, 0, TAU); ctx.fill(); }
       }
       ctx.fillStyle = '#5a3a1a'; ctx.beginPath(); ctx.arc(mx, 0, 4, 0, TAU); ctx.fill(); ctx.stroke();
     }
@@ -1044,7 +1348,100 @@ function drawShip(s) {
   }
 }
 
-function drawPig(x, y, z, a, wing, golden, scale = 1) {
+function drawCustom(s) {
+  const T = s.T;
+  const k = s.dead ? clamp(1 - s.sinkT / 2.5, 0, 1) : 1;
+  ctx.save();
+  ctx.globalAlpha = k;
+  if (T.custom === 'kraken') {
+    ctx.translate(s.x, s.y);
+    // remous
+    ctx.strokeStyle = '#ffffff55'; ctx.lineWidth = 4;
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(0, 0, 70 + i * 18 + Math.sin(game.t * 2 + i) * 6, 0, TAU); ctx.stroke(); }
+    const flash = s.hitFlash > 0.5;
+    ctx.fillStyle = flash ? '#fff' : T.hull; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(0, 0, 62, 54 + Math.sin(game.t * 2) * 3, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = T.deck;
+    for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + game.t * 0.3; ctx.beginPath(); ctx.arc(Math.cos(a) * 34, Math.sin(a) * 30, 7, 0, TAU); ctx.fill(); }
+    // yeux qui suivent le joueur
+    const p = game.player, la = p ? Math.atan2(p.y - s.y, p.x - s.x) : 0;
+    for (const ex of [-20, 20]) {
+      ctx.fillStyle = '#ffe14d'; ctx.beginPath(); ctx.ellipse(ex, -6, 13, 10, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.ellipse(ex + Math.cos(la) * 4, -6 + Math.sin(la) * 3, 3, 8, 0, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  } else if (T.custom === 'tentacle') {
+    ctx.translate(s.x, s.y);
+    const rise = s.rise || 0;
+    const wind = s.wind > 0 ? 1 - s.wind / 0.8 : 0;
+    ctx.strokeStyle = '#ffffff66'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 22 + Math.sin(game.t * 5) * 3, 0, TAU); ctx.stroke();
+    // tentacule qui se dresse puis s'abat
+    const len = 70 * rise * (s.wind > 0 ? 1 + wind * 0.4 : 1);
+    const ang = s.a + Math.sin(game.t * 2 + s.bob) * 0.4;
+    const curl = s.wind > 0 ? -1.2 * wind : Math.sin(game.t * 3 + s.bob) * 0.8;
+    ctx.rotate(ang);
+    ctx.lineCap = 'round';
+    for (const [w, c] of [[22, OUTLINE], [16, s.hitFlash > 0.5 ? '#fff' : T.hull]]) {
+      ctx.strokeStyle = c; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * 0.5, curl * 30, len, curl * 10); ctx.stroke();
+    }
+    ctx.fillStyle = '#f0c6ff';
+    for (let i = 1; i < 5; i++) { const t = i / 5; ctx.beginPath(); ctx.arc(len * t, curl * 30 * 2 * t * (1 - t) + curl * 10 * t * t + 4, 2.5, 0, TAU); ctx.fill(); }
+    if (s.wind > 0) { ctx.rotate(-ang); ctx.strokeStyle = `rgba(255,0,0,${0.3 + wind * 0.5})`; ctx.lineWidth = 3; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.arc(Math.cos(s.a) * 60, Math.sin(s.a) * 60, 55, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.restore();
+  } else if (T.custom === 'sow') {
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = k;
+    const z = s.dead ? Math.max(0, 140 - s.sinkT * 120) : 140 + Math.sin(game.t * 2) * 10;
+    if (s.hitFlash > 0.5) ctx.filter = 'brightness(2)';
+    drawPig(s.x, s.y + 40, z, s.a, game.t * 14, false, 4.2);
+    ctx.filter = 'none';
+    // couronne
+    ctx.translate(s.x, s.y + 40 - z * 0.35);
+    ctx.rotate(s.a);
+    ctx.fillStyle = '#ffd166'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(22, -14); ctx.lineTo(26, -26); ctx.lineTo(32, -16); ctx.lineTo(38, -28); ctx.lineTo(42, -14); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  } else ctx.restore();
+  if (!s.dead && s.team !== 0 && s.hp < s.maxHp && T.custom === 'tentacle') {
+    ctx.fillStyle = OUTLINE; ctx.fillRect(s.x - 22, s.y - 40, 44, 8);
+    ctx.fillStyle = '#c77dff'; ctx.fillRect(s.x - 20, s.y - 38, 40 * (s.hp / s.maxHp), 4);
+  }
+}
+
+function drawBombs() {
+  for (const b of game.bombs) {
+    const k = 1 - b.t / b.max;
+    ctx.strokeStyle = `rgba(255,40,40,${0.4 + k * 0.5})`; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(b.x, b.y, 85, 0, TAU); ctx.stroke();
+    ctx.fillStyle = `rgba(255,40,40,${0.15 + k * 0.2})`;
+    ctx.beginPath(); ctx.arc(b.x, b.y, 85 * k, 0, TAU); ctx.fill();
+    drawPig(b.x, b.y, b.t * 380, Math.PI / 2 + Math.sin(b.t * 10) * 0.4, game.t * 30, true, 1.3);
+  }
+}
+
+function drawTreasure() {
+  const tr = game.treasure; if (!tr) return;
+  const bob = Math.sin(tr.t * 2) * 3;
+  // bouée + X
+  ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]);
+  ctx.beginPath(); ctx.arc(tr.x, tr.y, 85, game.t * 0.5, game.t * 0.5 + TAU); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = OUTLINE; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(tr.x - 20, tr.y - 20 + bob); ctx.lineTo(tr.x + 20, tr.y + 20 + bob); ctx.moveTo(tr.x + 20, tr.y - 20 + bob); ctx.lineTo(tr.x - 20, tr.y + 20 + bob); ctx.stroke();
+  ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(tr.x - 20, tr.y - 20 + bob); ctx.lineTo(tr.x + 20, tr.y + 20 + bob); ctx.moveTo(tr.x + 20, tr.y - 20 + bob); ctx.lineTo(tr.x - 20, tr.y + 20 + bob); ctx.stroke();
+  if (tr.dig > 0) {
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.arc(tr.x, tr.y, 45, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(tr.x, tr.y, 45, -Math.PI / 2, -Math.PI / 2 + TAU * tr.dig); ctx.stroke();
+  }
+}
+
+function drawPig(x, y, z, a, wing, golden, scale = 1, skin = null) {
+  const sk = skin ? (PIG_SKINS[skin] || null) : null;
   const s = (0.72 + z / 200) * scale;
   // ombre
   if (z > 0) { ctx.fillStyle = '#00000035'; ctx.beginPath(); ctx.ellipse(x + z * 0.15, y + z * 0.25, 9, 6, 0, 0, TAU); ctx.fill(); }
@@ -1052,7 +1449,9 @@ function drawPig(x, y, z, a, wing, golden, scale = 1) {
   ctx.translate(x, y - z * 0.35);
   ctx.rotate(a);
   ctx.scale(s, s);
-  const body = golden ? '#ffcf3f' : '#ff9eb5', dark = golden ? '#c99a00' : '#e5738f';
+  let body = golden ? '#ffcf3f' : '#ff9eb5', dark = golden ? '#c99a00' : '#e5738f';
+  if (skin === 'ghost') { body = '#bfffe0'; dark = '#5fbf96'; }
+  else if (sk && !golden) { body = sk.body === 'disco' ? `hsl(${(game.t * 400 + x) % 360},90%,60%)` : sk.body; dark = sk.dark; }
   ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2;
   // ailes
   const f = Math.sin(wing) * 0.9;
@@ -1073,6 +1472,10 @@ function drawPig(x, y, z, a, wing, golden, scale = 1) {
   // groin
   ctx.fillStyle = dark;
   ctx.beginPath(); ctx.ellipse(16, 0, 2.5, 3.5, 0, 0, TAU); ctx.fill(); ctx.stroke();
+  if (sk && sk.tusks) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(14, -3); ctx.lineTo(19, -7); ctx.lineTo(15, -1); ctx.fill(); ctx.beginPath(); ctx.moveTo(14, 3); ctx.lineTo(19, 7); ctx.lineTo(15, 1); ctx.fill(); }
+  if (sk && sk.horn) { ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.moveTo(12, -2); ctx.lineTo(22, 0); ctx.lineTo(12, 2); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  if (sk && sk.robot) { ctx.strokeStyle = '#444'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-6, -7); ctx.lineTo(-6, 7); ctx.moveTo(2, -8); ctx.lineTo(2, 8); ctx.stroke(); ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2; }
+  if (sk && sk.zombie) { ctx.fillStyle = '#8a0000'; ctx.beginPath(); ctx.arc(-3, 3, 2.5, 0, TAU); ctx.arc(3, -4, 1.8, 0, TAU); ctx.fill(); }
   ctx.fillStyle = OUTLINE;
   ctx.fillRect(15.5, -1.8, 1.2, 1.2); ctx.fillRect(15.5, 0.8, 1.2, 1.2);
   // yeux paniqués
@@ -1220,8 +1623,17 @@ function drawTexts() {
 
 function drawOffscreenArrows() {
   const p = game.player; if (!p) return;
+  if (game.treasure) {
+    const dx = game.treasure.x - game.cam.x, dy = game.treasure.y - game.cam.y;
+    if (Math.abs(dx * ZOOM) > W / 2 - 20 || Math.abs(dy * ZOOM) > H / 2 - 20) {
+      const a = Math.atan2(dy, dx) - game.cam.rot, r = Math.min(W, H) / 2 - 40;
+      ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = OUTLINE; ctx.strokeText('💰', W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r);
+      ctx.fillText('💰', W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r);
+    }
+  }
   for (const s of game.ships) {
-    if (s.team === 0 || s.dead) continue;
+    if (s.team === 0 || s.dead || s.T.custom === 'tentacle') continue;
     const dx = s.x - game.cam.x, dy = s.y - game.cam.y;
     // position écran approximative (sans rotation)
     const sx = dx * ZOOM, sy = dy * ZOOM;
@@ -1246,10 +1658,11 @@ function drawMinimap() {
   ctx.clip();
   const sc = r * 2 / WORLD;
   const mx = x => cx - r + x * sc, my = y => cy - r + y * sc;
-  ctx.fillStyle = '#f1d38b';
+  ctx.fillStyle = (game.map || MAPS.caraibes).sand;
   for (const o of game.islands) { ctx.beginPath(); ctx.arc(mx(o.x), my(o.y), Math.max(2, o.r * sc), 0, TAU); ctx.fill(); }
+  if (game.treasure) { ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✕', mx(game.treasure.x), my(game.treasure.y)); }
   for (const s of game.ships) {
-    if (s.dead) continue;
+    if (s.dead || s.T.custom === 'tentacle') continue;
     ctx.fillStyle = s.team === 0 ? '#fff' : s.T.boss ? '#ff2a6d' : '#e63946';
     ctx.beginPath(); ctx.arc(mx(s.x), my(s.y), s.team === 0 ? 3.5 : s.T.boss ? 4 : 2.5, 0, TAU); ctx.fill();
   }
@@ -1267,6 +1680,27 @@ function drawJoystick() {
 }
 
 let lastFilter = '', filterT = 0;
+const trailCanvas = document.createElement('canvas'), trailCtx = trailCanvas.getContext('2d');
+function drawVision(v, hi) {
+  ctx.save();
+  ctx.globalAlpha = Math.min(0.75, 0.6 * hi);
+  if (v.kind === 'pig') {
+    ctx.filter = 'hue-rotate(' + ((v.hue + v.t * 120) % 360).toFixed(0) + 'deg)';
+    drawPig(v.x, v.y, 0, v.vx > 0 ? 0 : Math.PI, v.t * 20, false, v.s * 1.5);
+  } else if (v.kind === 'fish') {
+    ctx.translate(v.x, v.y); if (v.vx < 0) ctx.scale(-1, 1); ctx.scale(v.s, v.s);
+    ctx.fillStyle = `hsl(${(v.hue + v.t * 90) % 360},90%,60%)`; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(0, 0, 18, 10, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-28, -10); ctx.lineTo(-28, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(9, -2, 3.5, 0, TAU); ctx.fill(); ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.arc(10, -2, 1.6, 0, TAU); ctx.fill();
+  } else {
+    ctx.translate(v.x, v.y); ctx.scale(v.s, v.s);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(0, 0, 16, 10 * Math.abs(Math.sin(v.t * 1.5)) + 1, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = `hsl(${(v.hue + v.t * 60) % 360},80%,45%)`; ctx.beginPath(); ctx.arc(0, 0, 5, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
 function render() {
   const d = game.drunk;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1274,7 +1708,8 @@ function render() {
   if (game.state === 'menu') { drawMenuBackground(); return; }
 
   const sh = game.cam.shake;
-  const z = ZOOM * (1 + Math.sin(game.t * 0.9) * 0.05 * d);
+  const hi = Math.min(1.2, game.high);
+  const z = ZOOM * (1 + Math.sin(game.t * 0.9) * 0.05 * d + Math.sin(game.t * 0.45) * 0.07 * hi);
   ctx.save();
   ctx.translate(W / 2 + rand(-sh, sh), H / 2 + rand(-sh, sh));
   ctx.rotate(-game.cam.rot);
@@ -1292,7 +1727,12 @@ function render() {
   drawParts(true);
   for (const s of game.ships) if (s.dead) drawShip(s);
   for (const s of game.ships) if (!s.dead) drawShip(s);
-  for (const g of game.pigs) if (g.delay <= 0) drawPig(g.x, g.y, g.z, Math.atan2(g.vy, g.vx), g.wing, g.golden);
+  for (const g of game.pigs) if (g.delay <= 0) {
+    if (g.trail && Math.random() < 0.6) part({ k: 'spark', x: g.x, y: g.y, z: g.z, vx: 0, vy: 0, vz: 0, life: 0.4, max: 0.4, c: `hsl(${(game.t * 500) % 360},90%,65%)`, s: 3 });
+    drawPig(g.x, g.y, g.z, Math.atan2(g.vy, g.vx), g.wing, g.golden, 1, g.skin);
+  }
+  drawBombs();
+  drawTreasure();
   drawParts(false);
   drawTexts();
   ctx.restore();
@@ -1311,11 +1751,41 @@ function render() {
     g.addColorStop(1, `rgba(90,40,0,${Math.min(0.65, 0.55 * d)})`);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
+  // ---- vision planante : traînées, fumée verte et hallucinations ----
+  if (hi > 0.05) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (trailCanvas.width !== canvas.width || trailCanvas.height !== canvas.height) { trailCanvas.width = canvas.width; trailCanvas.height = canvas.height; }
+    ctx.globalAlpha = Math.min(0.55, 0.5 * hi);
+    ctx.drawImage(trailCanvas, 0, 0);
+    ctx.globalAlpha = 1;
+    trailCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+    trailCtx.drawImage(canvas, 0, 0);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.7);
+    g.addColorStop(0, 'rgba(120,255,120,0)');
+    g.addColorStop(1, `rgba(40,110,40,${Math.min(0.6, 0.5 * hi)})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // nappes de fumée à l'écran
+    ctx.fillStyle = '#e6ffe0';
+    for (let i = 0; i < 6; i++) {
+      const sx = (W * (i / 6) + game.t * (12 + i * 4)) % (W + 300) - 150, sy = H * (0.15 + 0.14 * i) + Math.sin(game.t * 0.3 + i) * 30;
+      ctx.globalAlpha = 0.07 * hi;
+      ctx.beginPath(); ctx.ellipse(sx, sy, 160, 50, 0, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (const v of game.visions) drawVision(v, hi);
+  } else if (trailCanvas.width) { trailCanvas.width = 0; }
   // filtre CSS (couleurs qui tournent, flou) mis à jour peu souvent pour les perfs
   filterT -= 1 / 60;
   if (filterT <= 0) {
     filterT = 0.12;
-    const f = d > 0.05 ? `saturate(${(1 + d * 0.9).toFixed(2)}) hue-rotate(${(Math.sin(game.t * 0.6) * 20 * d).toFixed(0)}deg)${d > 0.6 ? ` blur(${Math.min(0.7, (d - 0.6) * 1.2).toFixed(2)}px)` : ''}` : 'none';
+    const parts = [];
+    if (d > 0.05 || hi > 0.05) parts.push(`saturate(${(1 + d * 0.9 + hi * 1.2).toFixed(2)})`);
+    const hue = Math.sin(game.t * 0.6) * 20 * d + (hi > 0.05 ? (game.t * 25 * hi) % 360 * (hi > 0.6 ? 1 : 0) + Math.sin(game.t * 0.3) * 25 * hi : 0);
+    if (Math.abs(hue) > 0.5) parts.push(`hue-rotate(${hue.toFixed(0)}deg)`);
+    if (hi > 0.05) parts.push(`contrast(${(1 + hi * 0.15).toFixed(2)})`);
+    if (d > 0.6) parts.push(`blur(${Math.min(0.7, (d - 0.6) * 1.2).toFixed(2)}px)`);
+    const f = parts.length ? parts.join(' ') : 'none';
     if (f !== lastFilter) { canvas.style.filter = f; lastFilter = f; }
   }
   // flash de dégâts
@@ -1349,13 +1819,13 @@ function drawMenuBackground() {
   for (const m of menuPigs) {
     m.x += m.sp / 60; m.w += 0.5;
     if (m.x > 1.1) { m.x = -0.1; m.y = rand(0, 1); }
-    drawPig(m.x * W, m.y * H + Math.sin(m.w * 0.1) * 10, 30, 0, m.w, Math.random() < 0.002, m.s);
+    drawPig(m.x * W, m.y * H + Math.sin(m.w * 0.1) * 10, 30, 0, m.w, false, m.s, profile.equip.pig);
   }
   ctx.restore();
 }
 
 // ---------- HUD ----------
-const hud = { hp: $('hpfill'), hpt: $('hptext'), drunk: $('drunkfill'), wave: $('wave'), score: $('score'), combo: $('combo'), rum: $('rumCount'), ammo: $('ammo') };
+const hud = { hp: $('hpfill'), hpt: $('hptext'), drunk: $('drunkfill'), wave: $('wave'), score: $('score'), combo: $('combo'), rum: $('rumCount'), ammo: $('ammo'), high: $('highfill'), joints: $('weedCount'), coins: $('coinsRun'), bossbar: $('bossbar'), bossname: $('bossname'), bossfill: $('bossfill') };
 let hudT = 0;
 function updateHud(dt) {
   hudT -= dt; if (hudT > 0) return; hudT = 0.1;
@@ -1363,6 +1833,12 @@ function updateHud(dt) {
   hud.hp.style.width = (Math.max(0, p.hp) / p.maxHp * 100).toFixed(1) + '%';
   hud.hpt.textContent = 'Coque ' + Math.max(0, Math.ceil(p.hp)) + '/' + p.maxHp;
   hud.drunk.style.width = Math.min(100, game.drunk / 1.15 * 100).toFixed(1) + '%';
+  hud.high.style.width = Math.min(100, game.high / 1.2 * 100).toFixed(1) + '%';
+  hud.joints.textContent = game.joints;
+  hud.coins.textContent = game.coinsRun;
+  const boss = game.ships.find(s => s.T.boss && !s.dead);
+  hud.bossbar.classList.toggle('hidden', !boss);
+  if (boss) { hud.bossname.textContent = boss.T.name; hud.bossfill.style.width = (boss.hp / boss.maxHp * 100).toFixed(1) + '%'; }
   hud.wave.textContent = 'Vague ' + Math.max(1, game.wave);
   hud.score.textContent = game.score;
   hud.combo.textContent = game.combo > 1 ? ' COMBO x' + game.combo : '';
@@ -1374,7 +1850,8 @@ function updateHud(dt) {
 
 // ---------- Écrans ----------
 function showOnly(id) {
-  for (const k of ['menu', 'upgrade', 'pause', 'over']) $(k).classList.toggle('hidden', k !== id);
+  for (const k of ['menu', 'upgrade', 'pause', 'over', 'shop', 'achievements']) $(k).classList.toggle('hidden', k !== id);
+  refreshWallet();
 }
 function setPause(on) {
   if (on && game.state === 'play') { game.state = 'pause'; showOnly('pause'); input.fire = false; }
@@ -1386,12 +1863,17 @@ function gameOver() {
   const best = save.get('best', 0);
   const record = game.score > best;
   if (record) save.set('best', game.score);
-  $('overText').innerHTML = `Score : <b>${game.score}</b><br>Vague atteinte : <b>${game.wave}</b><br>Navires coulés : <b>${game.kills}</b>` + (record ? '<br><b style="color:#d62828">🏆 NOUVEAU RECORD !</b>' : `<br>Record : ${best}`);
+  const earned = game.coinsRun + Math.floor(game.score / 25);
+  profile.coins += earned;
+  saveProfile();
+  checkProfileAchievements();
+  $('overText').innerHTML = `Score : <b>${game.score}</b><br>Vague atteinte : <b>${game.wave}</b><br>Navires coulés : <b>${game.kills}</b><br>Doublons gagnés : <b>+${earned} 🪙</b>` + (record ? '<br><b style="color:#d62828">🏆 NOUVEAU RECORD !</b>' : `<br>Record : ${best}`);
   showOnly('over');
 }
 function toMenu() {
   game.state = 'menu';
-  game.player = null; game.ships = []; game.drunk = 0; canvas.style.filter = 'none'; lastFilter = 'none';
+  game.player = null; game.ships = []; game.drunk = 0; game.high = 0; game.visions = []; game.bombs = []; game.treasure = null;
+  canvas.style.filter = 'none'; lastFilter = 'none';
   $('hud').classList.add('hidden');
   document.body.classList.remove('playing');
   const best = save.get('best', 0);
@@ -1401,6 +1883,41 @@ function toMenu() {
 $('playBtn').onclick = startGame;
 $('againBtn').onclick = startGame;
 $('menuBtn').onclick = toMenu;
+let shopReturn = 'menu';
+function openShop(from) { shopReturn = from; showOnly('shop'); renderShop(); }
+$('shopBtn').onclick = () => openShop('menu');
+$('overShopBtn').onclick = () => openShop('over');
+$('achBtn').onclick = () => { showOnly('achievements'); renderAchievements(); };
+for (const b of document.querySelectorAll('#shopTabs button')) b.onclick = () => { shopTab = b.dataset.tab; renderShop(); };
+for (const b of document.querySelectorAll('.back')) b.onclick = () => { if (!$('shop').classList.contains('hidden') && shopReturn === 'over') showOnly('over'); else toMenu(); };
+
+// Aperçus de la boutique : on dessine avec le moteur du jeu dans une petite toile
+function drawPreview(cv, tab, id) {
+  const prevCtx = ctx, pw = W, ph = H, pmap = game.map;
+  const c2 = cv.getContext('2d');
+  ctx = c2; W = cv.width; H = cv.height;
+  try {
+    if (tab === 'map') {
+      game.map = MAPS[id];
+      ctx.save(); drawWater(80, 55, 100, 70); ctx.restore();
+      drawIsland({ x: 50, y: 60, r: 38, pts: Array.from({ length: 14 }, (_, i) => 38 * (0.9 + 0.15 * Math.sin(i * 2.3))), palms: [{ a: 0, d: 5, s: 0.6 }], skull: false });
+      drawIsland({ x: 135, y: 25, r: 22, pts: Array.from({ length: 14 }, (_, i) => 22 * (0.9 + 0.12 * Math.cos(i * 1.7))), palms: [], skull: false });
+    } else {
+      game.map = MAPS[profile.equip.map] || MAPS.caraibes;
+      ctx.fillStyle = game.map.water; ctx.fillRect(0, 0, cv.width, cv.height);
+      if (tab === 'ship') {
+        const sk = SHIP_SKINS[id];
+        const T = Object.assign({}, SHIPS.player, { hull: sk.hull, deck: sk.deck, sail: sk.sail, flag: sk.flag, mark: sk.mark, pattern: sk.pattern });
+        const fake = { T, x: 80, y: 55, a: -0.25, speed: T.speed, bob: 0, holes: [], stains: [], crew: 6, team: 0, dead: false, hitFlash: 0, hp: 1, maxHp: 1 };
+        const saved = game.parts; game.parts = [];
+        drawShip(fake);
+        game.parts = saved;
+      } else {
+        drawPig(80, 60, 60, -0.3, game.t * 10, false, 2.4, id);
+      }
+    }
+  } finally { ctx = prevCtx; W = pw; H = ph; game.map = pmap; }
+}
 $('resumeBtn').onclick = () => setPause(false);
 $('quitBtn').onclick = () => { game.state = 'play'; gameOver(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); });
@@ -1411,7 +1928,8 @@ function frame(now) {
   let dt = (now - last) / 1000; last = now;
   dt = Math.min(dt, 1 / 20);
   if (game.state === 'play') {
-    update(dt);
+    // planer ralentit le temps (effet « bullet time »)
+    update(dt * (1 - Math.min(1, game.high) * 0.35));
     updateHud(dt);
   } else if (game.state === 'upgrade' || game.state === 'over') {
     // le monde continue de bouger doucement derrière

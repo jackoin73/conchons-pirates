@@ -21,11 +21,16 @@
   <div id="topbar">
     <div class="bar"><div id="hpfill"></div><span id="hptext">Coque</span></div>
     <div class="bar rum"><div id="drunkfill"></div><span>Ivresse</span></div>
-    <div id="info"><span id="wave">Vague 1</span> · <span id="score">0</span> pts <span id="combo"></span></div>
+    <div class="bar weed"><div id="highfill"></div><span>Planage</span></div>
+    <div id="info"><span id="wave">Vague 1</span> · <span id="score">0</span> pts · 🪙 <span id="coinsRun">0</span> <span id="combo"></span></div>
   </div>
+  <div id="bossbar" class="hidden"><span id="bossname">Boss</span><div><div id="bossfill"></div></div></div>
   <button id="pauseBtn" aria-label="Pause">II</button>
   <div id="buttons">
-    <button id="rumBtn" class="btn rumbtn">🍾<small id="rumCount">3</small></button>
+    <div class="col">
+      <button id="weedBtn" class="btn rumbtn weedbtn">🌿<small id="weedCount">2</small></button>
+      <button id="rumBtn" class="btn rumbtn">🍾<small id="rumCount">3</small></button>
+    </div>
     <button id="fireBtn" class="btn firebtn">FEU<small>🐷</small></button>
   </div>
   <div id="ammo"></div>
@@ -35,8 +40,14 @@
   <div class="panel">
     <h1>COCHONS<br><span>PIRATES</span></h1>
     <p class="tag">Des bateaux. Des cochons volants. Beaucoup de sang. Du rhum.</p>
+    <p class="wallet"></p>
     <button id="playBtn" class="big">À L'ABORDAGE !</button>
+    <div class="row2">
+      <button id="shopBtn">🛒 Boutique</button>
+      <button id="achBtn">🏆 Succès</button>
+    </div>
     <label class="opt"><input type="checkbox" id="optDrunk"> 🍺 Mode bourré permanent</label>
+    <label class="opt"><input type="checkbox" id="optHigh"> 🌿 Mode planant permanent</label>
     <label class="opt"><input type="checkbox" id="optSound" checked> 🔊 Son</label>
     <label class="opt"><input type="checkbox" id="optGore" checked> 🩸 Gore</label>
     <p id="best"></p>
@@ -46,12 +57,39 @@
         <li><b>Gauche de l'écran</b> : glisse le doigt pour diriger le navire.</li>
         <li><b>FEU</b> : bordée de cochons du côté de l'ennemi. Maintiens pour tirer en continu.</li>
         <li><b>🍾 Rhum</b> : répare la coque et rend tes cochons plus violents… mais tu vois double.</li>
-        <li>Trop de rhum = tu vomis par-dessus bord.</li>
+        <li>Bourré, ton navire tourne mal et dérive. Trop de rhum = tu vomis par-dessus bord.</li>
+        <li><b>🌿 Joint</b> : le temps ralentit et ta coque se répare doucement, mais tu recharges moins vite, la barre répond en retard et tu hallucines. Trop fumer = bad trip, tu t'endors.</li>
         <li>Fonce dans les navires pour les éperonner. Les requins adorent le sang.</li>
-        <li>Ramasse les bouteilles, caisses de cochons dorés et marteaux qui flottent.</li>
-        <li>Clavier : ZQSD / flèches, Espace = feu, R = rhum, P = pause.</li>
+        <li>Ramasse les bouteilles, l'herbe, les caisses de cochons dorés, les marteaux et les coffres qui flottent.</li>
+        <li>🗺️ Quand un trésor est signalé, va sur le X doré et ralentis pour le remonter.</li>
+        <li>Des boss surprises peuvent débarquer : Kraken, Hollandais Volant, Mamie Truie…</li>
+        <li>Clavier : ZQSD / flèches, Espace = feu, R = rhum, F = joint, P = pause.</li>
       </ul>
     </details>
+  </div>
+</div>
+
+<div id="shop" class="overlay hidden">
+  <div class="panel wide">
+    <h2>Boutique</h2>
+    <p class="wallet"></p>
+    <div id="shopTabs">
+      <button data-tab="ship">⛵ Navires</button>
+      <button data-tab="pig">🐷 Cochons</button>
+      <button data-tab="map">🗺️ Cartes</button>
+      <button data-tab="gems">💎 Perles</button>
+    </div>
+    <div id="shopGrid"></div>
+    <button class="back">Retour</button>
+  </div>
+</div>
+
+<div id="achievements" class="overlay hidden">
+  <div class="panel wide">
+    <h2>Succès <small id="achCount"></small></h2>
+    <div id="achList"></div>
+    <p id="statsLine" class="note"></p>
+    <button class="back">Retour</button>
   </div>
 </div>
 
@@ -75,13 +113,17 @@
   <div class="panel">
     <h2>COULÉ !</h2>
     <p id="overText"></p>
+    <p class="wallet"></p>
     <button id="againBtn" class="big">Rejouer</button>
+    <button id="overShopBtn">🛒 Boutique</button>
     <button id="menuBtn">Menu</button>
   </div>
 </div>
 
+<div id="toast"></div>
 <div id="rotate">Tourne ton téléphone en mode paysage pour mieux voir les cochons 🐷↻</div>
 
+<script src="meta.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
