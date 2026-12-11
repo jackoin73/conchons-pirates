@@ -123,7 +123,7 @@ function ensureDaily() {
   const key = todayKey();
   if (profile.daily && profile.daily.date === key) return;
   const r = seeded(key + 'cochons');
-  const pool = MISSION_POOL.slice();
+  const pool = MISSION_POOL.filter(m => m.id !== 'joints' || isWild());
   const ms = [];
   while (ms.length < 3) {
     const m = pool.splice(Math.floor(r() * pool.length), 1)[0];
@@ -162,6 +162,7 @@ function openDailyChest() {
   profile.lastChest = todayKey();
   const reward = 200 + profile.streak * 100 + Math.floor(Math.random() * 150);
   profile.coins += reward;
+  profile.chestReward = reward;
   saveProfile();
   toast('🎁', 'Coffre du jour (série ' + profile.streak + ' j)', '+' + reward + ' 🪙');
   if (typeof Sound !== 'undefined') Sound.pickup();
@@ -178,6 +179,17 @@ function renderDaily() {
   chest.disabled = !dailyChestReady();
   chest.onclick = openDailyChest;
   box.appendChild(chest);
+  // pub récompensée : doubler le coffre du jour (une fois par jour)
+  if (!dailyChestReady() && profile.chestDoubled !== todayKey() && profile.chestReward && typeof Ads !== 'undefined' && Ads.available()) {
+    const dbl = document.createElement('button');
+    dbl.className = 'adbtn';
+    dbl.innerHTML = '📺 Regarder une pub : doubler le coffre <b>+' + profile.chestReward + ' 🪙</b>';
+    dbl.onclick = () => Ads.rewarded(() => {
+      profile.coins += profile.chestReward; profile.chestDoubled = todayKey(); saveProfile();
+      toast('🎁', 'Coffre doublé !', '+' + profile.chestReward + ' 🪙'); refreshWallet(); renderDaily();
+    }, () => toast('📺', 'Pas de pub disponible', 'Réessaie un peu plus tard'));
+    box.appendChild(dbl);
+  }
   profile.daily.missions.forEach((m, i) => {
     const row = document.createElement('div'); row.className = 'mission' + (m.claimed ? ' done' : '');
     const t = document.createElement('span'); t.textContent = MISSION_POOL.find(p => p.id === m.id).txt(m.goal);
@@ -203,6 +215,7 @@ const CHEATS = {
   },
   MAXOUT: () => { for (const u of PERM_UPS) profile.up[u.id] = u.max; return 'Améliorations au maximum'; },
   KRAKEN: () => { save.set('startWave', 9); return 'Prochaine partie : vague 9 (boss en approche)'; },
+  DEJANTE: () => { const on = !isWild(); localStorage.setItem('cp_wild', JSON.stringify(on)); if (typeof applyWild === 'function') applyWild(); return on ? 'Contenu déjanté activé (gore, joints, mode GAB)' : 'Version tout public'; },
   RAZ: () => { localStorage.removeItem(PROFILE_KEY); setTimeout(() => location.reload(), 600); return 'Profil remis à zéro'; },
 };
 function tryCheat(code) {
@@ -326,6 +339,7 @@ function renderShop() {
   grid.innerHTML = '';
   if (shopTab === 'up') {
     for (const u of PERM_UPS) {
+      if (u.id === 'weed' && !isWild()) continue;
       const lvl = upLevel(u.id), maxed = lvl >= u.max, cost = upCost(u);
       const card = document.createElement('div'); card.className = 'item';
       const prev = document.createElement('div'); prev.className = 'prev big up';

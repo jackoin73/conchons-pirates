@@ -33,17 +33,30 @@ const save = {
   get(k, d) { try { const v = localStorage.getItem('cp_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('cp_' + k, JSON.stringify(v)); } catch (e) { /* rien */ } },
 };
-const opts = { drunk: save.get('drunk', false), high: save.get('high', false), sound: save.get('sound', true), music: save.get('music', true), gore: save.get('gore', true) };
+const opts = { drunk: save.get('drunk', false), _high: save.get('high', false), sound: save.get('sound', true), music: save.get('music', true), _gore: save.get('gore', true), wild: isWild() };
+// en version tout public, gore et joints sont coupés quels que soient les réglages
+Object.defineProperty(opts, 'gore', { get() { return this._gore && this.wild; } });
+Object.defineProperty(opts, 'high', { get() { return this._high && this.wild; } });
+function applyWild() {
+  opts.wild = isWild();
+  document.body.classList.toggle('safe', !opts.wild);
+  $('optWild').checked = opts.wild;
+  // sur un portail, l'interrupteur reste caché tant que le code secret n'a pas été tapé
+  $('optWildRow').classList.toggle('hidden', PORTAL && !opts.wild);
+  if (typeof refreshName === 'function') refreshName();
+}
 $('optDrunk').checked = opts.drunk;
 $('optSound').checked = opts.sound;
-$('optGore').checked = opts.gore;
+$('optGore').checked = opts._gore;
 $('optDrunk').onchange = e => { opts.drunk = e.target.checked; save.set('drunk', opts.drunk); };
-$('optHigh').checked = opts.high;
-$('optHigh').onchange = e => { opts.high = e.target.checked; save.set('high', opts.high); };
+$('optHigh').checked = opts._high;
+$('optHigh').onchange = e => { opts._high = e.target.checked; save.set('high', opts._high); };
+$('optWild').onchange = e => { save.set('wild', e.target.checked); applyWild(); };
 $('optSound').onchange = e => { opts.sound = e.target.checked; save.set('sound', opts.sound); if (opts.sound) { Sound.init(); Music.start(); } else Music.stop(); };
 $('optMusic').checked = opts.music;
 $('optMusic').onchange = e => { opts.music = e.target.checked; save.set('music', opts.music); if (opts.music) { Sound.init(); Music.start(); } else Music.stop(); };
-$('optGore').onchange = e => { opts.gore = e.target.checked; save.set('gore', opts.gore); };
+$('optGore').onchange = e => { opts._gore = e.target.checked; save.set('gore', opts._gore); };
+applyWild();
 
 // ---------- Son (synthétisé, aucun fichier) ----------
 const Sound = {
@@ -339,6 +352,8 @@ function startGame() {
   perks.pigs += upLevel('cannon');
   game.revives = upLevel('revive');
   game.joints += upLevel('weed');
+  if (!opts.wild) game.joints = 0;
+  game.paidCoins = 0; game.paidXp = 0; game.continued = false; game.doubled = false; game.lastEarned = 0;
   const sw = save.get('startWave', 0);
   if (sw) { game.wave = sw; game.waveReady = true; save.set('startWave', 0); }
   profile.stats.games++; saveProfile();
@@ -569,6 +584,7 @@ function drinkRum() {
 // ---------- Joint ----------
 function smokeJoint() {
   if (game.state !== 'play' || !game.player || game.player.dead) return;
+  if (!opts.wild) return;
   if (game.joints <= 0) { floatText(game.player.x, game.player.y - 60, 'Plus d\'herbe…', '#9be564', 20); return; }
   game.joints--;
   game.jointsSmoked++; mission('joints');
@@ -618,6 +634,7 @@ const PICK = {
 };
 function dropPickup(x, y, kind) {
   kind = kind || (Math.random() < 0.12 ? 'chest' : pick(game.map && game.map.rum ? ['rum', 'rum', 'rum', 'weed', 'golden', 'repair'] : ['rum', 'rum', 'weed', 'golden', 'repair']));
+  if (kind === 'weed' && !opts.wild) kind = 'golden';
   game.pickups.push({ x: x + rand(-20, 20), y: y + rand(-20, 20), kind, t: 0, life: 25 });
 }
 
@@ -1015,7 +1032,7 @@ function announce(txt, color = '#ffd166') {
 }
 
 // ---------- Mode GAB ----------
-function isGab() { return (profile.name || '').trim().toLowerCase() === 'gab'; }
+function isGab() { return opts.wild && (profile.name || '').trim().toLowerCase() === 'gab'; }
 function firework(x, y, size = 1) {
   const hue = rand(0, 360);
   for (let i = 0; i < 26 * size; i++) {
@@ -2374,10 +2391,15 @@ function gameOver() {
   const best = save.get('best', 0);
   const record = game.score > best;
   if (record) save.set('best', game.score);
-  const earned = Math.round((game.coinsRun + Math.floor(game.score / 70)) * (1 + 0.05 * upLevel('loot')));
+  // si la partie a été continuée, on ne paie que ce qui a été gagné depuis
+  const totalEarned = Math.round((game.coinsRun + Math.floor(game.score / 70)) * (1 + 0.05 * upLevel('loot')));
+  const earned = Math.max(0, totalEarned - (game.paidCoins || 0));
+  game.paidCoins = totalEarned; game.lastEarned = earned;
   profile.coins += earned;
   const lvlBefore = profile.level;
-  const xp = Math.floor(game.score / 8) + game.wave * 40 + game.kills * 5;
+  const xpTotal = Math.floor(game.score / 8) + game.wave * 40 + game.kills * 5;
+  const xp = Math.max(0, xpTotal - (game.paidXp || 0));
+  game.paidXp = xpTotal;
   addXp(xp);
   saveProfile();
   checkProfileAchievements();
@@ -2387,6 +2409,49 @@ function gameOver() {
     + (profile.level > lvlBefore ? '<div class="full" style="color:#2a9d8f">⭐ NIVEAU ' + profile.level + ' : ' + rankName(profile.level) + ' !</div>' : '')
     + (record ? '<div class="full" style="color:#d62828">🏆 NOUVEAU RECORD !</div>' : `<div class="full">Record : ${best.toLocaleString('fr-FR')}</div>`);
   showOnly('over');
+  renderAdOffers();
+}
+
+// ---------- Offres après la mort : continuer, doubler le butin ----------
+function continueCost() { return Math.round((800 + game.wave * 250) / 50) * 50; }
+function adFail() { toast('📺', 'Pas de pub disponible', 'Réessaie un peu plus tard'); }
+function doContinue() {
+  const P = game.player;
+  if (!P || game.state !== 'over') return;
+  game.continued = true;
+  Object.assign(P, { dead: false, hp: P.maxHp * 0.6, sinkT: 0, fire: 0, vx: 0, vy: 0, speed: 0, crew: P.T.crew, holes: [], stains: [], stun: 0 });
+  game.bombs = []; if (game.cataShots) game.cataShots = [];
+  game.state = 'play'; showOnly(null);
+  explosion(P.x, P.y, 320, 80, 0);
+  Sound.bigBoom(1); shake(12);
+  announce('🏴‍☠️ DE RETOUR !', '#9be564');
+}
+function renderAdOffers() {
+  const box = $('adOffers'); if (!box) return;
+  box.innerHTML = '';
+  const add = (html, cls, fn, disabled) => { const b = document.createElement('button'); b.className = cls; b.innerHTML = html; b.disabled = !!disabled; b.onclick = fn; box.appendChild(b); };
+  const P = game.player;
+  // une seule seconde chance par partie, et seulement si le navire a coulé
+  if (P && P.dead && !game.continued) {
+    if (Ads.available()) add('📺 Pub : <b>continuer la partie</b>', 'adbtn', () => Ads.rewarded(doContinue, adFail));
+    const cost = continueCost();
+    add('🪙 Continuer pour <b>' + cost.toLocaleString('fr-FR') + '</b>', 'coinbtn', () => {
+      if (profile.coins < cost) { toast('🪙', 'Pas assez de doublons', ''); return; }
+      profile.coins -= cost; saveProfile(); refreshWallet(); doContinue();
+    }, profile.coins < cost);
+  }
+  if (!game.doubled && game.lastEarned > 0 && Ads.available()) {
+    add('📺 Pub : <b>doubler le butin (+' + game.lastEarned.toLocaleString('fr-FR') + ' 🪙)</b>', 'adbtn', () => Ads.rewarded(() => {
+      game.doubled = true; profile.coins += game.lastEarned; saveProfile(); refreshWallet();
+      toast('💰', 'Butin doublé !', '+' + game.lastEarned.toLocaleString('fr-FR') + ' 🪙');
+      renderAdOffers();
+    }, adFail));
+  }
+  box.classList.toggle('hidden', !box.children.length);
+}
+function refreshAdButtons() {
+  if (game.state === 'over') renderAdOffers();
+  if (game.state === 'menu') renderDaily();
 }
 function toMenu() {
   game.state = 'menu';
@@ -2417,7 +2482,8 @@ $('nameInput').addEventListener('input', e => { profile.name = e.target.value.re
 $('nameInput').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') e.target.blur(); });
 refreshName();
 $('playBtn').onclick = startGame;
-$('againBtn').onclick = startGame;
+// pub entre deux parties (jamais quand une offre « continuer » vient d'être proposée)
+$('againBtn').onclick = () => { const P = game.player; if (P && P.dead && !game.continued) startGame(); else Ads.midgame(startGame); };
 $('menuBtn').onclick = toMenu;
 let navFrom = 'menu';
 function openShop(from) { navFrom = from; showOnly('shop'); renderShop(); }
@@ -2487,13 +2553,19 @@ function frame(now) {
     game.t += dt; updateParts(dt); updateSwimmers(dt); updateSharks(dt);
   }
   render();
+  // prévient le portail quand on joue / quand on ne joue plus
+  const playing = game.state === 'play';
+  if (playing !== wasPlaying) { wasPlaying = playing; playing ? Ads.gameplayStart() : Ads.gameplayStop(); }
   requestAnimationFrame(frame);
 }
+let wasPlaying = false;
 toMenu();
+// sur un portail, la toute première visite atterrit directement en jeu
+if (PORTAL && !profile.stats.games) startGame();
 requestAnimationFrame(frame);
 
 // Hors-ligne / installation sur l'écran d'accueil
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !PORTAL) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 

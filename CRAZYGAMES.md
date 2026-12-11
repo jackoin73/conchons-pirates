@@ -1,0 +1,57 @@
+# Publier Cochons Pirates sur CrazyGames
+
+Le jeu est prêt pour CrazyGames : SDK v3 intégré, pubs récompensées, version tout public (PEGI 12) et fichiers de soumission générés.
+
+## Ce qui est déjà fait dans le code
+
+- **SDK CrazyGames v3** chargé dans `index.html`. Le fichier `portal.js` gère l'initialisation, les événements `gameplayStart` / `gameplayStop` et les pubs.
+- **Pubs récompensées**, toujours au choix du joueur et avec l'icône 📺 :
+  - *Continuer la partie* après un naufrage, une seule fois par partie. Il y a aussi une option pour payer en doublons, comme le demandent les règles.
+  - *Doubler le butin* sur l'écran de fin de partie.
+  - *Doubler le coffre du jour* dans le menu, une fois par jour.
+  - La récompense n'est donnée que si la pub va jusqu'au bout (`adFinished`). Le son est coupé pendant la pub.
+- **Pub entre deux parties** (midgame) quand on appuie sur Rejouer, mais jamais juste après une offre « continuer ». CrazyGames limite lui-même la fréquence à une toutes les 3 minutes.
+- **Version tout public** sur CrazyGames : pas de gore, pas de joints et pas de mode GAB (donc pas de Catapénis). Le code secret `DEJANTE` (taper 5 fois le titre) réactive tout. Sur GitHub Pages, rien ne change : le contenu déjanté reste activé par défaut.
+- **Première visite** sur CrazyGames : le joueur atterrit directement en jeu, comme demandé pour la Full Launch.
+- `user-select: none`, son coupable dans les réglages, pas de service worker sur le portail.
+
+## Fichiers à envoyer
+
+Ils sont dans le dossier du projet `crazygames/`. Pour les refaire : `sh tools/build-crazygames.sh` (zip), `node tools/covers.js <dossier>` (images) et `node tools/video.js` (vidéos), avec le serveur local lancé.
+
+| Fichier | Usage |
+|---|---|
+| `cochons-pirates-crazygames.zip` | le jeu (environ 100 Ko) |
+| `cover-landscape-1920x1080.png` | couverture 16:9 |
+| `cover-portrait-800x1200.png` | couverture 2:3 |
+| `cover-square-800x800.png` | couverture carrée |
+| `video-landscape-1920x1080.mp4` | vidéo 20 s, sans son |
+| `video-portrait-1080x1620.mp4` | vidéo portrait 20 s, sans son |
+
+## Étapes pour Raf
+
+1. **Créer le compte développeur** sur [developer.crazygames.com](https://developer.crazygames.com). Lis les conditions développeur. Si tu as moins de 18 ans, un parent doit sans doute gérer le compte et les paiements.
+2. **Soumettre le jeu** avec « Submit game » et choisir **HTML5**, puis envoyer le zip.
+3. **Remplir la fiche** (texte proposé ci-dessous), ajouter les 3 couvertures et les 2 vidéos. Choisis l'orientation *Paysage* et coche *Mobile : oui*.
+4. **Tester l'aperçu** dans le portail développeur. CrazyGames y affiche de fausses pubs : vérifie que « Continuer » et « Doubler le butin » marchent.
+5. **Basic Launch** : le jeu sort d'abord sans pubs ni revenus. CrazyGames regarde les stats (temps de jeu, retour des joueurs).
+6. **Full Launch** : si les stats sont bonnes, CrazyGames active les pubs et le partage des revenus.
+7. **Renseigner les infos de paiement** (PayPal ou banque, et le formulaire fiscal) dans le portail, pour toucher l'argent.
+
+### Fiche du jeu (à coller)
+
+**Titre** : Cochons Pirates
+
+**Description (EN)** : Command a pirate ship and fire broadsides of flying pigs at enemy fleets! Sink ships, defeat giant bosses like the Kraken and Mamie Truie, dig up treasure, and use rum to heal at the cost of a wobbly view. Earn doubloons to buy ships, pig skins, maps and permanent upgrades, complete daily missions and unlock 33 achievements.
+
+**Description (FR)** : Prends la barre d'un navire pirate et bombarde les flottes ennemies à coups de cochons volants ! Coule des navires, affronte des boss géants comme le Kraken et Mamie Truie, déterre des trésors, et bois du rhum pour te soigner au prix d'une vue qui tangue. Gagne des doublons pour acheter des navires, des skins de cochons, des cartes et des améliorations permanentes, remplis les missions du jour et débloque 33 succès.
+
+**Contrôles** : Mobile : glisser à gauche pour diriger, bouton FEU pour tirer. Clavier : ZQSD/WASD ou flèches pour diriger, Espace pour tirer, E pour le méga-cochon, R pour le rhum, P pour la pause.
+
+## Pour gagner plus ensuite
+
+- **Traduire le jeu en anglais**. CrazyGames est surtout anglophone, et un jeu uniquement en français perd une grosse partie du public. C'est le chantier qui compte le plus.
+- **Classement et sauvegarde liés au compte CrazyGames** (modules User et Data du SDK). C'est requis pour la Full Launch quand le jeu a une progression.
+- **Autres portails** (Poki, GameDistribution) avec le même principe : un SDK et des pubs récompensées.
+
+Les règles officielles sont sur [docs.crazygames.com](https://docs.crazygames.com/requirements/intro/).

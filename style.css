@@ -281,3 +281,23 @@ h2 small { font-size: 16px; color: #2b1a0e; text-shadow: none; }
 #gabHint { margin: 0 0 6px; font-size: 13px; font-weight: 900; color: #c9184a; animation: pulse 0.8s infinite; }
 .gabtitle { animation: rainbow 1.2s linear infinite; }
 @keyframes rainbow { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+
+/* ---------- Portail : version tout public et pubs récompensées ---------- */
+html, body { -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
+body.safe .wildonly { display: none !important; }
+body.inad::after { content: ''; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.4); }
+.adoffers { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0 10px; }
+.adbtn, .coinbtn {
+  font: inherit; font-size: 15px; padding: 10px 14px; border: 3px solid #1a1a1a; border-radius: 12px;
+  box-shadow: 0 3px 0 #1a1a1a; cursor: pointer; color: #1a1a1a;
+}
+.adbtn { background: #9be564; }
+.coinbtn { background: #ffd166; }
+.adbtn:disabled, .coinbtn:disabled { opacity: 0.5; cursor: default; }
+#daily .adbtn { width: 100%; margin-top: 6px; }
+#adOffers { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 2px 0 8px; }
+#adOffers.hidden { display: none; }
+#adOffers button { width: auto; margin: 0; padding: 8px 10px; font-size: 14px; line-height: 1.2; min-height: 0; }
+#adOffers .adbtn, #daily .adbtn { background: #9be564 !important; color: #1a1a1a !important; }
+#adOffers .coinbtn { background: #ffd166 !important; color: #1a1a1a !important; }

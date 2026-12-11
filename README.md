@@ -53,7 +53,7 @@ Sur iPhone/Android : « Ajouter à l'écran d'accueil » pour le lancer en plein
 ### Pseudo et mode GAB
 Écris ton pseudo dans le menu (champ « Capitaine ») : il s'affiche au-dessus de ton navire et sur l'écran de fin de partie, et il est sauvegardé.
 
-Si tu t'appelles **gab** (majuscules ou pas), tu passes en **MODE GAB** :
+Si tu t'appelles **gab** (majuscules ou pas) et que le contenu déjanté est activé, tu passes en **MODE GAB** :
 - Toi : coque ×3, dégâts ×2,5, rechargement 2× plus rapide, +30 % de vitesse, régénération, 3 cochons de plus par bordée, aimant géant, réserves de rhum, joints et cochons dorés.
 - Les ennemis : deux fois plus nombreux, plus rapides, tirent sans arrêt et des boss surprise débarquent dès la vague 2.
 - Partout : feux d'artifice, explosions en chaîne à chaque navire coulé, traînée et aura arc-en-ciel, écran qui pulse en couleurs.
@@ -81,7 +81,18 @@ Touche 5 fois de suite le titre **COCHONS PIRATES** dans le menu (il tremble à 
 | `TOUTDEBLOQUE` | Débloque toute la boutique |
 | `MAXOUT` | Toutes les améliorations permanentes au maximum |
 | `KRAKEN` | La prochaine partie commence à la vague 10 (boss) |
+| `DEJANTE` | Active ou coupe le contenu déjanté (gore, joints, mode GAB). Seul moyen de l'activer sur CrazyGames |
 | `RAZ` | Remet le profil à zéro |
+
+## Version tout public et pubs (CrazyGames)
+
+Le jeu est prêt à être publié sur CrazyGames. Le guide complet est dans [CRAZYGAMES.md](CRAZYGAMES.md).
+
+- **Contenu déjanté** : le gore, les joints et le mode GAB (avec les Catapénis) sont regroupés derrière un seul réglage, « 🔞 Contenu déjanté ». Il est activé par défaut sur GitHub Pages. Sur CrazyGames, le jeu démarre en version tout public (PEGI 12) et ce réglage n'apparaît qu'après le code `DEJANTE`.
+- **Pubs récompensées** (uniquement sur CrazyGames, toujours au choix) : continuer la partie après un naufrage (une fois par partie, ou en payant des doublons), doubler le butin de fin de partie, doubler le coffre du jour.
+- **Pub entre deux parties** quand on appuie sur Rejouer, au plus une toutes les 3 minutes.
+- Le SDK CrazyGames est chargé par `index.html` et géré par `portal.js`. Ailleurs, il ne fait rien.
+- `tools/build-crazygames.sh` crée le zip à envoyer, `tools/covers.js` les couvertures et `tools/video.js` les vidéos de présentation.
 
 ## Google Play
 
@@ -89,4 +100,4 @@ Mis de côté pour le moment. Le guide [GOOGLE_PLAY.md](GOOGLE_PLAY.md) reste di
 
 ## Technique
 
-HTML5 Canvas + JavaScript pur, aucun fichier externe ni dépendance : sons et musique sont synthétisés avec la Web Audio API. `game.js` contient le moteur, `meta.js` la progression (profil, boutique, succès, contrats, codes). Fonctionne hors-ligne une fois chargé (service worker) et s'installe comme une appli (manifest PWA).
+HTML5 Canvas + JavaScript pur, aucune dépendance (à part le SDK CrazyGames, facultatif) : sons et musique sont synthétisés avec la Web Audio API. `game.js` contient le moteur, `meta.js` la progression (profil, boutique, succès, contrats, codes), `gab.js` le mode GAB, `portal.js` le SDK CrazyGames et les pubs. Fonctionne hors-ligne une fois chargé (service worker) et s'installe comme une appli (manifest PWA).
