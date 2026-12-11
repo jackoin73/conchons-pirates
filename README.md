@@ -107,6 +107,10 @@ Le jeu est prêt pour CrazyGames, Poki, GameDistribution et itch.io. Les guides 
 
 Mis de côté pour le moment. Le guide [GOOGLE_PLAY.md](GOOGLE_PLAY.md) reste disponible, mais il décrit l'ancienne boutique avec achats réels, qui a été retirée.
 
+## Cochon Royale (multijoueur en ligne)
+
+Le dossier [`royale/`](royale/) contient **Cochon Royale**, la version bataille royale multijoueur : 16 navires, une tempête qui se resserre, le dernier à flot gagne. Serveur Node + WebSocket, bots pour remplir les salles, salles privées entre copains, mode hors ligne. Voir [royale/README.md](royale/README.md) et, pour le mettre en ligne, [royale/HEBERGEMENT.md](royale/HEBERGEMENT.md).
+
 ## Technique
 
 HTML5 Canvas + JavaScript pur, aucune dépendance (à part le SDK CrazyGames, facultatif) : sons et musique sont synthétisés avec la Web Audio API. `game.js` contient le moteur, `meta.js` la progression (profil, boutique, succès, contrats, codes), `gab.js` le mode GAB, `portal.js` les portails et les pubs, `i18n.js` la traduction anglaise. Fonctionne hors-ligne une fois chargé (service worker) et s'installe comme une appli (manifest PWA).
