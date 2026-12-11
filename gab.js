@@ -38,6 +38,7 @@ function gabEmojiImg(e) {
   return c;
 }
 function gabInit() {
+  game.cataShots = [];
   game.chaos = { caps: [], emo: [], pops: [], hits: [], fl: [], fry: 0, tilt: 0, zoom: 0, streak: 0, streakT: 0, glasses: 0, capT: 1.2, popT: 3, emoT: 0, glitch: 0, spin: 0 };
 }
 function gabScreen(x, y) {
@@ -238,4 +239,94 @@ function drawGabChaos() {
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
   ctx.restore();
+}
+
+// ---------- CATAPÉNIS : radeaux-catapultes qui balancent des zizis ----------
+function updateCata(s, dt) {
+  const p = game.player; if (!p || p.dead) { s.vx *= 0.97; s.vy *= 0.97; return; }
+  s.orbit = (s.orbit === undefined ? rand(0, TAU) : s.orbit) + dt * 0.35 * (s.ai.strafe || 1);
+  const tx = p.x + Math.cos(s.orbit) * 460, ty = p.y + Math.sin(s.orbit) * 460;
+  const dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy) || 1, sp = Math.min(s.T.speed, d * 2);
+  s.vx = lerp(s.vx, dx / d * sp, 1 - Math.exp(-dt * 2)); s.vy = lerp(s.vy, dy / d * sp, 1 - Math.exp(-dt * 2));
+  s.a = Math.atan2(p.y - s.y, p.x - s.x);
+  s.arm = Math.max(0, (s.arm || 0) - dt * 2.5);
+  s.cataT = (s.cataT === undefined ? rand(1, 2.5) : s.cataT) - dt;
+  if (s.cataT <= 0 && Math.hypot(p.x - s.x, p.y - s.y) < 900) {
+    s.cataT = rand(1.8, 2.8); s.arm = 1;
+    const lead = 0.9;
+    game.cataShots.push({ x0: s.x, y0: s.y, x1: p.x + p.vx * lead + rand(-50, 50), y1: p.y + p.vy * lead + rand(-50, 50), t: 0, dur: 1.15, rot: 0, vr: rand(8, 14) * (Math.random() < 0.5 ? -1 : 1), big: Math.random() < 0.15 });
+    if (Sound.ok()) Sound.tone('triangle', 300, 900, 0.25, 0.15 * Sound.vol(s.x, s.y));
+    if (Math.random() < 0.3) floatText(s.x, s.y - 50, pick(['ATTRAPE !', 'CADEAU !', 'POUR TOI', 'BISOUS', 'TIENS !']), '#ff9ecf', 18, 1);
+  }
+}
+function updateCataShots(dt) {
+  const L = game.cataShots; if (!L) return;
+  for (let i = L.length - 1; i >= 0; i--) {
+    const c = L[i]; c.t += dt; c.rot += c.vr * dt;
+    if (c.t >= c.dur) {
+      L.splice(i, 1);
+      const r = c.big ? 120 : 75;
+      explosion(c.x1, c.y1, r, (c.big ? 30 : 16) * (1 + game.wave * 0.03), 1);
+      for (let k = 0; k < 24; k++) { const a = rand(0, TAU), sp = rand(80, 300); part({ k: 'spark', x: c.x1, y: c.y1, z: 10, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, vz: rand(60, 220), life: 0.8, max: 0.8, c: pick(['#ffb3d1', '#ff7eb6', '#ffd1e3']), s: rand(3, 6) }); }
+      floatText(c.x1, c.y1 - 30, pick(['BONK', 'PAF LE ZIZI', 'SPLOTCH', 'BOING', 'OUCH']), '#ff7eb6', c.big ? 30 : 22, 1.1);
+      if (Sound.ok()) { const v = Sound.vol(c.x1, c.y1); Sound.splat(v); Sound.tone('sine', 600, 150, 0.35, 0.25 * v); }
+    }
+  }
+}
+// zizi de dessin animé, centré, pointe vers +x
+function drawZizi(len) {
+  const k = len / 44;
+  ctx.save(); ctx.scale(k, k);
+  ctx.lineWidth = 3; ctx.strokeStyle = OUTLINE; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#f4a6b8';
+  for (const y of [-8, 8]) { ctx.beginPath(); ctx.arc(-16, y, 9, 0, TAU); ctx.fill(); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-14, -6.5); ctx.lineTo(14, -6.5); ctx.lineTo(14, 6.5); ctx.lineTo(-14, 6.5); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-10, -6.5); ctx.lineTo(14, -6.5); ctx.moveTo(-10, 6.5); ctx.lineTo(14, 6.5); ctx.stroke();
+  ctx.fillStyle = '#e57a98'; ctx.beginPath(); ctx.arc(17, 0, 8.5, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffffff99'; ctx.beginPath(); ctx.ellipse(18, -3.5, 3, 1.6, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+function drawCataShots() {
+  const L = game.cataShots; if (!L) return;
+  for (const c of L) {
+    const k = c.t / c.dur, x = lerp(c.x0, c.x1, k), y = lerp(c.y0, c.y1, k), z = Math.sin(k * Math.PI) * 260;
+    // cible au sol
+    const r = c.big ? 120 : 75;
+    ctx.strokeStyle = `rgba(255,80,160,${0.35 + k * 0.5})`; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(c.x1, c.y1, r, 0, TAU); ctx.stroke();
+    ctx.fillStyle = `rgba(255,80,160,${0.1 + k * 0.2})`; ctx.beginPath(); ctx.arc(c.x1, c.y1, r * k, 0, TAU); ctx.fill();
+    // ombre puis projectile
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(x, y, 18, 8, 0, 0, TAU); ctx.fill();
+    ctx.save(); ctx.translate(x, y - z * 0.5); ctx.rotate(c.rot);
+    drawZizi((c.big ? 56 : 38) * (1 + z / 900));
+    ctx.restore();
+  }
+}
+function drawCata(s) {
+  ctx.translate(s.x, s.y + Math.sin(s.bob) * 1.5);
+  if (s.dead) ctx.rotate(s.sinkT * 0.6);
+  ctx.rotate(s.a);
+  if (s.hitFlash > 0.5) ctx.filter = 'brightness(2)';
+  ctx.lineWidth = 3; ctx.strokeStyle = OUTLINE;
+  // radeau
+  for (let i = -3; i <= 3; i++) {
+    ctx.fillStyle = i % 2 ? '#a0703f' : '#8b5a2b';
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-36, i * 6.6 - 3.3, 72, 6.6, 3) : ctx.rect(-36, i * 6.6 - 3.3, 72, 6.6); ctx.fill(); ctx.stroke();
+  }
+  ctx.fillStyle = '#5a3a1a'; ctx.fillRect(-30, -24, 6, 48); ctx.fillRect(24, -24, 6, 48);
+  // châssis de la catapulte
+  ctx.fillStyle = '#6b4423'; ctx.fillRect(-18, -16, 30, 6); ctx.fillRect(-18, 10, 30, 6);
+  ctx.strokeRect(-18, -16, 30, 6); ctx.strokeRect(-18, 10, 30, 6);
+  ctx.fillRect(-4, -18, 8, 36); ctx.strokeRect(-4, -18, 8, 36);
+  // bras : armé en arrière, part vers l'avant au tir
+  const arm = s.arm || 0, ang = Math.PI * (0.92 - 0.75 * arm);
+  ctx.save(); ctx.rotate(ang);
+  ctx.fillStyle = '#c58b4f'; ctx.fillRect(0, -3, 38, 6); ctx.strokeRect(0, -3, 38, 6);
+  ctx.fillStyle = '#5a3a1a'; ctx.beginPath(); ctx.arc(40, 0, 9, 0, TAU); ctx.fill(); ctx.stroke();
+  if (arm < 0.2 && (s.cataT || 0) < 1.2) { ctx.save(); ctx.translate(40, 0); ctx.rotate(-ang); drawZizi(26); ctx.restore(); }
+  ctx.restore();
+  ctx.filter = 'none';
+  // drapeau rose
+  ctx.fillStyle = '#5a3a1a'; ctx.fillRect(-34, -2, 3, -30);
+  ctx.fillStyle = '#ff4fd8'; ctx.beginPath(); ctx.moveTo(-31, -32); ctx.lineTo(-14, -27 + Math.sin(game.t * 8) * 2); ctx.lineTo(-31, -22); ctx.closePath(); ctx.fill(); ctx.stroke();
 }

@@ -266,6 +266,7 @@ const SHIPS = {
   kraken:  { name: 'Le Kraken', L: 130, Wd: 130, hp: 650, speed: 45, turn: 1.2, pigs: 0, reload: 99, dmg: 0, hull: '#5b2a86', deck: '#7b3fa8', sail: '#000', flag: '#000', crew: 0, score: 4000, boss: true, custom: 'kraken', ach: 'kraken', coins: 400 },
   tentacle:{ name: 'Tentacule', L: 70, Wd: 48, hp: 45, speed: 0, turn: 0, pigs: 0, reload: 99, dmg: 0, hull: '#7b3fa8', deck: '#9d5cc9', sail: '#000', flag: '#000', crew: 0, score: 80, custom: 'tentacle', noCollide: true },
   sow:     { name: 'Mamie Truie', L: 150, Wd: 100, hp: 600, speed: 125, turn: 1.4, pigs: 0, reload: 99, dmg: 0, hull: '#ff9eb5', deck: '#e5738f', sail: '#000', flag: '#000', crew: 0, score: 4000, boss: true, custom: 'sow', noCollide: true, ach: 'sow', coins: 400 },
+  cata:    { name: 'Catapénis', L: 74, Wd: 44, hp: 70, speed: 95, turn: 2, pigs: 0, reload: 99, dmg: 0, hull: '#8b5a2b', deck: '#c58b4f', sail: '#000', flag: '#ff4fd8', crew: 3, score: 250, custom: 'cata' },
 };
 const BOSS_CYCLE = ['boss', 'kraken', 'ghost', 'sow'];
 
@@ -390,6 +391,7 @@ function spawnWave() {
       else if (r < 0.65) list.push('brig');
       else list.push('sloop');
     }
+    if (game.gab) for (let i = 0; i < 1 + Math.floor(n / 2); i++) list.push('cata');
   }
   const p = game.player;
   for (const type of list) {
@@ -888,7 +890,7 @@ function updateCustom(s, dt) {
       }
     }
     if (Math.hypot(s.vx, s.vy) > 10) s.a = Math.atan2(s.vy, s.vx);
-  }
+  } else if (T.custom === 'cata') updateCata(s, dt);
   s.x = clamp(s.x + s.vx * dt, 40, WORLD - 40); s.y = clamp(s.y + s.vy * dt, 40, WORLD - 40);
   s.speed = Math.hypot(s.vx, s.vy);
   if (s.fire > 0) { s.fire -= dt; s.hp -= 4 * dt; if (Math.random() < 0.5) fireBurst(s.x + rand(-20, 20), s.y + rand(-20, 20), 1, 0.8); if (s.hp <= 0) killShip(s, null); }
@@ -1037,6 +1039,7 @@ function updateGab(dt) {
   // les ennemis sont déchaînés : ils tirent dans tous les sens
   for (const s of game.ships) if (!s.dead && s.team === 1 && !s.T.custom && Math.random() < dt * 0.6) { tryFire(s, -1); tryFire(s, 1); }
   updateGabChaos(dt);
+  updateCataShots(dt);
 }
 
 function damageShip(s, dmg, from, hx, hy) {
@@ -1835,8 +1838,8 @@ function drawCustom(s) {
     ctx.fillStyle = '#ffd166'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(22, -14); ctx.lineTo(26, -26); ctx.lineTo(32, -16); ctx.lineTo(38, -28); ctx.lineTo(42, -14); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
-  } else ctx.restore();
-  if (!s.dead && s.team !== 0 && s.hp < s.maxHp && T.custom === 'tentacle') {
+  } else if (T.custom === 'cata') { drawCata(s); ctx.restore(); } else ctx.restore();
+  if (!s.dead && s.team !== 0 && s.hp < s.maxHp && (T.custom === 'tentacle' || T.custom === 'cata')) {
     ctx.fillStyle = OUTLINE; ctx.fillRect(s.x - 22, s.y - 40, 44, 8);
     ctx.fillStyle = '#c77dff'; ctx.fillRect(s.x - 20, s.y - 38, 40 * (s.hp / s.maxHp), 4);
   }
@@ -2187,7 +2190,7 @@ function render() {
       ctx.beginPath(); ctx.arc(P.x, P.y, r + i * 12, game.t * (3 + i), game.t * (3 + i) + Math.PI * 1.3); ctx.stroke();
     }
   }
-  if (game.gab) drawGabGlasses();
+  if (game.gab) { drawCataShots(); drawGabGlasses(); }
   for (const m of game.megas) drawPig(m.x, m.y, 25, Math.atan2(m.vy, m.vx), m.wing, false, 3.6, profile.equip.pig);
   for (const b of game.bolts) {
     ctx.globalAlpha = b.life / 0.3;

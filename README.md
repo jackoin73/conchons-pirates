@@ -57,6 +57,7 @@ Si tu t'appelles **gab** (majuscules ou pas), tu passes en **MODE GAB** :
 - Toi : coque ×3, dégâts ×2,5, rechargement 2× plus rapide, +30 % de vitesse, régénération, 3 cochons de plus par bordée, aimant géant, réserves de rhum, joints et cochons dorés.
 - Les ennemis : deux fois plus nombreux, plus rapides, tirent sans arrêt et des boss surprise débarquent dès la vague 2.
 - Partout : feux d'artifice, explosions en chaîne à chaque navire coulé, traînée et aura arc-en-ciel, écran qui pulse en couleurs.
+- Les **Catapénis** : des radeaux-catapultes roses qui tournent autour de toi et te balancent des zizis en cloche (« BONK », « PAF LE ZIZI »). Une cible rose montre où ça va tomber, et parfois c'est un modèle XXL. Il y en a à chaque vague, de plus en plus.
 - Le chaos version mèmes : pluie d'emojis, légendes géantes en Impact et Comic Sans (« CHEH », « NOSCOPE 360 », « SKILL ISSUE »...), fausses pop-ups façon vieux Windows (« Télécharger plus de RAM ? », « Ton ex : cc ça va ? »), marqueurs d'impact qui claquent, klaxon de stade à chaque kill, image « frite » saturée avec reflets de lentille, glitchs, écran qui penche, zoome et fait parfois un tour complet, séries « DOUBLE KILL... GAB DIEU », lunettes de soleil pixelisées qui tombent sur ton navire, et les ennemis qui hurlent « MAMAN » en paniquant.
 
 ### Son
