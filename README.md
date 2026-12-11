@@ -42,20 +42,27 @@ Sur iPhone/Android : « Ajouter à l'écran d'accueil » pour le lancer en plein
 - **Objets flottants** : 🍾 rhum, 🌿 herbe, 🐖 cochons dorés explosifs, 🔨 réparation, 💰 coffre.
 
 ### Progression
-- **Doublons** gagnés en jouant (navires coulés, trésors, score). Tout se débloque avec, rien ne se paie en vrai argent.
-- **Boutique** : 6 navires, 6 cochons, 5 cartes (Mer Glacée qui glisse, Mer de Sang pleine de requins, Océan de Rhum, Lagune Toxique…).
-- **Améliorations permanentes** : coque, canonniers, dégâts, voilure, cave à rhum, plantation, pillage, grappin, rage porcine.
+- **Doublons** gagnés en jouant (navires coulés, trésors, score). Tout se débloque avec, rien ne se paie en vrai argent. Les gains sont volontairement lents : il faut beaucoup de parties pour tout avoir.
+- **Boutique** : 10 navires (jusqu'au Navire des Enfers à 150 000 🪙), 9 cochons (de feu, cosmique, en or massif…), 7 cartes (Mer Glacée qui glisse, Mer de Sang pleine de requins, Nuit sans lune éclairée à la lanterne, Mer de Lave où tous les cochons mettent le feu…).
+- **14 améliorations permanentes**, de plus en plus chères à chaque niveau : coque, blindage, canonniers, dégâts, voilure, cave à rhum, plantation, pillage, grappin, rage porcine, flair du trésor, sabord supplémentaire (+1 cochon par bordée), équipage de vétérans, seconde chance (le navire se relève une fois par partie).
 - **Niveaux de capitaine** : de Mousse à Roi des pirates, avec des doublons à chaque niveau.
 - **Contrats du jour** (3 missions qui changent chaque jour) et **coffre quotidien** avec bonus de série.
-- **32 succès** avec récompenses.
+- **33 succès** avec récompenses.
 - Record, progression et réglages sauvegardés sur le téléphone.
 
 ### Son
 Bruitages et musique (« What shall we do with a drunken sailor », air traditionnel) entièrement synthétisés. La musique accélère pendant les boss, devient bancale quand tu es bourré et ralentit quand tu planes. Son et musique se coupent dans le menu.
 
+## Interface
+
+- Menu principal en deux colonnes : à gauche ton profil, le bouton de jeu, Boutique, Succès, Réglages et Aide ; à droite le coffre et les contrats du jour.
+- Tous les écrans ont un bouton retour ← en haut à gauche et tes doublons en haut à droite. Le retour ramène là d'où tu viens (menu, pause ou fin de partie). Échap fait pareil au clavier.
+- Les réglages (bruitages, musique, gore, modes permanents) sont accessibles depuis le menu et depuis la pause.
+- La fin de partie affiche tes stats en tuiles, avec Rejouer, Boutique et Menu.
+
 ## Codes secrets
 
-Touche 5 fois le titre **COCHONS PIRATES** dans le menu pour faire apparaître le champ de code (sur ordinateur, tu peux aussi taper le code directement au clavier dans le menu).
+Touche 5 fois de suite le titre **COCHONS PIRATES** dans le menu (il tremble à partir de la 3e fois) pour faire apparaître le champ de code. Sur ordinateur, tu peux aussi taper le code directement au clavier dans le menu.
 
 | Code | Effet |
 |---|---|

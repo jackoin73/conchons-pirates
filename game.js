@@ -335,6 +335,8 @@ function startGame() {
   perks.speed *= 1 + 0.04 * upLevel('speed');
   perks.magnet += 30 * upLevel('magnet');
   game.rum += upLevel('cellar');
+  perks.pigs += upLevel('cannon');
+  game.revives = upLevel('revive');
   game.joints += upLevel('weed');
   const sw = save.get('startWave', 0);
   if (sw) { game.wave = sw; game.waveReady = true; save.set('startWave', 0); }
@@ -343,6 +345,12 @@ function startGame() {
   game.player = makeShip('player', WORLD / 2, WORLD / 2, 0);
   game.player.a = -Math.PI / 2;
   game.player.maxHp = game.player.hp = game.player.maxHp + 15 * upLevel('hull');
+  // vétérans : des améliorations de partie offertes dès le départ
+  for (let i = 0; i < upLevel('veteran'); i++) {
+    const pool = UPGRADES.filter(u => !(u.once && perks[u.id]) && u.id !== 'hull' && u.id !== 'liver');
+    const u = pick(pool); u.apply();
+    setTimeout(() => game.player && floatText(game.player.x, game.player.y - 110 - i * 26, u.ic + ' ' + u.name, '#9be564', 18, 2.5), 300);
+  }
   game.ships.push(game.player);
   game.cam.x = game.player.x; game.cam.y = game.player.y;
   showOnly(null);
@@ -406,7 +414,7 @@ function spawnWave() {
     else if (r < 0.38) { game.weather = { kind: 'fog', t: 0 }; announce('🌫️ BROUILLARD', '#dddddd'); }
   }
   // une épave au trésor apparaît parfois
-  if (!game.treasure && Math.random() < 0.65) spawnTreasure();
+  if (!game.treasure && Math.random() < 0.55 + 0.1 * upLevel('flair')) spawnTreasure();
 }
 
 function spawnTreasure() {
@@ -491,8 +499,8 @@ function broadside(s, side) {
     game.pigs.push({
       x: ox, y: oy, z: 14, vx: Math.cos(aa) * sp + s.vx * 0.6, vy: Math.sin(aa) * sp + s.vy * 0.6, vz: 260,
       team: s.team, owner: s, dmg: (T.dmg * (isP ? perks.dmg : 1 + (game.wave - 1) * 0.04)) * drunkBoost, life: 1.05, wing: rand(0, TAU),
-      golden: explosive, burn: isP && perks.burn, delay: i * 0.05,
-      skin: isP ? profile.equip.pig : (T.ghost ? 'ghost' : null), trail: isP && profile.equip.pig === 'licorne',
+      golden: explosive, burn: (isP && perks.burn) || (game.map && game.map.lava), delay: i * 0.05,
+      skin: isP ? profile.equip.pig : (T.ghost ? 'ghost' : null), trail: isP ? (PIG_SKINS[profile.equip.pig] || {}).trail : null,
     });
     smokeBurst(ox, oy, 2, '#e6e6e6', 0.8);
     part({ k: 'muzzle', x: ox + Math.cos(sideA) * 8, y: oy + Math.sin(sideA) * 8, a: sideA, life: 0.12, max: 0.12, s: 14 + rand(0, 6) });
@@ -900,11 +908,11 @@ function updateTreasure(dt) {
     if (near && Math.random() < dt * 1.5) floatText(p.x, p.y - 50, 'Ralentis pour remonter le trésor !', '#ffd166', 14, 1);
   }
   if (tr.dig >= 1) {
-    const coins = Math.round(randi(150, 350) * (1 + game.wave * 0.1));
+    const coins = Math.round(randi(60, 140) * (1 + game.wave * 0.08));
     game.coinsRun += coins;
     profile.stats.chests++;
     let txt = '+' + coins + ' 🪙';
-    if (Math.random() < 0.25) { const g = randi(150, 400); game.coinsRun += g; txt = '+' + (coins + g) + ' 🪙 JACKPOT'; }
+    if (Math.random() < 0.2) { const g = randi(100, 250); game.coinsRun += g; txt = '+' + (coins + g) + ' 🪙 JACKPOT'; }
     mission('chests');
     if (Math.random() < 0.5) { game.rum++; txt += '  +1 🍾'; }
     saveProfile();
@@ -996,6 +1004,7 @@ function damageShip(s, dmg, from, hx, hy) {
   if (s.dead) return;
   if (s.team === 0 && from === 'ram') dmg /= Math.sqrt(perks.ramMul);
   if (game.map && game.map.toxic) dmg *= 1.25;
+  if (s.team === 0) dmg *= 1 - 0.05 * upLevel('armor');
   if (s.team === 0) game.waveDamage += dmg;
   s.hp -= dmg;
   s.hitFlash = 1;
@@ -1010,6 +1019,15 @@ function damageShip(s, dmg, from, hx, hy) {
 
 function killShip(s, from) {
   if (s.dead) return;
+  // seconde chance : le navire du joueur se relève une fois
+  if (s.team === 0 && game.revives > 0) {
+    game.revives--;
+    s.hp = s.maxHp * 0.5; s.fire = 0;
+    announce('⚓ SECONDE CHANCE !', '#9be564');
+    explosion(s.x, s.y, 220, 80, 0);
+    Sound.bigBoom(1);
+    return;
+  }
   s.dead = true;
   s.hp = 0;
   const T = s.T, v = Sound.vol(s.x, s.y);
@@ -1043,7 +1061,7 @@ function killShip(s, from) {
     unlock('first_blood');
     if (T.boss) { profile.stats.bosses++; mission('boss'); }
     if (T.ach) unlock(T.ach);
-    const coins = Math.round(T.score / 20) + (T.coins || 0);
+    const coins = Math.round(T.score / 45) + Math.round((T.coins || 0) / 2);
     game.coinsRun += coins;
     game.combo = game.comboT > 0 ? Math.min(game.combo + 1, 8) : 1;
     game.comboT = 4;
@@ -1278,7 +1296,7 @@ function updatePickups(dt) {
       if (k.kind === 'golden') game.golden += 3;
       if (k.kind === 'repair') p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.35);
       if (k.kind === 'weed') game.joints++;
-      if (k.kind === 'chest') { const c = randi(40, 120); game.coinsRun += c; floatText(k.x, k.y - 45, '+' + c + ' 🪙', '#ffd166', 20); }
+      if (k.kind === 'chest') { const c = randi(15, 50); game.coinsRun += c; floatText(k.x, k.y - 45, '+' + c + ' 🪙', '#ffd166', 20); }
       game.pickups.splice(i, 1);
     }
   }
@@ -1548,6 +1566,19 @@ function drawShip(s) {
   hg.addColorStop(0, shade(hullC, -0.35)); hg.addColorStop(0.5, shade(hullC, 0.12)); hg.addColorStop(1, shade(hullC, -0.35));
   ctx.fillStyle = hg; ctx.fill();
   ctx.lineWidth = 4; ctx.strokeStyle = OUTLINE; ctx.stroke();
+  if (T.pattern === 'iron') {
+    ctx.fillStyle = '#c9d1d9';
+    for (let i = -4; i <= 4; i++) for (const side of [-1, 1]) { ctx.beginPath(); ctx.arc(i * L * 0.1, side * Wd * 0.43, 1.6, 0, TAU); ctx.fill(); }
+  } else if (T.pattern === 'hell') {
+    hullPath(L, Wd); ctx.strokeStyle = `rgba(255,${Math.round(90 + Math.sin(game.t * 8) * 60)},0,0.9)`; ctx.lineWidth = 2.5; ctx.stroke();
+    if (!s.dead && Math.random() < 0.5) fireBurst(s.x + rand(-L / 2, L / 2), s.y + rand(-Wd / 2, Wd / 2), 1, 0.6);
+  } else if (T.pattern === 'tentacle' && !s.dead) {
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) for (const side of [-1, 1]) {
+      const bx = lerp(-L * 0.3, L * 0.25, i / 3), w = Math.sin(game.t * 3 + i + side) * 6;
+      for (const [lw, c] of [[7, OUTLINE], [4.5, '#9d5cc9']]) { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(bx, side * Wd * 0.45); ctx.quadraticCurveTo(bx - 6 + w, side * (Wd * 0.75), bx - 14, side * (Wd * 0.8 + w * 0.5)); ctx.stroke(); }
+    }
+  }
   // lisse (rambarde)
   hullPath(L, Wd, 0.88); ctx.lineWidth = 3.5; ctx.strokeStyle = shade(hullC, -0.45); ctx.stroke();
   // pont
@@ -1823,6 +1854,7 @@ function drawPig(x, y, z, a, wing, golden, scale = 1, skin = null) {
   if (sk && sk.tusks) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(14, -3); ctx.lineTo(19, -7); ctx.lineTo(15, -1); ctx.fill(); ctx.beginPath(); ctx.moveTo(14, 3); ctx.lineTo(19, 7); ctx.lineTo(15, 1); ctx.fill(); }
   if (sk && sk.horn) { ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.moveTo(12, -2); ctx.lineTo(22, 0); ctx.lineTo(12, 2); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   if (sk && sk.robot) { ctx.strokeStyle = '#444'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-6, -7); ctx.lineTo(-6, 7); ctx.moveTo(2, -8); ctx.lineTo(2, 8); ctx.stroke(); ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2; }
+  if (sk && sk.stars) { ctx.fillStyle = '#fff'; for (const [sx, sy] of [[-5, -3], [2, 4], [-1, -5], [5, 1]]) ctx.fillRect(sx, sy, 1.4, 1.4); }
   if (sk && sk.zombie) { ctx.fillStyle = '#8a0000'; ctx.beginPath(); ctx.arc(-3, 3, 2.5, 0, TAU); ctx.arc(3, -4, 1.8, 0, TAU); ctx.fill(); }
   ctx.fillStyle = OUTLINE;
   ctx.fillRect(15.5, -1.8, 1.2, 1.2); ctx.fillRect(15.5, 0.8, 1.2, 1.2);
@@ -2087,7 +2119,10 @@ function render() {
   for (const s of game.ships) if (s.dead) drawShip(s);
   for (const s of game.ships) if (!s.dead) drawShip(s);
   for (const g of game.pigs) if (g.delay <= 0) {
-    if (g.trail && Math.random() < 0.6) part({ k: 'spark', x: g.x, y: g.y, z: g.z, vx: 0, vy: 0, vz: 0, life: 0.4, max: 0.4, c: `hsl(${(game.t * 500) % 360},90%,65%)`, s: 3 });
+    if (g.trail && Math.random() < 0.7) {
+      const c = g.trail === 'fire' ? pick(['#ffb703', '#fb8500', '#e63946']) : g.trail === 'stars' ? pick(['#ffffff', '#c77dff', '#80ffdb']) : g.trail === 'gold' ? pick(['#ffd166', '#fff3b0']) : `hsl(${(game.t * 500) % 360},90%,65%)`;
+      part({ k: 'spark', x: g.x, y: g.y, z: g.z, vx: rand(-20, 20), vy: rand(-20, 20), vz: 0, life: 0.45, max: 0.45, c, s: g.trail === 'fire' ? 4 : 3 });
+    }
     drawPig(g.x, g.y, g.z, Math.atan2(g.vy, g.vx), g.wing, g.golden, 1, g.skin);
   }
   drawBombs();
@@ -2105,6 +2140,13 @@ function render() {
   drawTexts();
   ctx.restore();
 
+  // ---- nuit sans lune : seule la lanterne éclaire ----
+  if (game.map && game.map.night) {
+    const flick = 1 + Math.sin(game.t * 9) * 0.03 + Math.sin(game.t * 23) * 0.02;
+    const g = ctx.createRadialGradient(W / 2, H / 2, 90 * ZOOM * flick, W / 2, H / 2, 330 * ZOOM * flick);
+    g.addColorStop(0, 'rgba(255,200,120,0.06)'); g.addColorStop(0.5, 'rgba(5,10,25,0.55)'); g.addColorStop(1, 'rgba(2,4,12,0.9)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
   // ---- météo ----
   const wth = game.weather;
   if (wth && wth.kind === 'storm') {
@@ -2244,7 +2286,7 @@ function updateHud(dt) {
 
 // ---------- Écrans ----------
 function showOnly(id) {
-  for (const k of ['menu', 'upgrade', 'pause', 'over', 'shop', 'achievements']) $(k).classList.toggle('hidden', k !== id);
+  for (const k of ['menu', 'upgrade', 'pause', 'over', 'shop', 'achievements', 'settings', 'help']) $(k).classList.toggle('hidden', k !== id);
   refreshWallet();
 }
 function setPause(on) {
@@ -2257,14 +2299,18 @@ function gameOver() {
   const best = save.get('best', 0);
   const record = game.score > best;
   if (record) save.set('best', game.score);
-  const earned = Math.round((game.coinsRun + Math.floor(game.score / 25)) * (1 + 0.1 * upLevel('loot')));
+  const earned = Math.round((game.coinsRun + Math.floor(game.score / 70)) * (1 + 0.05 * upLevel('loot')));
   profile.coins += earned;
   const lvlBefore = profile.level;
   const xp = Math.floor(game.score / 8) + game.wave * 40 + game.kills * 5;
   addXp(xp);
   saveProfile();
   checkProfileAchievements();
-  $('overText').innerHTML = `Score : <b>${game.score}</b><br>Vague atteinte : <b>${game.wave}</b><br>Navires coulés : <b>${game.kills}</b><br>Doublons gagnés : <b>+${earned} 🪙</b><br>Expérience : <b>+${xp} XP</b>${profile.level > lvlBefore ? ' · <b style="color:#2a9d8f">NIVEAU ' + profile.level + ' !</b>' : ''}` + (record ? '<br><b style="color:#d62828">🏆 NOUVEAU RECORD !</b>' : `<br>Record : ${best}`);
+  const stat = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
+  $('overText').innerHTML = stat(game.score.toLocaleString('fr-FR'), 'points') + stat(game.wave, 'vague') + stat(game.kills, 'navires coulés')
+    + stat('+' + earned.toLocaleString('fr-FR') + ' 🪙', 'doublons') + stat('+' + xp, 'XP')
+    + (profile.level > lvlBefore ? '<div class="full" style="color:#2a9d8f">⭐ NIVEAU ' + profile.level + ' : ' + rankName(profile.level) + ' !</div>' : '')
+    + (record ? '<div class="full" style="color:#d62828">🏆 NOUVEAU RECORD !</div>' : `<div class="full">Record : ${best.toLocaleString('fr-FR')}</div>`);
   showOnly('over');
 }
 function toMenu() {
@@ -2281,23 +2327,40 @@ function toMenu() {
   checkProfileAchievements();
 }
 let titleTaps = 0, titleT = 0;
-$('title').addEventListener('click', () => {
+$('title').addEventListener('pointerup', e => {
+  e.preventDefault();
   const now = Date.now();
-  titleTaps = now - titleT < 600 ? titleTaps + 1 : 1; titleT = now;
-  if (titleTaps >= 5) { $('cheatBox').classList.remove('hidden'); $('cheatInput').focus(); titleTaps = 0; }
+  titleTaps = now - titleT < 1000 ? titleTaps + 1 : 1; titleT = now;
+  if (titleTaps >= 3 && titleTaps < 5) { $('title').classList.remove('wiggle'); void $('title').offsetWidth; $('title').classList.add('wiggle'); }
+  if (titleTaps >= 5) { $('cheatBox').classList.remove('hidden'); setTimeout(() => $('cheatInput').focus(), 50); titleTaps = 0; Sound.init(); Sound.oink(1); }
 });
 $('cheatOk').onclick = () => { if (tryCheat($('cheatInput').value)) { $('cheatInput').value = ''; $('cheatBox').classList.add('hidden'); } };
 $('cheatInput').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('cheatOk').click(); });
 $('playBtn').onclick = startGame;
 $('againBtn').onclick = startGame;
 $('menuBtn').onclick = toMenu;
-let shopReturn = 'menu';
-function openShop(from) { shopReturn = from; showOnly('shop'); renderShop(); }
+let navFrom = 'menu';
+function openShop(from) { navFrom = from; showOnly('shop'); renderShop(); }
 $('shopBtn').onclick = () => openShop('menu');
 $('overShopBtn').onclick = () => openShop('over');
-$('achBtn').onclick = () => { showOnly('achievements'); renderAchievements(); };
+$('achBtn').onclick = () => { navFrom = 'menu'; showOnly('achievements'); renderAchievements(); };
 for (const b of document.querySelectorAll('#shopTabs button')) b.onclick = () => { shopTab = b.dataset.tab; renderShop(); };
-for (const b of document.querySelectorAll('.back')) b.onclick = () => { if (!$('shop').classList.contains('hidden') && shopReturn === 'over') showOnly('over'); else toMenu(); };
+function goBack() {
+  const from = navFrom; navFrom = 'menu';
+  if (from === 'over') showOnly('over');
+  else if (from === 'pause') showOnly('pause');
+  else toMenu();
+}
+for (const b of document.querySelectorAll('.back')) b.onclick = goBack;
+$('settingsBtn').onclick = () => { navFrom = 'menu'; showOnly('settings'); };
+$('pauseSettingsBtn').onclick = () => { navFrom = 'pause'; showOnly('settings'); };
+$('helpBtn').onclick = () => { navFrom = 'menu'; showOnly('help'); };
+// Échap = retour sur les écrans de menu
+window.addEventListener('keydown', e => {
+  if (e.code !== 'Escape' && e.code !== 'Backspace') return;
+  if (document.activeElement === $('cheatInput')) return;
+  if (['shop', 'achievements', 'settings', 'help'].some(k => !$(k).classList.contains('hidden'))) { e.preventDefault(); goBack(); }
+});
 
 // Aperçus de la boutique : on dessine avec le moteur du jeu dans une petite toile
 function drawPreview(cv, tab, id) {

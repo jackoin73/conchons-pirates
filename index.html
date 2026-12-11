@@ -39,68 +39,102 @@
 </div>
 
 <div id="menu" class="overlay">
-  <div class="panel">
-    <h1 id="title">COCHONS<br><span>PIRATES</span></h1>
-    <p class="tag">Des bateaux. Des cochons volants. Beaucoup de sang. Du rhum.</p>
-    <div id="levelInfo"><b></b><div><i></i></div></div>
-    <p class="wallet"></p>
-    <button id="playBtn" class="big">À L'ABORDAGE !</button>
-    <div class="row2">
-      <button id="shopBtn">🛒 Boutique</button>
-      <button id="achBtn">🏆 Succès</button>
+  <div class="menuwrap">
+    <div class="mcol main">
+      <h1 id="title">COCHONS<br><span>PIRATES</span></h1>
+      <div class="profilecard">
+        <div id="levelInfo"><b></b><div><i></i></div></div>
+        <p class="wallet"></p>
+        <p id="best"></p>
+      </div>
+      <button id="playBtn" class="big">⚔️ À L'ABORDAGE !</button>
+      <div class="navgrid">
+        <button id="shopBtn"><span>🛒</span>Boutique</button>
+        <button id="achBtn"><span>🏆</span>Succès</button>
+        <button id="settingsBtn"><span>⚙️</span>Réglages</button>
+        <button id="helpBtn"><span>❓</span>Aide</button>
+      </div>
+      <div id="cheatBox" class="hidden"><input id="cheatInput" placeholder="Code secret" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cheatOk">OK</button></div>
     </div>
-    <div id="daily"></div>
-    <div id="cheatBox" class="hidden"><input id="cheatInput" placeholder="Code secret" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cheatOk">OK</button></div>
-    <div class="opts">
-    <label class="opt"><input type="checkbox" id="optDrunk"> 🍺 Mode bourré permanent</label>
-    <label class="opt"><input type="checkbox" id="optHigh"> 🌿 Mode planant permanent</label>
-    <label class="opt"><input type="checkbox" id="optSound" checked> 🔊 Son</label>
-    <label class="opt"><input type="checkbox" id="optMusic" checked> 🎵 Musique</label>
-    <label class="opt"><input type="checkbox" id="optGore" checked> 🩸 Gore</label>
+    <div class="mcol side">
+      <h3>📜 Aujourd'hui</h3>
+      <div id="daily"></div>
     </div>
-    <p id="best"></p>
-    <details>
-      <summary>Comment jouer</summary>
-      <ul>
-        <li><b>Gauche de l'écran</b> : glisse le doigt pour diriger le navire.</li>
-        <li><b>FEU</b> : bordée de cochons du côté de l'ennemi. Maintiens pour tirer en continu.</li>
-        <li><b>🍾 Rhum</b> : répare la coque et rend tes cochons plus violents… mais tu vois double.</li>
-        <li>Bourré, ton navire tourne mal et dérive. Trop de rhum = tu vomis par-dessus bord.</li>
-        <li><b>🌿 Joint</b> : le temps ralentit et ta coque se répare doucement, mais tu recharges moins vite, la barre répond en retard et tu hallucines. Trop fumer = bad trip, tu t'endors.</li>
-        <li>Fonce dans les navires pour les éperonner. Les requins adorent le sang.</li>
-        <li><b>🐗 Méga-cochon</b> : la jauge sous le bouton FEU se remplit en faisant des dégâts. Pleine, lance un cochon géant qui écrase tout sur son passage.</li>
-        <li>Gagne des doublons pour la boutique et les améliorations permanentes. Remplis les contrats du jour et ouvre le coffre quotidien.</li>
-        <li>Attention aux tempêtes (éclairs) et au brouillard.</li>
-        <li>Ramasse les bouteilles, l'herbe, les caisses de cochons dorés, les marteaux et les coffres qui flottent.</li>
-        <li>🗺️ Quand un trésor est signalé, va sur le X doré et ralentis pour le remonter.</li>
-        <li>Des boss surprises peuvent débarquer : Kraken, Hollandais Volant, Mamie Truie…</li>
-        <li>Clavier : ZQSD / flèches, Espace = feu, E = méga-cochon, R = rhum, F = joint, P = pause.</li>
-      </ul>
-    </details>
   </div>
 </div>
 
-<div id="shop" class="overlay hidden">
-  <div class="panel wide">
+<div id="shop" class="overlay screen hidden">
+  <header class="topbar">
+    <button class="back" aria-label="Retour">←</button>
     <h2>Boutique</h2>
-    <p class="wallet"></p>
-    <div id="shopTabs">
-      <button data-tab="ship">⛵ Navires</button>
-      <button data-tab="pig">🐷 Cochons</button>
-      <button data-tab="map">🗺️ Cartes</button>
-      <button data-tab="up">⚓ Améliorations</button>
-    </div>
-    <div id="shopGrid"></div>
-    <button class="back">Retour</button>
+    <span class="wallet"></span>
+  </header>
+  <div id="shopTabs">
+    <button data-tab="ship">⛵ Navires</button>
+    <button data-tab="pig">🐷 Cochons</button>
+    <button data-tab="map">🗺️ Cartes</button>
+    <button data-tab="up">⚓ Améliorations</button>
+  </div>
+  <div class="sbody"><div id="shopGrid"></div></div>
+</div>
+
+<div id="achievements" class="overlay screen hidden">
+  <header class="topbar">
+    <button class="back" aria-label="Retour">←</button>
+    <h2>Succès <small id="achCount"></small></h2>
+    <span class="wallet"></span>
+  </header>
+  <div class="sbody">
+    <p id="statsLine" class="note"></p>
+    <div id="achList"></div>
   </div>
 </div>
 
-<div id="achievements" class="overlay hidden">
-  <div class="panel wide">
-    <h2>Succès <small id="achCount"></small></h2>
-    <div id="achList"></div>
-    <p id="statsLine" class="note"></p>
-    <button class="back">Retour</button>
+<div id="settings" class="overlay screen hidden">
+  <header class="topbar">
+    <button class="back" aria-label="Retour">←</button>
+    <h2>Réglages</h2>
+    <span></span>
+  </header>
+  <div class="sbody narrow">
+    <div class="opts">
+      <label class="opt"><span>🔊 Bruitages</span><input type="checkbox" id="optSound" checked></label>
+      <label class="opt"><span>🎵 Musique</span><input type="checkbox" id="optMusic" checked></label>
+      <label class="opt"><span>🩸 Gore</span><input type="checkbox" id="optGore" checked></label>
+      <label class="opt"><span>🍺 Mode bourré permanent</span><input type="checkbox" id="optDrunk"></label>
+      <label class="opt"><span>🌿 Mode planant permanent</span><input type="checkbox" id="optHigh"></label>
+    </div>
+  </div>
+</div>
+
+<div id="help" class="overlay screen hidden">
+  <header class="topbar">
+    <button class="back" aria-label="Retour">←</button>
+    <h2>Comment jouer</h2>
+    <span></span>
+  </header>
+  <div class="sbody narrow helpgrid">
+    <section><h3>🕹️ Commandes</h3><ul>
+      <li><b>Gauche de l'écran</b> : glisse le doigt pour diriger le navire.</li>
+      <li><b>FEU</b> : bordée de cochons du côté de l'ennemi. Maintiens pour tirer en continu.</li>
+      <li><b>🐗 MÉGA</b> : la jauge sous FEU se remplit en faisant des dégâts. Pleine, lance un cochon géant qui écrase tout.</li>
+      <li>Clavier : ZQSD / flèches, Espace = feu, E = méga, R = rhum, F = joint, P = pause.</li>
+    </ul></section>
+    <section><h3>🍾 Rhum et 🌿 joint</h3><ul>
+      <li><b>Rhum</b> : répare la coque, cochons plus violents… mais tu vois double, tu tournes mal et tu dérives. Trop = vomi.</li>
+      <li><b>Joint</b> : le temps ralentit et la coque se répare, mais tu recharges lentement et tu hallucines. Trop = bad trip.</li>
+    </ul></section>
+    <section><h3>🌊 En mer</h3><ul>
+      <li>Fonce de face dans un navire pour l'éperonner.</li>
+      <li>🗺️ Trésor signalé : va sur le X doré et ralentis pour le remonter.</li>
+      <li>Ramasse ce qui flotte : rhum, herbe, cochons dorés, marteaux, coffres.</li>
+      <li>Boss tous les 5 vagues, et parfois en surprise. Gare aux tempêtes et au brouillard.</li>
+    </ul></section>
+    <section><h3>🪙 Progression</h3><ul>
+      <li>Les doublons gagnés achètent navires, cochons, cartes et améliorations permanentes.</li>
+      <li>Chaque jour : un coffre gratuit et 3 contrats à remplir.</li>
+      <li>Monte en grade, de Mousse à Roi des pirates.</li>
+    </ul></section>
   </div>
 </div>
 
@@ -113,21 +147,23 @@
 </div>
 
 <div id="pause" class="overlay hidden">
-  <div class="panel">
+  <div class="panel small">
     <h2>Pause</h2>
-    <button id="resumeBtn" class="big">Reprendre</button>
-    <button id="quitBtn">Abandonner le navire</button>
+    <button id="resumeBtn" class="big">▶ Reprendre</button>
+    <button id="pauseSettingsBtn">⚙️ Réglages</button>
+    <button id="quitBtn" class="danger">🏳️ Abandonner le navire</button>
   </div>
 </div>
 
 <div id="over" class="overlay hidden">
   <div class="panel">
     <h2>COULÉ !</h2>
-    <p id="overText"></p>
-    <p class="wallet"></p>
-    <button id="againBtn" class="big">Rejouer</button>
-    <button id="overShopBtn">🛒 Boutique</button>
-    <button id="menuBtn">Menu</button>
+    <div id="overText"></div>
+    <div class="overbtns">
+      <button id="againBtn" class="big">🔁 Rejouer</button>
+      <button id="overShopBtn">🛒 Boutique</button>
+      <button id="menuBtn">🏠 Menu</button>
+    </div>
   </div>
 </div>
 

@@ -37,6 +37,10 @@ const SHIP_SKINS = {
   dore:     { name: 'Le Lingot', desc: 'Coque plaquée or. Ça brille, ça coule pareil.', cost: [6000, 'coins'], hull: '#c9a227', deck: '#ffe08a', sail: '#fff4d1', flag: '#8a5a00', mark: '#8a5a00', pattern: 'gold' },
   fantome:  { name: 'Navire Fantôme', desc: 'Translucide et verdâtre. Hou hou.', cost: [6000, 'coins'], hull: '#2f5d50', deck: '#6fbf9f', sail: '#c8ffe8', flag: '#0b3d2e', mark: '#0b3d2e', pattern: 'ghost' },
   licorne:  { name: 'Licorne de Guerre', desc: 'Voiles arc-en-ciel. Les ennemis pleurent.', cost: [10000, 'coins'], hull: '#f7a8d8', deck: '#ffd6f0', sail: '#fff', flag: '#7b2cbf', mark: '#7b2cbf', pattern: 'rainbow' },
+  cuirasse: { name: 'Le Cuirassé', desc: 'Coque en fer rivetée, voiles noires.', cost: [25000, 'coins'], hull: '#5c6770', deck: '#8d99a3', sail: '#3a3f44', flag: '#e63946', mark: '#e63946', pattern: 'iron' },
+  tentacul: { name: 'Le Tentaculaire', desc: 'Des tentacules sortent de la coque.', cost: [45000, 'coins'], hull: '#4a1d6b', deck: '#7b3fa8', sail: '#d9c2f0', flag: '#c77dff', mark: '#c77dff', pattern: 'tentacle' },
+  roi:      { name: 'Galion du Roi', desc: 'Or massif et velours pourpre.', cost: [80000, 'coins'], hull: '#5a189a', deck: '#e0b84f', sail: '#ffd166', flag: '#ffd166', mark: '#5a189a', pattern: 'gold' },
+  enfer:    { name: 'Navire des Enfers', desc: 'Coque brûlante et voiles en flammes.', cost: [150000, 'coins'], hull: '#1a0505', deck: '#4a0e0e', sail: '#ff5400', flag: '#ffbe0b', mark: '#1a0505', pattern: 'hell' },
 };
 const PIG_SKINS = {
   pink:     { name: 'Cochon rose', desc: 'Le classique. Il a peur.', cost: null, body: '#ff9eb5', dark: '#e5738f' },
@@ -44,31 +48,41 @@ const PIG_SKINS = {
   zombie:   { name: 'Cochon zombie', desc: 'Vert, puant, déjà mort.', cost: [2000, 'coins'], body: '#8fbf6a', dark: '#5f8a3f', zombie: true },
   robot:    { name: 'Robo-Cochon', desc: 'Groin en titane.', cost: [3500, 'coins'], body: '#b0b8c0', dark: '#6c757d', robot: true },
   disco:    { name: 'Cochon disco', desc: 'Il change de couleur en volant.', cost: [5000, 'coins'], body: 'disco', dark: '#333' },
-  licorne:  { name: 'Cochicorne', desc: 'Une corne et une traînée arc-en-ciel.', cost: [8000, 'coins'], body: '#ffffff', dark: '#f7a8d8', horn: true, trail: true },
+  licorne:  { name: 'Cochicorne', desc: 'Une corne et une traînée arc-en-ciel.', cost: [8000, 'coins'], body: '#ffffff', dark: '#f7a8d8', horn: true, trail: 'rainbow' },
+  feu:      { name: 'Cochon de feu', desc: 'Il brûle en volant. Odeur de lard grillé.', cost: [20000, 'coins'], body: '#ff7b00', dark: '#c1121f', trail: 'fire' },
+  cosmique: { name: 'Cochon cosmique', desc: 'Venu d\'une autre galaxie.', cost: [50000, 'coins'], body: '#3c096c', dark: '#9d4edd', trail: 'stars', stars: true },
+  or:       { name: 'Cochon en or massif', desc: 'Le plus cher de tous. Il brille.', cost: [120000, 'coins'], body: '#ffd166', dark: '#c99a00', trail: 'gold' },
 };
 const MAPS = {
   caraibes: { name: 'Mer des Caraïbes', desc: 'Eau turquoise, plages et palmiers.', cost: null, water: '#1679a6', wave: '#3aa0cc', shallow: '#4fc3e0', sand: '#f1d38b', grass: '#5aa947', border: '#0b3d5c', palm: '#2f8a2f' },
   glace:    { name: 'Mer Glacée', desc: 'Icebergs et navires qui glissent.', cost: [2500, 'coins'], water: '#5d8fb0', wave: '#a9cde3', shallow: '#cfe9f5', sand: '#f4fbff', grass: '#d6ecf7', border: '#2d4f66', palm: '#9fc3d8', icy: true },
   sang:     { name: 'Mer de Sang', desc: 'Eau rouge. Deux fois plus de requins.', cost: [4000, 'coins'], water: '#7a1010', wave: '#a32020', shallow: '#b33a3a', sand: '#d9b48a', grass: '#4a3a2a', border: '#3a0505', palm: '#3a2a1a', sharks: 2 },
   rhum:     { name: 'Océan de Rhum', desc: 'Tout le monde est un peu pompette. Rhum partout.', cost: [7000, 'coins'], water: '#b8731a', wave: '#d99a3f', shallow: '#e8b866', sand: '#f6deb0', grass: '#8a5a1a', border: '#5a3300', palm: '#6b8e23', rum: true },
+  nuit:     { name: 'Nuit sans lune', desc: 'Il fait noir. Seule ta lanterne éclaire.', cost: [30000, 'coins'], water: '#0d1b2a', wave: '#1b263b', shallow: '#274060', sand: '#6b705c', grass: '#2d3a2e', border: '#000000', palm: '#1e2d24', night: true },
+  lave:     { name: 'Mer de Lave', desc: 'Tous les cochons mettent le feu.', cost: [60000, 'coins'], water: '#9d0208', wave: '#f48c06', shallow: '#dc2f02', sand: '#3d3d3d', grass: '#1a1a1a', border: '#370617', palm: '#4a4a4a', lava: true },
   toxique:  { name: 'Lagune Toxique', desc: 'Eau radioactive : +25 % de dégâts pour tout le monde.', cost: [12000, 'coins'], water: '#2e7d32', wave: '#76ff03', shallow: '#9ccc65', sand: '#c5e1a5', grass: '#33691e', border: '#0d3b10', palm: '#1b5e20', toxic: true },
 };
 const COSMETICS = { ship: SHIP_SKINS, pig: PIG_SKINS, map: MAPS };
 
 // ---------- Améliorations permanentes (achetées avec les doublons) ----------
 const PERM_UPS = [
-  { id: 'hull',   ic: '🛡️', name: 'Coque renforcée', desc: '+15 de coque max', max: 10, base: 300 },
-  { id: 'reload', ic: '⏱️', name: 'Canonniers entraînés', desc: 'Rechargement -4 %', max: 8, base: 400 },
-  { id: 'dmg',    ic: '💪', name: 'Cochons musclés', desc: 'Dégâts +6 %', max: 10, base: 450 },
-  { id: 'speed',  ic: '⛵', name: 'Voilure améliorée', desc: 'Vitesse +4 %', max: 8, base: 350 },
-  { id: 'cellar', ic: '🍾', name: 'Cave à rhum', desc: '+1 rhum au départ', max: 4, base: 500 },
-  { id: 'weed',   ic: '🌿', name: 'Plantation secrète', desc: '+1 joint au départ', max: 3, base: 500 },
-  { id: 'loot',   ic: '🪙', name: 'Pillage', desc: '+10 % de doublons gagnés', max: 10, base: 600 },
-  { id: 'magnet', ic: '🧲', name: 'Grappin', desc: 'Attire les objets de plus loin', max: 5, base: 300 },
-  { id: 'rage',   ic: '🐗', name: 'Rage porcine', desc: 'Le méga-cochon se charge 12 % plus vite', max: 5, base: 700 },
+  { id: 'hull',    ic: '🛡️', name: 'Coque renforcée', desc: '+15 de coque max', max: 15, base: 1500 },
+  { id: 'armor',   ic: '🔩', name: 'Blindage', desc: '-5 % de dégâts reçus', max: 8, base: 4000 },
+  { id: 'reload',  ic: '⏱️', name: 'Canonniers entraînés', desc: 'Rechargement -4 %', max: 12, base: 2000 },
+  { id: 'dmg',     ic: '💪', name: 'Cochons musclés', desc: 'Dégâts +6 %', max: 15, base: 2500 },
+  { id: 'speed',   ic: '⛵', name: 'Voilure améliorée', desc: 'Vitesse +4 %', max: 10, base: 1800 },
+  { id: 'cellar',  ic: '🍾', name: 'Cave à rhum', desc: '+1 rhum au départ', max: 5, base: 3000 },
+  { id: 'weed',    ic: '🌿', name: 'Plantation secrète', desc: '+1 joint au départ', max: 4, base: 3000 },
+  { id: 'loot',    ic: '🪙', name: 'Pillage', desc: '+5 % de doublons gagnés', max: 15, base: 3500 },
+  { id: 'magnet',  ic: '🧲', name: 'Grappin', desc: 'Attire les objets de plus loin', max: 6, base: 1500 },
+  { id: 'rage',    ic: '🐗', name: 'Rage porcine', desc: 'Le méga-cochon se charge 12 % plus vite', max: 8, base: 4000 },
+  { id: 'flair',   ic: '🗺️', name: 'Flair du trésor', desc: 'Les trésors apparaissent plus souvent', max: 4, base: 8000, growth: 2.2 },
+  { id: 'cannon',  ic: '💣', name: 'Sabord supplémentaire', desc: '+1 cochon par bordée', max: 3, base: 25000, growth: 3 },
+  { id: 'veteran', ic: '🎖️', name: 'Équipage de vétérans', desc: 'Commence avec une amélioration de partie au hasard', max: 3, base: 40000, growth: 2.5 },
+  { id: 'revive',  ic: '⚓', name: 'Seconde chance', desc: 'Une fois par partie, ton navire se relève à 50 %', max: 2, base: 75000, growth: 2.7 },
 ];
 const upLevel = id => (profile.up && profile.up[id]) || 0;
-const upCost = u => Math.round(u.base * Math.pow(1.7, upLevel(u.id)) / 10) * 10;
+const upCost = u => Math.round(u.base * Math.pow(u.growth || 1.75, upLevel(u.id)) / 50) * 50;
 
 // ---------- Niveau de capitaine ----------
 const RANKS = ['Mousse', 'Matelot', 'Gabier', 'Canonnier', 'Bosco', 'Quartier-maître', 'Second', 'Capitaine', 'Corsaire', 'Flibustier', 'Terreur des mers', 'Légende vivante', 'Roi des pirates'];
@@ -81,7 +95,7 @@ function addXp(xp) {
     profile.xp -= xpFor(profile.level);
     profile.level++;
     ups++;
-    const reward = 250 * profile.level;
+    const reward = 150 * profile.level;
     profile.coins += reward;
     toast('⭐', 'Niveau ' + profile.level + ' : ' + rankName(profile.level), '+' + reward + ' 🪙');
   }
@@ -146,7 +160,7 @@ function openDailyChest() {
   const yKey = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
   profile.streak = profile.lastChest === yKey ? Math.min(7, (profile.streak || 0) + 1) : 1;
   profile.lastChest = todayKey();
-  const reward = 300 + profile.streak * 150 + Math.floor(Math.random() * 200);
+  const reward = 200 + profile.streak * 100 + Math.floor(Math.random() * 150);
   profile.coins += reward;
   saveProfile();
   toast('🎁', 'Coffre du jour (série ' + profile.streak + ' j)', '+' + reward + ' 🪙');
@@ -234,6 +248,8 @@ const ACHIEVEMENTS = [
   { id: 'lvl10', ic: '⭐', name: 'Gradé', desc: 'Atteindre le niveau 10', coins: 2000 },
   { id: 'daily3', ic: '📜', name: 'Pirate assidu', desc: 'Ouvrir le coffre du jour 3 jours de suite', coins: 1000 },
   { id: 'upgrader', ic: '⚓', name: 'Armateur', desc: 'Acheter 20 niveaux d\'améliorations', coins: 1500 },
+  { id: 'tycoon', ic: '🏰', name: 'Magnat', desc: 'Acheter 60 niveaux d\'améliorations', coins: 10000 },
+  { id: 'luxury', ic: '💎', name: 'Pirate de luxe', desc: 'Posséder le Navire des Enfers', coins: 5000 },
   { id: 'collector', ic: '🎨', name: 'Collectionneur', desc: 'Posséder 6 objets de la boutique', coins: 1000, gems: 15 },
   { id: 'untouched', ic: '🛡️', name: 'Intouchable', desc: 'Finir une vague sans dégâts', coins: 400 },
 ];
@@ -264,7 +280,10 @@ function checkProfileAchievements() {
   if (owned >= 6) unlock('collector');
   if (profile.level >= 10) unlock('lvl10');
   if ((profile.streak || 0) >= 3) unlock('daily3');
-  if (Object.values(profile.up || {}).reduce((a, b) => a + b, 0) >= 20) unlock('upgrader');
+  const ups = Object.values(profile.up || {}).reduce((a, b) => a + b, 0);
+  if (ups >= 20) unlock('upgrader');
+  if (ups >= 60) unlock('tycoon');
+  if (profile.owned.ship.includes('enfer')) unlock('luxury');
 }
 
 // ---------- Notifications (toasts) ----------
@@ -325,7 +344,7 @@ function renderShop() {
         btn.className = profile.coins >= cost ? 'buy' : 'buy no';
         btn.onclick = () => {
           if (profile.coins < cost) { toast('🪙', 'Pas assez de doublons', 'Coule des navires et trouve des trésors !'); return; }
-          profile.coins -= cost; profile.up[u.id] = lvl + 1; saveProfile();
+          profile.coins -= cost; profile.up[u.id] = lvl + 1; saveProfile(); checkProfileAchievements();
           if (typeof Sound !== 'undefined') Sound.pickup();
           renderShop();
         };
