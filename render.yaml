@@ -1,0 +1,10 @@
+# Render : déploiement gratuit de Cochon Royale (serveur multijoueur), voir royale/HEBERGEMENT.md
+services:
+  - type: web
+    name: cochon-royale
+    runtime: node
+    plan: free
+    rootDir: royale
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
