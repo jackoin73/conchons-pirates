@@ -13,7 +13,7 @@ for J in pirates royale; do
   for P in crazygames poki gd itch; do sh "$J/tools/build.sh" "$P" "$OUT/$J"; done
 done
 # Jeux dont le script fait tous les portails d'un coup : build.sh <dossier>
-for J in canon rhum-runner; do
+for J in canon rhum-runner ninja-poulet; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 # Jeux du moteur commun (commun/arcade.js) : build.sh <dossier>
