@@ -16,4 +16,8 @@ done
 for J in canon rhum-runner; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
+# Jeux du moteur commun (commun/arcade.js) : build.sh <dossier>
+for J in fourchette; do
+  sh "$J/tools/build.sh" "$OUT/$J"
+done
 echo "Tous les zips sont dans $OUT"
