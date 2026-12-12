@@ -1,0 +1,15 @@
+html,body{background:#0b1d3a}
+h1{color:#3fd1ff}
+h1 span{font-size:.62em;margin-top:4px;color:#ffcf3f}
+#hud{align-items:center}
+.pill.coins{margin-left:auto}
+.combo{white-space:nowrap;font-family:'Lilita One',cursive;font-size:26px;color:#ffcf3f;-webkit-text-stroke:1.5px #4a2a14;text-shadow:0 3px 0 #4a2a14;margin:0 auto;animation:pulse .5s infinite}
+button.mini{pointer-events:auto;min-height:44px;min-width:44px;padding:0;font-size:20px;border-radius:14px}
+#powers{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:14px;z-index:2}
+.pw{position:relative;width:64px;height:58px;padding:0;font-size:28px;border-radius:18px}
+.pw b{position:absolute;right:-6px;top:-8px;min-width:24px;height:24px;line-height:20px;border-radius:12px;background:#ff6b9a;color:#fff;border:2px solid #4a2a14;font-size:14px;padding:0 4px}
+.pw b.ad{background:#3fa9ff}
+.pw.on{background:#ffcf3f;box-shadow:0 5px 0 #b88a10;animation:pulse .6s infinite}
+.item.locked{opacity:.75}
+.swatch{width:40px;height:40px;border-radius:10px;border:2px solid #4a2a14;flex:none}
+#pauseBtn{font-family:'Lilita One',cursive;font-weight:400;font-size:20px;letter-spacing:1px}

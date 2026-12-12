@@ -9,6 +9,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 💥 **Cochon Canon** (Pig Cannon) | [`canon/`](canon/) | [/canon/](https://jackoin73.github.io/conchons-pirates/canon/) | lancer de cochon au canon et améliorations |
 | 🍾 **Cochon Rhum Runner** (Rum Pig Runner) | [`rhum-runner/`](rhum-runner/) | [/rhum-runner/](https://jackoin73.github.io/conchons-pirates/rhum-runner/) | course de 60 s complètement bourrée |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
+| 🐙 **Fusion des Abysses** (Abyss Merge) | [`abysses/`](abysses/) | [/abysses/](https://jackoin73.github.io/conchons-pirates/abysses/) | jeu de fusion : cochons des mers jusqu'au Kraken |
 
 Chaque dossier de jeu a son propre README : règles, monétisation, fiche pour les portails et comment refaire les zips.
 
@@ -26,6 +27,7 @@ outils/
 pirates/            Cochons Pirates (+ docs/ : guides CrazyGames, portails, Google Play)
 canon/              Cochon Canon
 rhum-runner/        Cochon Rhum Runner
+abysses/            Fusion des Abysses
 royale/             Cochon Royale : public/ (le jeu), server/ (serveur WebSocket), HEBERGEMENT.md
 ```
 
