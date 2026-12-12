@@ -1,0 +1,18 @@
+html,body{background:#ffd9a0}
+h1{color:#ffcf3f}
+h1 span{color:#e8503a;font-size:1.05em}
+.pill.zone{margin:0 auto;align-items:center;min-width:110px;text-align:center}
+.pill.zone b{font-size:17px}
+.pill.zone small{color:#e8503a;font-weight:900}
+#order{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:#fff4ddee;border:3px solid #4a2a14;border-radius:14px;padding:3px 12px;font-size:15px;font-weight:900;display:flex;gap:6px;align-items:center;pointer-events:none;white-space:nowrap}
+#order.done{background:#c8f5c8ee}
+#order #oIc{font-size:22px}
+.client{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px dashed #e8a05a;border-radius:16px;padding:8px 10px}
+.client .face{font-size:40px;flex:none;animation:bob 1.6s ease-in-out infinite}
+.client q{display:block;font-style:italic;font-size:14px;color:#7a4a24}
+.client b{display:block;font-size:15px}
+.client small{font-size:13px;color:#2f8a3b;font-weight:900}
+.client.ok{background:#e4fbe4;border-color:#5ad16a}
+.client.ko{opacity:.8}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.client .face{animation:none}}
