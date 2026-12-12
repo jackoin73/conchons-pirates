@@ -13,6 +13,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/rhum-runner/', crazy: '', poki: '' } },
   { id: 'royale', icon: '👑', name: { fr: 'Cochon Royale', en: 'Pig Royale' }, desc: { fr: 'Bataille royale en ligne à 16 navires', en: '16-ship online battle royale' },
     url: { web: 'https://cochon-royale.onrender.com/', crazy: '', poki: '' } },
+  { id: 'ninja', icon: '🐔', name: { fr: 'Ninja Poulet', en: 'Ninja Chicken' }, desc: { fr: 'Saute de mur en mur, fuis la horde de renards', en: 'Wall-jump up the tower, flee the fox horde' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/ninja-poulet/', crazy: '', poki: '' } },
   { id: 'mamie', icon: '🦽', name: { fr: 'Mamie Turbo', en: 'Turbo Granny' }, desc: { fr: 'Une mamie en fauteuil à réaction esquive tout', en: 'A rocket wheelchair granny dodges everything' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/mamie/', crazy: '', poki: '' } },
 ];
