@@ -19,6 +19,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/glouton-galactique/', crazy: '', poki: '' } },
   { id: 'pingouin', icon: '🐧', name: { fr: 'Pingouin Panique', en: 'Penguin Panic' }, desc: { fr: 'Esquive les glaçons, attrape les poissons', en: 'Dodge icicles, catch the fish' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/pingouin-panique/', crazy: '', poki: '' } },
+  { id: 'ninja', icon: '🐔', name: { fr: 'Ninja Poulet', en: 'Ninja Chicken' }, desc: { fr: 'Saute de mur en mur, fuis la horde de renards', en: 'Wall-jump up the tower, flee the fox horde' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/ninja-poulet/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';

@@ -12,6 +12,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🪐 **Glouton Galactique** (Galactic Glutton) | [`glouton-galactique/`](glouton-galactique/) | [/glouton-galactique/](https://jackoin73.github.io/conchons-pirates/glouton-galactique/) | tourner autour d'une planète et changer d'orbite d'une touche |
 | 🐧 **Pingouin Panique** (Penguin Panic) | [`pingouin-panique/`](pingouin-panique/) | [/pingouin-panique/](https://jackoin73.github.io/conchons-pirates/pingouin-panique/) | esquiver ce qui tombe du ciel sur la banquise |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
+| 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
 
 Chaque dossier de jeu a son propre README : règles, monétisation, fiche pour les portails et comment refaire les zips.
 
@@ -32,6 +33,7 @@ rhum-runner/        Cochon Rhum Runner
 chat-cambrioleur/   Chat Cambrioleur
 glouton-galactique/ Glouton Galactique
 pingouin-panique/   Pingouin Panique
+ninja-poulet/       Ninja Poulet
 royale/             Cochon Royale : public/ (le jeu), server/ (serveur WebSocket), HEBERGEMENT.md
 ```
 
