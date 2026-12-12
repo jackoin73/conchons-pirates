@@ -1,5 +1,5 @@
 // Arcade : moteur commun des petits jeux de cochons (écrans, sauvegarde, pubs, sons, effets, cochon dessiné).
-// SOURCE UNIQUE : modifier commun/arcade.js puis lancer `sh outils/synchro.sh` pour le recopier dans chaque jeu.
+// SOURCE UNIQUE : modifier commun/cochon-arcade.js puis lancer `sh outils/synchro.sh` pour le recopier dans chaque jeu.
 // Un jeu appelle Arcade.create({...}) dans son game.js (voir un jeu existant, ex. fourchette/game.js).
 'use strict';
 const Arcade = (() => {

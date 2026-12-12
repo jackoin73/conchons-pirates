@@ -23,8 +23,8 @@ render.yaml         hébergement Render du serveur de Cochon Royale (rootDir: ro
 commun/
   games.js          LA liste des jeux (noms FR/EN, icônes, liens web / CrazyGames / Poki)
 outils/
-  arcade.js         moteur commun des petits jeux (menus, boutique, pubs, sauvegarde, sons, cochon dessiné)
-  synchro.sh        recopie commun/*.js (games.js, arcade.js) dans chaque jeu qui les utilise
+  cochon-arcade.js         moteur commun des petits jeux (menus, boutique, pubs, sauvegarde, sons, cochon dessiné)
+  synchro.sh        recopie commun/*.js (games.js, cochon-arcade.js) dans chaque jeu qui les utilise
   nouveau-jeu-arcade.sh  crée un jeu vide sur le moteur commun (modèle dans outils/modele-arcade/)
   build-tout.sh     fait les zips de tous les jeux pour tous les portails, dans dist/
 pirates/            Cochons Pirates (+ docs/ : guides CrazyGames, portails, Google Play)
@@ -37,7 +37,7 @@ royale/             Cochon Royale : public/ (le jeu), server/ (serveur WebSocket
 
 Chaque jeu est **autonome** : tous ses fichiers sont dans son dossier, il se joue directement depuis GitHub Pages et son `tools/build.sh` fabrique ses zips pour les portails. Rien n'est partagé au moment de jouer, pour que chaque zip marche tout seul sur CrazyGames, Poki, etc.
 
-Les nouveaux petits jeux utilisent le moteur commun `commun/arcade.js` : il fournit les menus, la boutique d'améliorations et de costumes, le cadeau du jour, les pubs récompensées (continuer, doubler les pièces), la pub entre deux parties, la sauvegarde, les sons, les effets, le joystick virtuel et le dessin du cochon. Un jeu n'a plus qu'à écrire son `game.js` (`Arcade.create({...})`). Pour en créer un : `sh outils/nouveau-jeu-arcade.sh <dossier> "<Titre>" "<description>"`.
+Les nouveaux petits jeux utilisent le moteur commun `commun/cochon-arcade.js` : il fournit les menus, la boutique d'améliorations et de costumes, le cadeau du jour, les pubs récompensées (continuer, doubler les pièces), la pub entre deux parties, la sauvegarde, les sons, les effets, le joystick virtuel et le dessin du cochon. Un jeu n'a plus qu'à écrire son `game.js` (`Arcade.create({...})`). Pour en créer un : `sh outils/nouveau-jeu-arcade.sh <dossier> "<Titre>" "<description>"`.
 
 L'autre chose commune est la liste des jeux (`commun/games.js`), qui sert au menu « Autres jeux de cochons » dans les jeux et à la page d'accueil. On la modifie à un seul endroit, puis `sh outils/synchro.sh` la recopie dans les jeux.
 

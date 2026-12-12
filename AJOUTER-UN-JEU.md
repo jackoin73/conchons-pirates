@@ -1,6 +1,6 @@
 # Ajouter un nouveau jeu
 
-**Le plus rapide (petit jeu arcade)** : `sh outils/nouveau-jeu-arcade.sh <dossier> "<Titre>" "<description>"` crée le dossier avec le moteur commun `arcade.js` (menus, boutique, pubs, sauvegarde, sons), `portal.js`, `games.js` et `tools/build.sh`. Il ne reste qu'à écrire `game.js` avec `Arcade.create({...})` (exemple : `fourchette/game.js`), puis à suivre les étapes 3 à 5 ci-dessous. Pour modifier le moteur, changer `commun/arcade.js` puis lancer `sh outils/synchro.sh`.
+**Le plus rapide (petit jeu arcade)** : `sh outils/nouveau-jeu-arcade.sh <dossier> "<Titre>" "<description>"` crée le dossier avec le moteur commun `cochon-arcade.js` (menus, boutique, pubs, sauvegarde, sons), `portal.js`, `games.js` et `tools/build.sh`. Il ne reste qu'à écrire `game.js` avec `Arcade.create({...})` (exemple : `fourchette/game.js`), puis à suivre les étapes 3 à 5 ci-dessous. Pour modifier le moteur, changer `commun/cochon-arcade.js` puis lancer `sh outils/synchro.sh`.
 
 Sinon, à la main :
 

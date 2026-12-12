@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 NAME=$(basename "$(pwd)")
 OUT=${1:-dist}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
-FILES="portal.js games.js arcade.js game.js"
+FILES="portal.js games.js cochon-arcade.js game.js"
 for P in crazygames poki gd itch; do
   T=$(mktemp -d)
   cp $FILES "$T/"

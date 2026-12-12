@@ -16,7 +16,7 @@ done
 for J in canon rhum-runner ninja-poulet; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
-# Jeux du moteur commun (commun/arcade.js) : build.sh <dossier>
+# Jeux du moteur commun (commun/cochon-arcade.js) : build.sh <dossier>
 for J in fourchette; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
