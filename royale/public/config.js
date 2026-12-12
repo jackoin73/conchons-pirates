@@ -4,7 +4,7 @@
 // remplace SERVER_URL par celle de ton service, par ex. 'wss://cochon-royale.onrender.com/ws'.
 // Si le serveur ne répond pas, le jeu passe tout seul en mode hors ligne contre des bots.
 window.ROYALE_SERVER = (function () {
-  const SERVER_URL = '';
+  const SERVER_URL = 'wss://cochon-royale.onrender.com/ws';
   const q = new URLSearchParams(location.search).get('server');
   if (q) return q;
   if (SERVER_URL) return SERVER_URL;
