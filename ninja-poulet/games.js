@@ -15,6 +15,8 @@ const PIG_GAMES = [
     url: { web: 'https://cochon-royale.onrender.com/', crazy: '', poki: '' } },
   { id: 'ninja', icon: '🐔', name: { fr: 'Ninja Poulet', en: 'Ninja Chicken' }, desc: { fr: 'Saute de mur en mur, fuis la horde de renards', en: 'Wall-jump up the tower, flee the fox horde' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/ninja-poulet/', crazy: '', poki: '' } },
+  { id: 'soiree', icon: '🥴', name: { fr: 'Retour de Soirée', en: 'Drunk Way Home' }, desc: { fr: 'Rentre chez toi bourré sans tomber', en: 'Stagger home without falling' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/soiree/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
