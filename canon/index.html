@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#7ec8f0">
+<title>Cochon Canon</title>
+<meta name="claude:search" content="Jeu arcade de lancer où l'on tire un cochon au canon le plus loin possible. On vise, on règle la puissance, puis le cochon rebondit sur des trampolines, des bottes de foin et des barils de TNT. Entre les tirs, on achète des améliorations et des chapeaux. Genre launch and upgrade, dessin cartoon, en français et en anglais.">
+<link rel="stylesheet" href="style.css">
+<!--SDK-->
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" class="hide">
+  <div class="pill"><b id="hDist">0 m</b><small id="hBest"></small></div>
+  <div class="pill coins">🪙 <b id="hCoins">0</b></div>
+  <div id="fuel" class="hide"><i></i><span>🚀</span></div>
+</div>
+<div id="hint" class="hide"></div>
+<div id="banner" class="hide"></div>
+<button id="superBtn" class="adbtn hide"></button>
+
+<section id="menu" class="panel">
+  <h1>Cochon<span>Canon</span></h1>
+  <p id="mSub" class="sub"></p>
+  <p id="mStats" class="stats"></p>
+  <button id="playBtn" class="big"></button>
+  <div class="row">
+    <button id="upBtn" class="mid"></button>
+    <button id="hatBtn" class="mid"></button>
+  </div>
+  <button id="giftBtn" class="gift hide"></button>
+  <button id="moreBtn" class="mid hide"></button>
+  <div class="row small">
+    <button id="langBtn">EN</button>
+    <button id="sndBtn">🔊</button>
+  </div>
+</section>
+
+<section id="shop" class="panel hide">
+  <h2 id="shopTitle"></h2>
+  <p class="wallet">🪙 <b id="sCoins">0</b></p>
+  <div id="shopList" class="list"></div>
+  <div class="row">
+    <button id="shopBack" class="mid"></button>
+    <button id="shopGo" class="mid go"></button>
+  </div>
+</section>
+
+<section id="result" class="panel hide">
+  <h2 id="rTitle"></h2>
+  <p class="bigdist" id="rDist"></p>
+  <p id="rRec" class="rec hide"></p>
+  <div id="rGoal" class="goal"><span></span><div><i></i></div></div>
+  <p class="earn">🪙 +<b id="rCoins">0</b></p>
+  <button id="x2Btn" class="adbtn"></button>
+  <div class="row">
+    <button id="rUp" class="mid"></button>
+    <button id="rAgain" class="mid go"></button>
+  </div>
+  <button id="rHome" class="link"></button>
+</section>
+
+<section id="more" class="panel hide">
+  <h2 id="moreTitle"></h2>
+  <div id="moreList" class="list"></div>
+  <button id="moreBack" class="mid"></button>
+</section>
+
+<div id="adov" class="hide"><div><b>📺</b><p id="adTxt"></p><i></i></div></div>
+<div id="toast" class="hide"></div>
+
+<script src="portal.js"></script>
+<script src="games.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
