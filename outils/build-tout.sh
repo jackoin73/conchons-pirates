@@ -16,4 +16,8 @@ done
 for J in canon rhum-runner; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
+# Jeux loufoques (kit commun/loufoque-kit.js) : build.sh <dossier>
+for J in prout; do
+  sh "$J/tools/build.sh" "$OUT/$J"
+done
 echo "Tous les zips sont dans $OUT"

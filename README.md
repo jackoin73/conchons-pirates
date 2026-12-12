@@ -9,6 +9,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 💥 **Cochon Canon** (Pig Cannon) | [`canon/`](canon/) | [/canon/](https://jackoin73.github.io/conchons-pirates/canon/) | lancer de cochon au canon et améliorations |
 | 🍾 **Cochon Rhum Runner** (Rum Pig Runner) | [`rhum-runner/`](rhum-runner/) | [/rhum-runner/](https://jackoin73.github.io/conchons-pirates/rhum-runner/) | course de 60 s complètement bourrée |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
+| 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
 
 Chaque dossier de jeu a son propre README : règles, monétisation, fiche pour les portails et comment refaire les zips.
 
@@ -20,18 +21,20 @@ sw.js               nettoie l'ancien cache de Cochons Pirates (quand le jeu éta
 render.yaml         hébergement Render du serveur de Cochon Royale (rootDir: royale)
 commun/
   games.js          LA liste des jeux (noms FR/EN, icônes, liens web / CrazyGames / Poki)
+  loufoque-kit.js   moteur commun des jeux loufoques (menus, sons, skins, pubs, FR/EN)
 outils/
   synchro.sh        recopie commun/games.js dans chaque jeu
   build-tout.sh     fait les zips de tous les jeux pour tous les portails, dans dist/
 pirates/            Cochons Pirates (+ docs/ : guides CrazyGames, portails, Google Play)
 canon/              Cochon Canon
 rhum-runner/        Cochon Rhum Runner
+prout/              Prout Express (jeu loufoque)
 royale/             Cochon Royale : public/ (le jeu), server/ (serveur WebSocket), HEBERGEMENT.md
 ```
 
 Chaque jeu est **autonome** : tous ses fichiers sont dans son dossier, il se joue directement depuis GitHub Pages et son `tools/build.sh` fabrique ses zips pour les portails. Rien n'est partagé au moment de jouer, pour que chaque zip marche tout seul sur CrazyGames, Poki, etc.
 
-La seule chose commune est la liste des jeux (`commun/games.js`), qui sert au menu « Autres jeux de cochons » dans les jeux et à la page d'accueil. On la modifie à un seul endroit, puis `sh outils/synchro.sh` la recopie dans les jeux.
+Ce qui est commun vit dans `commun/` et se recopie dans les jeux avec `sh outils/synchro.sh` : la liste des jeux (`commun/games.js`, pour le menu « Autres jeux » et la page d'accueil) et le moteur des jeux loufoques (`commun/loufoque-kit.js`). On modifie ces fichiers à un seul endroit.
 
 ## Ajouter un jeu
 
