@@ -2,187 +2,63 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d5c">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Cochons Pirates</title>
-<meta name="claude:search" content="Jeu arcade pour téléphone où des bateaux pirates se battent en tirant des cochons volants. Le joueur dirige son navire au doigt, tire des bordées, boit du rhum qui brouille la vision et affronte des vagues d ennemis et un boss. Style dessin cartoon avec sang et débris.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
-<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
+<title>Jeux de cochons</title>
+<meta name="description" content="Tous les jeux de cochons : Cochons Pirates, Cochon Canon, Cochon Rhum Runner, Cochon Royale.">
+<link rel="icon" href="pirates/icon.svg" type="image/svg+xml">
+<script>
+// L'appli « Cochons Pirates » installée avant la réorganisation démarre ici : on l'envoie directement au jeu.
+if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone) location.replace('pirates/');
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;
+  background:radial-gradient(ellipse at top,#1d6f9a 0%,#0b3d5c 55%,#06233a 100%);padding:max(24px,env(safe-area-inset-top)) 16px 40px}
+h1{margin:8px 0 4px;text-align:center;font-size:clamp(34px,8vw,64px);font-weight:900;letter-spacing:1px;
+  color:#ffd23f;text-shadow:3px 3px 0 #a3324a,6px 6px 0 rgba(0,0,0,.35);transform:rotate(-2deg)}
+.sub{text-align:center;margin:0 0 28px;opacity:.85}
+#list{display:grid;gap:16px;max-width:900px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+a.game{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;text-decoration:none;color:#fff;
+  background:#ff7aa2;border:3px solid #fff;box-shadow:0 6px 0 #a3324a,0 10px 20px rgba(0,0,0,.35);transition:transform .1s}
+a.game:nth-child(4n+2){background:#f28b30;box-shadow:0 6px 0 #9a4a10,0 10px 20px rgba(0,0,0,.35)}
+a.game:nth-child(4n+3){background:#7d4bd6;box-shadow:0 6px 0 #42227d,0 10px 20px rgba(0,0,0,.35)}
+a.game:nth-child(4n+4){background:#2fae66;box-shadow:0 6px 0 #145c33,0 10px 20px rgba(0,0,0,.35)}
+a.game:active{transform:translateY(4px)}
+.ic{font-size:44px;line-height:1}
+.tx b{display:block;font-size:21px}
+.tx small{opacity:.92;font-size:14px}
+footer{text-align:center;margin-top:36px;font-size:13px;opacity:.6}
+footer a{color:inherit}
+</style>
 </head>
 <body>
-<canvas id="game"></canvas>
-
-<div id="hud" class="hidden">
-  <div id="tuto" class="hidden"></div>
-  <div id="topbar">
-    <div class="bar"><div id="hpfill"></div><span id="hptext">Coque</span></div>
-    <div class="bar rum"><div id="drunkfill"></div><span>Ivresse</span></div>
-    <div class="bar weed wildonly"><div id="highfill"></div><span>Planage</span></div>
-    <div id="info"><span id="wave">Vague 1</span> · <span id="score">0</span> pts · 🪙 <span id="coinsRun">0</span> <span id="combo"></span></div>
-  </div>
-  <div id="bossbar" class="hidden"><span id="bossname">Boss</span><div><div id="bossfill"></div></div></div>
-  <button id="pauseBtn" aria-label="Pause">II</button>
-  <div id="buttons">
-    <button id="megaBtn" class="btn megabtn hidden">🐗<small>MÉGA</small></button>
-    <div class="col">
-      <button id="weedBtn" class="btn rumbtn weedbtn wildonly">🌿<small id="weedCount">2</small></button>
-      <button id="rumBtn" class="btn rumbtn">🍾<small id="rumCount">3</small></button>
-    </div>
-    <button id="fireBtn" class="btn firebtn">FEU<small>🐷</small></button>
-  </div>
-  <div id="ammo"></div>
-  <div id="ragebar"><div id="ragefill"></div></div>
-</div>
-
-<div id="menu" class="overlay">
-  <div class="menuwrap">
-    <div class="mcol main">
-      <h1 id="title">COCHONS<br><span>PIRATES</span></h1>
-      <div class="profilecard">
-        <label class="namefield"><span>🏴‍☠️ Capitaine</span><input id="nameInput" maxlength="16" placeholder="Ton pseudo" autocomplete="off" spellcheck="false"></label>
-        <p id="gabHint" class="hidden">⚡ MODE GAB : surpuissant, mais les ennemis sont déchaînés ⚡</p>
-        <div id="levelInfo"><b></b><div><i></i></div></div>
-        <p class="wallet"></p>
-        <p id="best"></p>
-      </div>
-      <button id="playBtn" class="big">⚔️ À L'ABORDAGE !</button>
-      <div class="navgrid">
-        <button id="shopBtn"><span>🛒</span>Boutique</button>
-        <button id="achBtn"><span>🏆</span>Succès</button>
-        <button id="settingsBtn"><span>⚙️</span>Réglages</button>
-        <button id="helpBtn"><span>❓</span>Aide</button>
-      </div>
-      <a id="donateBtn" class="donate hidden" target="_blank" rel="noopener">❤️ Soutenir le jeu</a>
-      <div id="cheatBox" class="hidden"><input id="cheatInput" placeholder="Code secret" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cheatOk">OK</button></div>
-    </div>
-    <div class="mcol side">
-      <h3>📜 Aujourd'hui</h3>
-      <div id="daily"></div>
-    </div>
-  </div>
-</div>
-
-<div id="shop" class="overlay screen hidden">
-  <header class="topbar">
-    <button class="back" aria-label="Retour">←</button>
-    <h2>Boutique</h2>
-    <span class="wallet"></span>
-  </header>
-  <div id="shopTabs">
-    <button data-tab="ship">⛵ Navires</button>
-    <button data-tab="pig">🐷 Cochons</button>
-    <button data-tab="map">🗺️ Cartes</button>
-    <button data-tab="up">⚓ Améliorations</button>
-  </div>
-  <div class="sbody"><div id="shopGrid"></div></div>
-</div>
-
-<div id="achievements" class="overlay screen hidden">
-  <header class="topbar">
-    <button class="back" aria-label="Retour">←</button>
-    <h2>Succès <small id="achCount"></small></h2>
-    <span class="wallet"></span>
-  </header>
-  <div class="sbody">
-    <p id="statsLine" class="note"></p>
-    <div id="achList"></div>
-  </div>
-</div>
-
-<div id="settings" class="overlay screen hidden">
-  <header class="topbar">
-    <button class="back" aria-label="Retour">←</button>
-    <h2>Réglages</h2>
-    <span></span>
-  </header>
-  <div class="sbody narrow">
-    <div class="opts">
-      <label class="opt"><span>🔊 Bruitages</span><input type="checkbox" id="optSound" checked></label>
-      <label class="opt"><span>🎵 Musique</span><input type="checkbox" id="optMusic" checked></label>
-      <label class="opt wildonly"><span>🩸 Gore</span><input type="checkbox" id="optGore" checked></label>
-      <label class="opt"><span>🍺 Mode bourré permanent</span><input type="checkbox" id="optDrunk"></label>
-      <label class="opt wildonly"><span>🌿 Mode planant permanent</span><input type="checkbox" id="optHigh"></label>
-      <label class="opt"><span>🌐 Langue</span><select id="optLang"><option value="fr">Français</option><option value="en">English</option></select></label>
-      <label class="opt" id="optWildRow"><span>🔞 Contenu déjanté (gore, joints, mode GAB)</span><input type="checkbox" id="optWild"></label>
-    </div>
-  </div>
-</div>
-
-<div id="help" class="overlay screen hidden">
-  <header class="topbar">
-    <button class="back" aria-label="Retour">←</button>
-    <h2>Comment jouer</h2>
-    <span></span>
-  </header>
-  <div class="sbody narrow helpgrid">
-    <section><h3>🕹️ Commandes</h3><ul>
-      <li><b>Gauche de l'écran</b> : glisse le doigt pour diriger le navire.</li>
-      <li><b>FEU</b> : bordée de cochons du côté de l'ennemi. Maintiens pour tirer en continu.</li>
-      <li><b>🐗 MÉGA</b> : la jauge sous FEU se remplit en faisant des dégâts. Pleine, lance un cochon géant qui écrase tout.</li>
-      <li>Clavier : ZQSD / flèches, Espace = feu, E = méga, R = rhum, <span class="wildonly">F = joint, </span>P = pause.</li>
-    </ul></section>
-    <section><h3>🍾 Rhum<span class="wildonly"> et 🌿 joint</span></h3><ul>
-      <li><b>Rhum</b> : répare la coque, cochons plus violents… mais tu vois double, tu tournes mal et tu dérives. Trop = vomi.</li>
-      <li class="wildonly"><b>Joint</b> : le temps ralentit et la coque se répare, mais tu recharges lentement et tu hallucines. Trop = bad trip.</li>
-    </ul></section>
-    <section><h3>🌊 En mer</h3><ul>
-      <li>Fonce de face dans un navire pour l'éperonner.</li>
-      <li>🗺️ Trésor signalé : va sur le X doré et ralentis pour le remonter.</li>
-      <li>Ramasse ce qui flotte : rhum, herbe, cochons dorés, marteaux, coffres.</li>
-      <li>Boss tous les 5 vagues, et parfois en surprise. Gare aux tempêtes et au brouillard.</li>
-    </ul></section>
-    <section><h3>🪙 Progression</h3><ul>
-      <li>Les doublons gagnés achètent navires, cochons, cartes et améliorations permanentes.</li>
-      <li>Chaque jour : un coffre gratuit et 3 contrats à remplir.</li>
-      <li>Monte en grade, de Mousse à Roi des pirates.</li>
-    </ul></section>
-  </div>
-</div>
-
-<div id="upgrade" class="overlay hidden">
-  <div class="panel">
-    <h2 id="upTitle">Vague terminée !</h2>
-    <p>Choisis une amélioration</p>
-    <div id="cards"></div>
-  </div>
-</div>
-
-<div id="pause" class="overlay hidden">
-  <div class="panel small">
-    <h2>Pause</h2>
-    <button id="resumeBtn" class="big">▶ Reprendre</button>
-    <button id="pauseSettingsBtn">⚙️ Réglages</button>
-    <button id="quitBtn" class="danger">🏳️ Abandonner le navire</button>
-  </div>
-</div>
-
-<div id="over" class="overlay hidden">
-  <div class="panel">
-    <h2>COULÉ !</h2>
-    <div id="overText"></div>
-    <div id="adOffers" class="adoffers"></div>
-    <div class="overbtns">
-      <button id="againBtn" class="big">🔁 Rejouer</button>
-      <button id="overShopBtn">🛒 Boutique</button>
-      <button id="menuBtn">🏠 Menu</button>
-    </div>
-  </div>
-</div>
-
-<div id="toast"></div>
-<div id="announce"></div>
-<div id="rotate">Tourne ton téléphone en mode paysage pour mieux voir les cochons 🐷↻</div>
-
-<script src="i18n.js"></script>
-<script src="portal.js"></script>
-<script src="meta.js"></script>
-<script src="gab.js"></script>
-<script src="game.js"></script>
+<h1>🐷 <span id="title">Jeux de cochons</span></h1>
+<p class="sub" id="sub">Choisis ton jeu, tout se joue dans le navigateur, même sur téléphone.</p>
+<div id="list"></div>
+<footer><a href="https://github.com/jackoin73/conchons-pirates">GitHub</a> · <a href="pirates/privacy.html" id="privacy">Confidentialité</a></footer>
+<script src="commun/games.js"></script>
+<script>
+// La liste vient de commun/games.js : ajouter un jeu là-bas le fait apparaître ici.
+const LANG = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+if (LANG === 'en') {
+  document.documentElement.lang = 'en'; document.title = 'Pig games';
+  document.getElementById('title').textContent = 'Pig games';
+  document.getElementById('sub').textContent = 'Pick a game. Everything runs in the browser, phones included.';
+  document.getElementById('privacy').textContent = 'Privacy';
+}
+const HOME = 'https://jackoin73.github.io/conchons-pirates/';
+const list = document.getElementById('list');
+for (const g of PIG_GAMES) {
+  let url = g.url.web; if (!url) continue;
+  if (url.startsWith(HOME)) url = url.slice(HOME.length) || './';   // lien relatif : marche aussi en local
+  const a = document.createElement('a'); a.className = 'game'; a.href = url;
+  const i = document.createElement('span'); i.className = 'ic'; i.textContent = g.icon;
+  const tx = document.createElement('div'); tx.className = 'tx';
+  const b = document.createElement('b'); b.textContent = g.name[LANG];
+  const s = document.createElement('small'); s.textContent = g.desc[LANG];
+  tx.append(b, s); a.append(i, tx); list.append(a);
+}
+</script>
 </body>
 </html>

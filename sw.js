@@ -1,10 +1,11 @@
-// Cache simple pour jouer hors-ligne une fois le jeu chargé.
-const CACHE = 'cochons-pirates-v9';
-const FILES = ['./', 'index.html', 'style.css', 'meta.js', 'game.js', 'gab.js', 'portal.js', 'i18n.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-// Réseau d'abord (pour recevoir les mises à jour), cache en secours.
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
+// Ancien service worker de Cochons Pirates, quand le jeu était à la racine du dépôt.
+// Le jeu est maintenant dans pirates/ : celui-ci efface l'ancien cache puis se désinstalle,
+// pour que les téléphones qui avaient le jeu reçoivent la nouvelle page d'accueil.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k.startsWith('cochons-pirates-')).map(k => caches.delete(k))))
+    .then(() => self.registration.unregister())
+    .then(() => self.clients.matchAll({ type: 'window' }))
+    .then(cs => cs.forEach(c => c.navigate(c.url))));
 });
