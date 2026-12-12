@@ -13,6 +13,12 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/rhum-runner/', crazy: '', poki: '' } },
   { id: 'royale', icon: '👑', name: { fr: 'Cochon Royale', en: 'Pig Royale' }, desc: { fr: 'Bataille royale en ligne à 16 navires', en: '16-ship online battle royale' },
     url: { web: 'https://cochon-royale.onrender.com/', crazy: '', poki: '' } },
+  { id: 'chat', icon: '🐱', name: { fr: 'Chat Cambrioleur', en: 'Cat Burglar' }, desc: { fr: 'Saute de mur en mur pour cambrioler l\'immeuble', en: 'Jump from wall to wall up the building' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/chat-cambrioleur/', crazy: '', poki: '' } },
+  { id: 'glouton', icon: '🪐', name: { fr: 'Glouton Galactique', en: 'Galactic Glutton' }, desc: { fr: 'Change d\'orbite pour dévorer les étoiles', en: 'Switch orbits to gobble up stars' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/glouton-galactique/', crazy: '', poki: '' } },
+  { id: 'pingouin', icon: '🐧', name: { fr: 'Pingouin Panique', en: 'Penguin Panic' }, desc: { fr: 'Esquive les glaçons, attrape les poissons', en: 'Dodge icicles, catch the fish' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/pingouin-panique/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
