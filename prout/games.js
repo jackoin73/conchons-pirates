@@ -13,10 +13,14 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/rhum-runner/', crazy: '', poki: '' } },
   { id: 'royale', icon: '👑', name: { fr: 'Cochon Royale', en: 'Pig Royale' }, desc: { fr: 'Bataille royale en ligne à 16 navires', en: '16-ship online battle royale' },
     url: { web: 'https://cochon-royale.onrender.com/', crazy: '', poki: '' } },
+  { id: 'fourchette', icon: '🍴', name: { fr: 'Fourchette Folle', en: 'Crazy Fork' }, desc: { fr: 'Plante tes fourchettes dans le saucisson qui tourne', en: 'Stick forks in the spinning sausage' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/fourchette/', crazy: '', poki: '' } },
   { id: 'prout', icon: '💨', name: { fr: 'Prout Express', en: 'Fart Express' }, desc: { fr: 'Un cochon qui vole en pétant', en: 'A pig that flies by farting' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/prout/', crazy: '', poki: '' } },
   { id: 'ninja', icon: '🐔', name: { fr: 'Ninja Poulet', en: 'Ninja Chicken' }, desc: { fr: 'Saute de mur en mur, fuis la horde de renards', en: 'Wall-jump up the tower, flee the fox horde' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/ninja-poulet/', crazy: '', poki: '' } },
+  { id: 'soiree', icon: '🥴', name: { fr: 'Retour de Soirée', en: 'Drunk Way Home' }, desc: { fr: 'Rentre chez toi bourré sans tomber', en: 'Stagger home without falling' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/soiree/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
