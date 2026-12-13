@@ -15,8 +15,12 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🍅 **Duel de Cochons** (Pig Duel) | [`duel/`](duel/) | [/duel/](https://jackoin73.github.io/conchons-pirates/duel/) | duel d'artillerie au tour par tour contre 8 adversaires loufoques, vent, tirs en pleine tête |
 | 🌀 **Cochon Spirale** (Spiral Pig) | [`spirale/`](spirale/) | [/spirale/](https://jackoin73.github.io/conchons-pirates/spirale/) | chute en spirale : tourner la tour, tomber par les trous, fracasser en chute libre |
 | 🌭 **Saucisse.io** (Sausage.io) | [`saucisse/`](saucisse/) | [/saucisse/](https://jackoin73.github.io/conchons-pirates/saucisse/) | arène façon serpent .io contre 9 saucisses : manger, grandir, couper la route |
+| 🎣 **Pêche Profonde** (Deep Fishing) | [`peche/`](peche/) | [/peche/](https://jackoin73.github.io/conchons-pirates/peche/) | pêche à améliorations : descendre sans toucher, remonter en attrapant tout |
 | 🧊 **Cochon sur Glace** (Pig on Ice) | [`glissade/`](glissade/) | [/glissade/](https://jackoin73.github.io/conchons-pirates/glissade/) | puzzle express contre la montre : faire glisser le cochon jusqu'à la boue |
+| 🐖 **Tri de Cochons** (Pig Sort) | [`tri/`](tri/) | [/tri/](https://jackoin73.github.io/conchons-pirates/tri/) | puzzle de tri contre la montre : un enclos par couleur de cochon |
+| 📦 **Cochon Déménageur** (Piggy Movers) | [`demenageur/`](demenageur/) | [/demenageur/](https://jackoin73.github.io/conchons-pirates/demenageur/) | sokoban express contre la montre : pousser les caisses sur la boue |
 | 🥴 **Retour de Soirée** (Drunk Way Home) | [`soiree/`](soiree/) | [/soiree/](https://jackoin73.github.io/conchons-pirates/soiree/) | équilibre arcade : rentrer bourré à 4 h du matin (adultes, voir son README pour les portails) |
+| 🍺 **Barman Express** (Bartender Rush) | [`barman/`](barman/) | [/barman/](https://jackoin73.github.io/conchons-pirates/barman/) | service de bar arcade : remplir pile au bon niveau (adultes, voir son README pour les portails) |
 | 🐱 **Chat Cambrioleur** (Cat Burglar) | [`chat-cambrioleur/`](chat-cambrioleur/) | [/chat-cambrioleur/](https://jackoin73.github.io/conchons-pirates/chat-cambrioleur/) | grimper un immeuble en sautant de mur en mur |
 | 🪐 **Glouton Galactique** (Galactic Glutton) | [`glouton-galactique/`](glouton-galactique/) | [/glouton-galactique/](https://jackoin73.github.io/conchons-pirates/glouton-galactique/) | tourner autour d'une planète et changer d'orbite d'une touche |
 | 🐧 **Pingouin Panique** (Penguin Panic) | [`pingouin-panique/`](pingouin-panique/) | [/pingouin-panique/](https://jackoin73.github.io/conchons-pirates/pingouin-panique/) | esquiver ce qui tombe du ciel sur la banquise |
@@ -25,7 +29,13 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🏎️ **Cochon Kart** (Pig Kart) | [`kart/`](kart/) | [/kart/](https://jackoin73.github.io/conchons-pirates/kart/) | courses de karts vues de dessus contre 5 cochons, dérapages turbo, bonus absurdes |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
 | 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
+| 🌪️ **Tornade à Vaches** (Cow Tornado) | [`tornade/`](tornade/) | [/tornade/](https://jackoin73.github.io/conchons-pirates/tornade/) | jeu loufoque : une tornade qui aspire la ferme et grossit (80 s) |
+| 🍝 **Chat Spaghetti** (Spaghetti Cat) | [`chat-spaghetti/`](chat-spaghetti/) | [/chat-spaghetti/](https://jackoin73.github.io/conchons-pirates/chat-spaghetti/) | jeu loufoque à un doigt : le cou du chat s'étire en pont entre les toits |
+| 🍌 **Banane Cosmique** (Cosmic Banana) | [`banane/`](banane/) | [/banane/](https://jackoin73.github.io/conchons-pirates/banane/) | jeu loufoque à un doigt : inverser la gravité dans un tunnel spatial |
+| 🐉 **Dragon Enrhumé** (Sneezy Dragon) | [`dragon/`](dragon/) | [/dragon/](https://jackoin73.github.io/conchons-pirates/dragon/) | jeu loufoque : maintenir pour inspirer, relâcher pour éternuer du feu sur les chevaliers |
+| 🍕 **Pizza Kamikaze** (Kamikaze Pizza) | [`pizza/`](pizza/) | [/pizza/](https://jackoin73.github.io/conchons-pirates/pizza/) | jeu loufoque : lancer des pizzas à la fronde dans les fenêtres des clients |
 | 🤿 **Plongeon Cochon** (Pig Dive) | [`plongeon/`](plongeon/) | [/plongeon/](https://jackoin73.github.io/conchons-pirates/plongeon/) | sport et réflexes en un doigt : saltos du grand plongeoir sans faire de plat |
+| 🥅 **Gardien Cochon** (Pig Keeper) | [`gardien/`](gardien/) | [/gardien/](https://jackoin73.github.io/conchons-pirates/gardien/) | sport et réflexes en un doigt : arrêter ballons, pastèques et poulets, esquiver les bombes |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
 | 🐙 **Fusion des Abysses** (Abyss Merge) | [`abysses/`](abysses/) | [/abysses/](https://jackoin73.github.io/conchons-pirates/abysses/) | jeu de fusion : cochons des mers jusqu'au Kraken |
 | 🍔 **Tour de Burgers** (Burger Tower) | [`burgers/`](burgers/) | [/burgers/](https://jackoin73.github.io/conchons-pirates/burgers/) | empilement d'un seul doigt, burger géant jusqu'à la lune, clients loufoques |
@@ -57,14 +67,24 @@ armee/              Armée de Cochons (moteur commun)
 duel/               Duel de Cochons (moteur commun)
 spirale/            Cochon Spirale (moteur commun)
 saucisse/           Saucisse.io (moteur commun)
+peche/              Pêche Profonde (moteur commun)
 glissade/           Cochon sur Glace (moteur commun)
+tri/                Tri de Cochons (moteur commun)
+demenageur/         Cochon Déménageur (moteur commun)
 prout/              Prout Express (jeu loufoque)
+tornade/            Tornade à Vaches (jeu loufoque)
+chat-spaghetti/     Chat Spaghetti (jeu loufoque)
+banane/             Banane Cosmique (jeu loufoque)
+dragon/             Dragon Enrhumé (jeu loufoque)
+pizza/              Pizza Kamikaze (jeu loufoque)
 chat-cambrioleur/   Chat Cambrioleur
 glouton-galactique/ Glouton Galactique
 pingouin-panique/   Pingouin Panique
 plongeon/           Plongeon Cochon (moteur commun)
+gardien/            Gardien Cochon (moteur commun)
 ninja-poulet/       Ninja Poulet
 soiree/             Retour de Soirée (moteur arcade.js partagé avec les futurs jeux « soirée »)
+barman/             Barman Express (même moteur arcade.js que soiree/)
 mamie/              Mamie Turbo
 abysses/            Fusion des Abysses
 burgers/            Tour de Burgers
