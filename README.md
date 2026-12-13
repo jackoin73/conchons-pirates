@@ -11,6 +11,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🍴 **Fourchette Folle** (Crazy Fork) | [`fourchette/`](fourchette/) | [/fourchette/](https://jackoin73.github.io/conchons-pirates/fourchette/) | adresse en un doigt : planter des fourchettes dans une cible qui tourne |
 | 🎱 **Cochons Rebonds** (Bouncy Pigs) | [`rebonds/`](rebonds/) | [/rebonds/](https://jackoin73.github.io/conchons-pirates/rebonds/) | casse-briques à visée : une rafale de cochons rebondit sur des blocs numérotés |
 | 🟫 **Boue.io** (Mud.io) | [`boue/`](boue/) | [/boue/](https://jackoin73.github.io/conchons-pirates/boue/) | conquête de territoire façon .io (solo contre 4 cochons) : boucles dans la boue, couper les traces |
+| 🪖 **Armée de Cochons** (Pig Army) | [`armee/`](armee/) | [/armee/](https://jackoin73.github.io/conchons-pirates/armee/) | course de foule : portes +/×, loups, scies, Boucher Géant au bout de la route |
 | 🧊 **Cochon sur Glace** (Pig on Ice) | [`glissade/`](glissade/) | [/glissade/](https://jackoin73.github.io/conchons-pirates/glissade/) | puzzle express contre la montre : faire glisser le cochon jusqu'à la boue |
 | 🥴 **Retour de Soirée** (Drunk Way Home) | [`soiree/`](soiree/) | [/soiree/](https://jackoin73.github.io/conchons-pirates/soiree/) | équilibre arcade : rentrer bourré à 4 h du matin (adultes, voir son README pour les portails) |
 | 🐱 **Chat Cambrioleur** (Cat Burglar) | [`chat-cambrioleur/`](chat-cambrioleur/) | [/chat-cambrioleur/](https://jackoin73.github.io/conchons-pirates/chat-cambrioleur/) | grimper un immeuble en sautant de mur en mur |
@@ -49,6 +50,7 @@ kart/               Cochon Kart
 fourchette/         Fourchette Folle (moteur commun)
 rebonds/            Cochons Rebonds (moteur commun)
 boue/               Boue.io (moteur commun)
+armee/              Armée de Cochons (moteur commun)
 glissade/           Cochon sur Glace (moteur commun)
 prout/              Prout Express (jeu loufoque)
 chat-cambrioleur/   Chat Cambrioleur
