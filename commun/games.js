@@ -13,6 +13,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/rhum-runner/', crazy: '', poki: '' } },
   { id: 'royale', icon: '👑', name: { fr: 'Cochon Royale', en: 'Pig Royale' }, desc: { fr: 'Bataille royale en ligne à 16 navires', en: '16-ship online battle royale' },
     url: { web: 'https://cochon-royale.onrender.com/', crazy: '', poki: '' } },
+  { id: 'gnomes', icon: '🧙', name: { fr: 'Invasion de Gnomes', en: 'Gnome Invasion' }, desc: { fr: 'Survis 5 minutes à des hordes de nains de jardin', en: 'Survive 5 minutes of garden gnome hordes' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/gnomes/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
