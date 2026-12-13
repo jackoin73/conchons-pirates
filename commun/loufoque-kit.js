@@ -338,7 +338,7 @@ K.start = async c => {
   await Portal.init(); load();
   K.lang = K.save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
   if (G.init) G.init(); G.reset(); texts(); show('#menu'); Portal.loaded(); requestAnimationFrame(loop);
-  window.__kit = K;
+  window.__kit = K; K.G = G;
 };
 K.L = L;
 return K;

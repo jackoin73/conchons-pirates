@@ -20,6 +20,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
 | 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
 | 🌪️ **Tornade à Vaches** (Cow Tornado) | [`tornade/`](tornade/) | [/tornade/](https://jackoin73.github.io/conchons-pirates/tornade/) | jeu loufoque : une tornade qui aspire la ferme et grossit (80 s) |
+| 🍝 **Chat Spaghetti** (Spaghetti Cat) | [`chat-spaghetti/`](chat-spaghetti/) | [/chat-spaghetti/](https://jackoin73.github.io/conchons-pirates/chat-spaghetti/) | jeu loufoque à un doigt : le cou du chat s'étire en pont entre les toits |
 | 🤿 **Plongeon Cochon** (Pig Dive) | [`plongeon/`](plongeon/) | [/plongeon/](https://jackoin73.github.io/conchons-pirates/plongeon/) | sport et réflexes en un doigt : saltos du grand plongeoir sans faire de plat |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
 | 🐙 **Fusion des Abysses** (Abyss Merge) | [`abysses/`](abysses/) | [/abysses/](https://jackoin73.github.io/conchons-pirates/abysses/) | jeu de fusion : cochons des mers jusqu'au Kraken |
@@ -49,6 +50,7 @@ fourchette/         Fourchette Folle (moteur commun)
 glissade/           Cochon sur Glace (moteur commun)
 prout/              Prout Express (jeu loufoque)
 tornade/            Tornade à Vaches (jeu loufoque)
+chat-spaghetti/     Chat Spaghetti (jeu loufoque)
 chat-cambrioleur/   Chat Cambrioleur
 glouton-galactique/ Glouton Galactique
 pingouin-panique/   Pingouin Panique
