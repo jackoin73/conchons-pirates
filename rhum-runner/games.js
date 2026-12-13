@@ -41,6 +41,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/glissade/', crazy: '', poki: '' } },
   { id: 'kart', icon: '🏎️', name: { fr: 'Cochon Kart', en: 'Pig Kart' }, desc: { fr: 'Courses de karts déjantées, dérapages et bonus absurdes', en: 'Wacky kart races, drifts and absurd power-ups' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/kart/', crazy: '', poki: '' } },
+  { id: 'tornade', icon: '🌪️', name: { fr: 'Tornade à Vaches', en: 'Cow Tornado' }, desc: { fr: 'Deviens une tornade et aspire toute la ferme', en: 'Become a tornado and suck up the whole farm' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/tornade/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
