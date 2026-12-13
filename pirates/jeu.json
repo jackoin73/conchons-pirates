@@ -1,0 +1,15 @@
+{
+  "id": "pirates",
+  "icon": "🏴‍☠️",
+  "name": {
+    "fr": "Cochons Pirates",
+    "en": "Pirate Pigs"
+  },
+  "desc": {
+    "fr": "Batailles navales à coups de cochons volants",
+    "en": "Naval battles with flying pigs"
+  },
+  "genre": "bataille navale arcade, cochons volants, rhum, mode GAB",
+  "ordre": 10,
+  "build": "plateformes"
+}

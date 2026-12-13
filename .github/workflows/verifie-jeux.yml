@@ -1,0 +1,12 @@
+# Sur chaque PR : vérifie que les jeu.json sont valides (JSON, champs requis, id unique).
+name: Vérifie les jeux
+on: pull_request
+jobs:
+  verifie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node outils/genere.js

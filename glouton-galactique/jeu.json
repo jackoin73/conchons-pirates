@@ -1,0 +1,14 @@
+{
+  "id": "glouton",
+  "icon": "🪐",
+  "name": {
+    "fr": "Glouton Galactique",
+    "en": "Galactic Glutton"
+  },
+  "desc": {
+    "fr": "Change d'orbite pour dévorer les étoiles",
+    "en": "Switch orbits to gobble up stars"
+  },
+  "genre": "tourner autour d'une planète et changer d'orbite d'une touche",
+  "ordre": 80
+}

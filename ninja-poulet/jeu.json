@@ -1,0 +1,14 @@
+{
+  "id": "ninja",
+  "icon": "🐔",
+  "name": {
+    "fr": "Ninja Poulet",
+    "en": "Ninja Chicken"
+  },
+  "desc": {
+    "fr": "Saute de mur en mur, fuis la horde de renards",
+    "en": "Wall-jump up the tower, flee the fox horde"
+  },
+  "genre": "saut de mur en mur dans une tour infinie, un seul doigt",
+  "ordre": 100
+}

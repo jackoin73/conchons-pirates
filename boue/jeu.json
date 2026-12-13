@@ -1,0 +1,14 @@
+{
+  "id": "boue",
+  "icon": "🟫",
+  "name": {
+    "fr": "Boue.io",
+    "en": "Mud.io"
+  },
+  "desc": {
+    "fr": "Trace des boucles et vole le territoire des autres cochons",
+    "en": "Draw loops and steal the other pigs’ land"
+  },
+  "genre": "conquête de territoire façon .io (solo contre 4 cochons) : boucles dans la boue, couper les traces",
+  "ordre": 290
+}

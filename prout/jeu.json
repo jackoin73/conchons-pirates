@@ -1,0 +1,14 @@
+{
+  "id": "prout",
+  "icon": "💨",
+  "name": {
+    "fr": "Prout Express",
+    "en": "Fart Express"
+  },
+  "desc": {
+    "fr": "Un cochon qui vole en pétant",
+    "en": "A pig that flies by farting"
+  },
+  "genre": "jeu loufoque à un doigt : un cochon qui vole en pétant",
+  "ordre": 60
+}

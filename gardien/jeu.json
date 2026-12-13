@@ -1,0 +1,14 @@
+{
+  "id": "gardien",
+  "icon": "🥅",
+  "name": {
+    "fr": "Gardien Cochon",
+    "en": "Pig Keeper"
+  },
+  "desc": {
+    "fr": "Arrête les tirs farfelus, mais pas les bombes",
+    "en": "Save the crazy shots, but not the bombs"
+  },
+  "genre": "sport et réflexes en un doigt : arrêter ballons, pastèques et poulets, esquiver les bombes",
+  "ordre": 170
+}
