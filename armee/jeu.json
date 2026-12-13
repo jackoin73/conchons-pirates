@@ -1,0 +1,14 @@
+{
+  "id": "armee",
+  "icon": "🪖",
+  "name": {
+    "fr": "Armée de Cochons",
+    "en": "Pig Army"
+  },
+  "desc": {
+    "fr": "Choisis les bonnes portes et renverse le Boucher Géant",
+    "en": "Pick the right gates and topple the Giant Butcher"
+  },
+  "genre": "course de foule : portes +/×, loups, scies, Boucher Géant au bout de la route",
+  "ordre": 300
+}

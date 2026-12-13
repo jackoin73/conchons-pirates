@@ -1,0 +1,14 @@
+{
+  "id": "gnomes",
+  "icon": "🧙",
+  "name": {
+    "fr": "Invasion de Gnomes",
+    "en": "Gnome Invasion"
+  },
+  "desc": {
+    "fr": "Survis 5 minutes à des hordes de nains de jardin",
+    "en": "Survive 5 minutes of garden gnome hordes"
+  },
+  "genre": "survie arcade de 5 min, tir automatique, améliorations à chaque niveau",
+  "ordre": 150
+}

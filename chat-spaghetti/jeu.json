@@ -1,0 +1,14 @@
+{
+  "id": "chat-spaghetti",
+  "icon": "🍝",
+  "name": {
+    "fr": "Chat Spaghetti",
+    "en": "Spaghetti Cat"
+  },
+  "desc": {
+    "fr": "Étire ton cou de spaghetti de toit en toit",
+    "en": "Stretch your noodle neck from roof to roof"
+  },
+  "genre": "jeu loufoque à un doigt : le cou du chat s'étire en pont entre les toits",
+  "ordre": 210
+}

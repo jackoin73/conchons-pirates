@@ -1,0 +1,14 @@
+{
+  "id": "barman",
+  "icon": "🍺",
+  "name": {
+    "fr": "Barman Express",
+    "en": "Bartender Rush"
+  },
+  "desc": {
+    "fr": "Sers bières et cocktails pile au bon niveau",
+    "en": "Pour beers and cocktails to the perfect line"
+  },
+  "genre": "service de bar arcade : remplir pile au bon niveau (adultes, voir son README pour les portails)",
+  "ordre": 270
+}
