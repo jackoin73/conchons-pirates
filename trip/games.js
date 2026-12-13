@@ -42,6 +42,8 @@ const PIG_GAMES = [
     url: { web: "https://jackoin73.github.io/conchons-pirates/glissade/", crazy: "", poki: "" } },
   { id: "kart", icon: "🏎️", name: { fr: "Cochon Kart", en: "Pig Kart" }, desc: { fr: "Courses de karts déjantées, dérapages et bonus absurdes", en: "Wacky kart races, drifts and absurd power-ups" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/kart/", crazy: "", poki: "" } },
+  { id: "auges", icon: "🌽", name: { fr: "Cochons Affamés", en: "Hungry Pigs" }, desc: { fr: "Relie chaque cochon à son auge sans croiser", en: "Connect each pig to its trough, no crossing" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/auges/", crazy: "", poki: "" } },
   { id: "tornade", icon: "🌪️", name: { fr: "Tornade à Vaches", en: "Cow Tornado" }, desc: { fr: "Deviens une tornade et aspire toute la ferme", en: "Become a tornado and suck up the whole farm" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/tornade/", crazy: "", poki: "" } },
   { id: "chat-spaghetti", icon: "🍝", name: { fr: "Chat Spaghetti", en: "Spaghetti Cat" }, desc: { fr: "Étire ton cou de spaghetti de toit en toit", en: "Stretch your noodle neck from roof to roof" },
@@ -74,6 +76,16 @@ const PIG_GAMES = [
     url: { web: "https://jackoin73.github.io/conchons-pirates/saucisse/", crazy: "", poki: "" } },
   { id: "pepe", icon: "👴", name: { fr: "Pépé Trampoline", en: "Grandpa Trampoline" }, desc: { fr: "Fais rebondir les papis sans en laisser tomber un", en: "Bounce the grandparents, drop none" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/pepe/", crazy: "", poki: "" } },
+  { id: "fromage", icon: "🧀", name: { fr: "Fromage Fou", en: "Crazy Cheese" }, desc: { fr: "Une meule géante dévale la montagne", en: "A giant cheese wheel rolls down the mountain" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/fromage/", crazy: "", poki: "" } },
+  { id: "poulpe", icon: "🐙", name: { fr: "Poulpe DJ", en: "Octopus DJ" }, desc: { fr: "Mixe en rythme avec tes tentacules", en: "Drop the beat with your tentacles" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/poulpe/", crazy: "", poki: "" } },
+  { id: "apero", icon: "🍻", name: { fr: "Apéro Cochon", en: "Pig Party" }, desc: { fr: "Jeu d’apéro à plusieurs sur un téléphone", en: "Party drinking game on one phone" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/apero/", crazy: "", poki: "" } },
+  { id: "lancer-saucisse", icon: "🌭", name: { fr: "Lancer de Saucisse", en: "Sausage Throw" }, desc: { fr: "Le javelot, mais avec une saucisse", en: "Javelin, but with a sausage" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/lancer-saucisse/", crazy: "", poki: "" } },
+  { id: "trip", icon: "🍄", name: { fr: "Trip de Cochon", en: "Pig Trip" }, desc: { fr: "Plane dans un tunnel psychédélique sans bad trip", en: "Float through a psychedelic tunnel, avoid the bad trip" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/trip/", crazy: "", poki: "" } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
