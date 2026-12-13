@@ -29,6 +29,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/soiree/', crazy: '', poki: '' } },
   { id: 'mamie', icon: '🦽', name: { fr: 'Mamie Turbo', en: 'Turbo Granny' }, desc: { fr: 'Une mamie en fauteuil à réaction esquive tout', en: 'A rocket wheelchair granny dodges everything' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/mamie/', crazy: '', poki: '' } },
+  { id: 'abysses', icon: '🐙', name: { fr: 'Fusion des Abysses', en: 'Abyss Merge' }, desc: { fr: 'Fusionne les cochons des mers jusqu’au Kraken', en: 'Merge sea pigs all the way to the Kraken' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/abysses/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
