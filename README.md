@@ -14,6 +14,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🪐 **Glouton Galactique** (Galactic Glutton) | [`glouton-galactique/`](glouton-galactique/) | [/glouton-galactique/](https://jackoin73.github.io/conchons-pirates/glouton-galactique/) | tourner autour d'une planète et changer d'orbite d'une touche |
 | 🐧 **Pingouin Panique** (Penguin Panic) | [`pingouin-panique/`](pingouin-panique/) | [/pingouin-panique/](https://jackoin73.github.io/conchons-pirates/pingouin-panique/) | esquiver ce qui tombe du ciel sur la banquise |
 | 🦽 **Mamie Turbo** (Turbo Granny) | [`mamie/`](mamie/) | [/mamie/](https://jackoin73.github.io/conchons-pirates/mamie/) | esquive arcade en fauteuil roulant à réaction, à un doigt |
+| 🧙 **Invasion de Gnomes** (Gnome Invasion) | [`gnomes/`](gnomes/) | [/gnomes/](https://jackoin73.github.io/conchons-pirates/gnomes/) | survie arcade de 5 min, tir automatique, améliorations à chaque niveau |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
 | 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
@@ -49,6 +50,7 @@ soiree/             Retour de Soirée (moteur arcade.js partagé avec les futurs
 mamie/              Mamie Turbo
 abysses/            Fusion des Abysses
 burgers/            Tour de Burgers
+gnomes/             Invasion de Gnomes
 royale/             Cochon Royale : public/ (le jeu), server/ (serveur WebSocket), HEBERGEMENT.md
 ```
 
