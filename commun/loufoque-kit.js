@@ -172,7 +172,7 @@ K.text = (c, txt, x, y, size = 28, col = '#fff', align = 'center') => {
   c.font = `${size}px 'Lilita One', Nunito, sans-serif`; c.textAlign = align; c.textBaseline = 'middle';
   c.lineWidth = Math.max(3, size / 6); c.strokeStyle = '#3a2010'; c.lineJoin = 'round'; c.strokeText(txt, x, y); c.fillStyle = col; c.fillText(txt, x, y);
 };
-K.emoji = (c, e, x, y, size, rot = 0) => { c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.font = `${size}px serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, 0, 0); c.restore(); };
+K.emoji = (c, e, x, y, size, rot = 0) => { c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.font = `${size}px serif`; c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, 0, 0); c.restore(); };
 // Cochon cartoon vu de face (r = rayon de la tête)
 K.pig = (c, x, y, r, o = {}) => {
   const body = o.col || '#ffa8c0', dark = o.dark || '#e06a90';
@@ -338,7 +338,7 @@ K.start = async c => {
   await Portal.init(); load();
   K.lang = K.save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
   if (G.init) G.init(); G.reset(); texts(); show('#menu'); Portal.loaded(); requestAnimationFrame(loop);
-  window.__kit = K;
+  window.__kit = K; K.G = G;
 };
 K.L = L;
 return K;
