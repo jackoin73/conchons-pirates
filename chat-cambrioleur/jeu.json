@@ -1,0 +1,14 @@
+{
+  "id": "chat",
+  "icon": "🐱",
+  "name": {
+    "fr": "Chat Cambrioleur",
+    "en": "Cat Burglar"
+  },
+  "desc": {
+    "fr": "Saute de mur en mur pour cambrioler l'immeuble",
+    "en": "Jump from wall to wall up the building"
+  },
+  "genre": "grimper un immeuble en sautant de mur en mur",
+  "ordre": 70
+}

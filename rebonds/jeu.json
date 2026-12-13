@@ -1,0 +1,14 @@
+{
+  "id": "rebonds",
+  "icon": "🎱",
+  "name": {
+    "fr": "Cochons Rebonds",
+    "en": "Bouncy Pigs"
+  },
+  "desc": {
+    "fr": "Vise et casse les blocs avec une rafale de cochons",
+    "en": "Aim and smash blocks with a pig barrage"
+  },
+  "genre": "casse-briques à visée : une rafale de cochons rebondit sur des blocs numérotés",
+  "ordre": 280
+}

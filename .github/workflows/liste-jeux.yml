@@ -1,0 +1,34 @@
+# Après chaque fusion sur main : régénère la liste des jeux (commun/games.js, copies dans chaque jeu,
+# tableau du README) à partir des <dossier>/jeu.json, et l'enregistre sur main.
+# Grâce à ça, une PR de jeu ne touche que son propre dossier : plus de conflits entre PR.
+name: Liste des jeux
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: liste-jeux
+  cancel-in-progress: false
+jobs:
+  genere:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Régénérer et enregistrer si quelque chose a changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for essai in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node outils/genere.js
+            [ -z "$(git status --porcelain)" ] && exit 0
+            git add -A && git commit -q -m "Liste des jeux régénérée (automatique)"
+            git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

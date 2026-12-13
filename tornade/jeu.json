@@ -1,0 +1,14 @@
+{
+  "id": "tornade",
+  "icon": "🌪️",
+  "name": {
+    "fr": "Tornade à Vaches",
+    "en": "Cow Tornado"
+  },
+  "desc": {
+    "fr": "Deviens une tornade et aspire toute la ferme",
+    "en": "Become a tornado and suck up the whole farm"
+  },
+  "genre": "jeu loufoque : une tornade qui aspire la ferme et grossit (80 s)",
+  "ordre": 200
+}

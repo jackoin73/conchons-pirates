@@ -1,0 +1,14 @@
+{
+  "id": "burgers",
+  "icon": "🍔",
+  "name": {
+    "fr": "Tour de Burgers",
+    "en": "Burger Tower"
+  },
+  "desc": {
+    "fr": "Empile un burger géant jusqu’à la lune",
+    "en": "Stack a giant burger to the moon"
+  },
+  "genre": "empilement d'un seul doigt, burger géant jusqu'à la lune, clients loufoques",
+  "ordre": 140
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dragon",
+  "icon": "🐉",
+  "name": {
+    "fr": "Dragon Enrhumé",
+    "en": "Sneezy Dragon"
+  },
+  "desc": {
+    "fr": "Inspire… ATCHOUM ! Grille les chevaliers",
+    "en": "Inhale… ACHOO! Roast the knights"
+  },
+  "genre": "jeu loufoque : maintenir pour inspirer, relâcher pour éternuer du feu sur les chevaliers",
+  "ordre": 230
+}
