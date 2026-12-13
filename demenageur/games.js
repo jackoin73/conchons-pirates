@@ -37,6 +37,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/gnomes/', crazy: '', poki: '' } },
   { id: 'plongeon', icon: '🤿', name: { fr: 'Plongeon Cochon', en: 'Pig Dive' }, desc: { fr: 'Saltos du grand plongeoir, sans faire de plat', en: 'High-dive flips without a belly flop' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/plongeon/', crazy: '', poki: '' } },
+  { id: 'gardien', icon: '🥅', name: { fr: 'Gardien Cochon', en: 'Pig Keeper' }, desc: { fr: 'Arrête les tirs farfelus, mais pas les bombes', en: 'Save the crazy shots, but not the bombs' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/gardien/', crazy: '', poki: '' } },
   { id: 'glissade', icon: '🧊', name: { fr: 'Cochon sur Glace', en: 'Pig on Ice' }, desc: { fr: 'Puzzle express : fais glisser le cochon dans la boue', en: 'Speed puzzle: slide the pig into the mud' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/glissade/', crazy: '', poki: '' } },
   { id: 'kart', icon: '🏎️', name: { fr: 'Cochon Kart', en: 'Pig Kart' }, desc: { fr: 'Courses de karts déjantées, dérapages et bonus absurdes', en: 'Wacky kart races, drifts and absurd power-ups' },

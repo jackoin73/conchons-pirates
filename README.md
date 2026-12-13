@@ -30,6 +30,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🐉 **Dragon Enrhumé** (Sneezy Dragon) | [`dragon/`](dragon/) | [/dragon/](https://jackoin73.github.io/conchons-pirates/dragon/) | jeu loufoque : maintenir pour inspirer, relâcher pour éternuer du feu sur les chevaliers |
 | 🍕 **Pizza Kamikaze** (Kamikaze Pizza) | [`pizza/`](pizza/) | [/pizza/](https://jackoin73.github.io/conchons-pirates/pizza/) | jeu loufoque : lancer des pizzas à la fronde dans les fenêtres des clients |
 | 🤿 **Plongeon Cochon** (Pig Dive) | [`plongeon/`](plongeon/) | [/plongeon/](https://jackoin73.github.io/conchons-pirates/plongeon/) | sport et réflexes en un doigt : saltos du grand plongeoir sans faire de plat |
+| 🥅 **Gardien Cochon** (Pig Keeper) | [`gardien/`](gardien/) | [/gardien/](https://jackoin73.github.io/conchons-pirates/gardien/) | sport et réflexes en un doigt : arrêter ballons, pastèques et poulets, esquiver les bombes |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
 | 🐙 **Fusion des Abysses** (Abyss Merge) | [`abysses/`](abysses/) | [/abysses/](https://jackoin73.github.io/conchons-pirates/abysses/) | jeu de fusion : cochons des mers jusqu'au Kraken |
 | 🍔 **Tour de Burgers** (Burger Tower) | [`burgers/`](burgers/) | [/burgers/](https://jackoin73.github.io/conchons-pirates/burgers/) | empilement d'un seul doigt, burger géant jusqu'à la lune, clients loufoques |
@@ -71,6 +72,7 @@ chat-cambrioleur/   Chat Cambrioleur
 glouton-galactique/ Glouton Galactique
 pingouin-panique/   Pingouin Panique
 plongeon/           Plongeon Cochon (moteur commun)
+gardien/            Gardien Cochon (moteur commun)
 ninja-poulet/       Ninja Poulet
 soiree/             Retour de Soirée (moteur arcade.js partagé avec les futurs jeux « soirée »)
 mamie/              Mamie Turbo
