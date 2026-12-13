@@ -21,6 +21,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/ninja-poulet/', crazy: '', poki: '' } },
   { id: 'soiree', icon: '🥴', name: { fr: 'Retour de Soirée', en: 'Drunk Way Home' }, desc: { fr: 'Rentre chez toi bourré sans tomber', en: 'Stagger home without falling' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/soiree/', crazy: '', poki: '' } },
+  { id: 'glissade', icon: '🧊', name: { fr: 'Cochon sur Glace', en: 'Pig on Ice' }, desc: { fr: 'Puzzle express : fais glisser le cochon dans la boue', en: 'Speed puzzle: slide the pig into the mud' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/glissade/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
