@@ -1,0 +1,7 @@
+{
+  "id": "bulles",
+  "icon": "🫧",
+  "name": { "fr": "Bulles à Cochons", "en": "Piggy Bubbles" },
+  "desc": { "fr": "Groupe 3 bulles pareilles pour les éclater", "en": "Match 3 bubbles to pop them" },
+  "genre": "tir de bulles : viser, grouper 3 couleurs, faire tomber les grappes"
+}
