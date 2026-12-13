@@ -7,7 +7,7 @@ const TAU = Math.PI * 2, LINE = 30, GRAV = 9.8;
 const ITEMS = { base: '🌭', baguette: '🥖', fish: '🐟', bone: '🍗', carrot: '🥕', pig: '🐖' };
 let G = null;
 const A = Arcade.create({
-  id: 'saucisse',
+  id: 'lancer-saucisse',
   title: { fr: ['Lancer de', 'Saucisse'], en: ['Sausage', 'Throw'] },
   colors: { a: '#ff7a3f', b: '#ffe14f', bg: '#8ad0f0' },
   revive: (A) => { G.left = 1; newTry(A); },

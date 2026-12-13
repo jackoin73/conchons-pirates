@@ -1,6 +1,6 @@
 # 🌭 Lancer de Saucisse (EN : Sausage Throw)
 
-Jouer : https://jackoin73.github.io/conchons-pirates/saucisse/
+Jouer : https://jackoin73.github.io/conchons-pirates/lancer-saucisse/
 
 Le javelot, mais avec une saucisse, en un doigt. **Tapote vite pour faire courir le cochon**, puis **maintiens pour viser** (l'angle monte et redescend) et **lâche pour lancer**. Si tu passes la ligne blanche avant de lancer, l'essai est mordu (0 m). Trois essais par partie, le score additionne les distances. Le vent change à chaque essai, un drapeau marque ton meilleur lancer et le public d'animaux s'agite quand la saucisse vole.
 
