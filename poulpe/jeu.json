@@ -1,0 +1,8 @@
+{
+  "id": "poulpe",
+  "icon": "🐙",
+  "name": { "fr": "Poulpe DJ", "en": "Octopus DJ" },
+  "desc": { "fr": "Mixe en rythme avec tes tentacules", "en": "Drop the beat with your tentacles" },
+  "genre": "jeu loufoque de rythme : 4 couloirs, musique électro générée qui accélère",
+  "ordre": 370
+}

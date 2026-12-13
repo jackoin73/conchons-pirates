@@ -1,0 +1,8 @@
+{
+  "id": "fromage",
+  "icon": "🧀",
+  "name": { "fr": "Fromage Fou", "en": "Crazy Cheese" },
+  "desc": { "fr": "Une meule géante dévale la montagne", "en": "A giant cheese wheel rolls down the mountain" },
+  "genre": "jeu loufoque : une meule de fromage dévale la montagne sur 3 couloirs",
+  "ordre": 360
+}
