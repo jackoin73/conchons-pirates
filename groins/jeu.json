@@ -1,0 +1,8 @@
+{
+  "id": "groins",
+  "icon": "🃏",
+  "name": { "fr": "Mémoire de Groins", "en": "Snout Memory" },
+  "desc": { "fr": "Retrouve les paires de cochons, vite !", "en": "Match the pig pairs, fast!" },
+  "genre": "jeu de mémoire express contre la montre : retrouver les paires de cochons",
+  "ordre": 196
+}

@@ -4,7 +4,7 @@ Une série de jeux web arcade pour téléphone, tous avec des cochons, réunis d
 Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
-42 jeux.
+44 jeux.
 
 | Jeu | Dossier | Jouer | Genre |
 |---|---|---|---|
@@ -28,6 +28,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🧊 **Cochon sur Glace** (Pig on Ice) | [`glissade/`](glissade/) | [/glissade/](https://jackoin73.github.io/conchons-pirates/glissade/) | puzzle express contre la montre : faire glisser le cochon jusqu'à la boue |
 | 🏎️ **Cochon Kart** (Pig Kart) | [`kart/`](kart/) | [/kart/](https://jackoin73.github.io/conchons-pirates/kart/) | courses de karts vues de dessus contre 5 cochons, dérapages turbo, bonus absurdes |
 | 🌽 **Cochons Affamés** (Hungry Pigs) | [`auges/`](auges/) | [/auges/](https://jackoin73.github.io/conchons-pirates/auges/) | puzzle « relier les paires » contre la montre : chaque cochon jusqu'à son auge |
+| 🃏 **Mémoire de Groins** (Snout Memory) | [`groins/`](groins/) | [/groins/](https://jackoin73.github.io/conchons-pirates/groins/) | jeu de mémoire express contre la montre : retrouver les paires de cochons |
 | 🌪️ **Tornade à Vaches** (Cow Tornado) | [`tornade/`](tornade/) | [/tornade/](https://jackoin73.github.io/conchons-pirates/tornade/) | jeu loufoque : une tornade qui aspire la ferme et grossit (80 s) |
 | 🍝 **Chat Spaghetti** (Spaghetti Cat) | [`chat-spaghetti/`](chat-spaghetti/) | [/chat-spaghetti/](https://jackoin73.github.io/conchons-pirates/chat-spaghetti/) | jeu loufoque à un doigt : le cou du chat s'étire en pont entre les toits |
 | 🍌 **Banane Cosmique** (Cosmic Banana) | [`banane/`](banane/) | [/banane/](https://jackoin73.github.io/conchons-pirates/banane/) | jeu loufoque à un doigt : inverser la gravité dans un tunnel spatial |
@@ -46,6 +47,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 👴 **Pépé Trampoline** (Grandpa Trampoline) | [`pepe/`](pepe/) | [/pepe/](https://jackoin73.github.io/conchons-pirates/pepe/) | jeu loufoque : faire rebondir des papis et mamies sur un trampoline |
 | 🧀 **Fromage Fou** (Crazy Cheese) | [`fromage/`](fromage/) | [/fromage/](https://jackoin73.github.io/conchons-pirates/fromage/) | jeu loufoque : une meule de fromage dévale la montagne sur 3 couloirs |
 | 🐙 **Poulpe DJ** (Octopus DJ) | [`poulpe/`](poulpe/) | [/poulpe/](https://jackoin73.github.io/conchons-pirates/poulpe/) | jeu loufoque de rythme : 4 couloirs, musique électro générée qui accélère |
+| 🐑 **Mouton Bowling** (Sheep Bowling) | [`mouton/`](mouton/) | [/mouton/](https://jackoin73.github.io/conchons-pirates/mouton/) | jeu loufoque : bowling avec un mouton, 10 lancers, obstacles absurdes |
 | 🍻 **Apéro Cochon** (Pig Party) | [`apero/`](apero/) | [/apero/](https://jackoin73.github.io/conchons-pirates/apero/) | jeu d'apéro à plusieurs sur un seul téléphone : cartes, bombe, duel de réflexes, mode sans alcool (adultes) |
 | 🌭 **Lancer de Saucisse** (Sausage Throw) | [`lancer-saucisse/`](lancer-saucisse/) | [/lancer-saucisse/](https://jackoin73.github.io/conchons-pirates/lancer-saucisse/) | sport en un doigt : tapoter pour courir, viser, lancer une saucisse le plus loin possible |
 | 🍙 **Sumo Cochon** (Sumo Pig) | [`sumo/`](sumo/) | [/sumo/](https://jackoin73.github.io/conchons-pirates/sumo/) | sport et réflexes en un doigt : tapoter pour pousser, maintenir pour contrer les charges |
