@@ -22,6 +22,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🌪️ **Tornade à Vaches** (Cow Tornado) | [`tornade/`](tornade/) | [/tornade/](https://jackoin73.github.io/conchons-pirates/tornade/) | jeu loufoque : une tornade qui aspire la ferme et grossit (80 s) |
 | 🍝 **Chat Spaghetti** (Spaghetti Cat) | [`chat-spaghetti/`](chat-spaghetti/) | [/chat-spaghetti/](https://jackoin73.github.io/conchons-pirates/chat-spaghetti/) | jeu loufoque à un doigt : le cou du chat s'étire en pont entre les toits |
 | 🍌 **Banane Cosmique** (Cosmic Banana) | [`banane/`](banane/) | [/banane/](https://jackoin73.github.io/conchons-pirates/banane/) | jeu loufoque à un doigt : inverser la gravité dans un tunnel spatial |
+| 🐉 **Dragon Enrhumé** (Sneezy Dragon) | [`dragon/`](dragon/) | [/dragon/](https://jackoin73.github.io/conchons-pirates/dragon/) | jeu loufoque : maintenir pour inspirer, relâcher pour éternuer du feu sur les chevaliers |
 | 🤿 **Plongeon Cochon** (Pig Dive) | [`plongeon/`](plongeon/) | [/plongeon/](https://jackoin73.github.io/conchons-pirates/plongeon/) | sport et réflexes en un doigt : saltos du grand plongeoir sans faire de plat |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
 | 🐙 **Fusion des Abysses** (Abyss Merge) | [`abysses/`](abysses/) | [/abysses/](https://jackoin73.github.io/conchons-pirates/abysses/) | jeu de fusion : cochons des mers jusqu'au Kraken |
@@ -53,6 +54,7 @@ prout/              Prout Express (jeu loufoque)
 tornade/            Tornade à Vaches (jeu loufoque)
 chat-spaghetti/     Chat Spaghetti (jeu loufoque)
 banane/             Banane Cosmique (jeu loufoque)
+dragon/             Dragon Enrhumé (jeu loufoque)
 chat-cambrioleur/   Chat Cambrioleur
 glouton-galactique/ Glouton Galactique
 pingouin-panique/   Pingouin Panique
