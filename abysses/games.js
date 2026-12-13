@@ -47,6 +47,12 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/boue/', crazy: '', poki: '' } },
   { id: 'armee', icon: '🪖', name: { fr: 'Armée de Cochons', en: 'Pig Army' }, desc: { fr: 'Choisis les bonnes portes et renverse le Boucher Géant', en: 'Pick the right gates and topple the Giant Butcher' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/armee/', crazy: '', poki: '' } },
+  { id: 'duel', icon: '🍅', name: { fr: 'Duel de Cochons', en: 'Pig Duel' }, desc: { fr: "Duel d'artillerie : vise, gare au vent, tomates pourries", en: 'Artillery duel: aim, mind the wind, rotten tomatoes' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/duel/', crazy: '', poki: '' } },
+  { id: 'spirale', icon: '🌀', name: { fr: 'Cochon Spirale', en: 'Spiral Pig' }, desc: { fr: 'Tourne la tour, tombe par les trous, évite le rouge', en: 'Spin the tower, fall through gaps, avoid the red' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/spirale/', crazy: '', poki: '' } },
+  { id: 'saucisse', icon: '🌭', name: { fr: 'Saucisse.io', en: 'Sausage.io' }, desc: { fr: 'Grandis sur le grill et fais foncer les autres saucisses', en: 'Grow on the grill and make the others crash' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/saucisse/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
