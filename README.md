@@ -12,6 +12,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🎱 **Cochons Rebonds** (Bouncy Pigs) | [`rebonds/`](rebonds/) | [/rebonds/](https://jackoin73.github.io/conchons-pirates/rebonds/) | casse-briques à visée : une rafale de cochons rebondit sur des blocs numérotés |
 | 🟫 **Boue.io** (Mud.io) | [`boue/`](boue/) | [/boue/](https://jackoin73.github.io/conchons-pirates/boue/) | conquête de territoire façon .io (solo contre 4 cochons) : boucles dans la boue, couper les traces |
 | 🪖 **Armée de Cochons** (Pig Army) | [`armee/`](armee/) | [/armee/](https://jackoin73.github.io/conchons-pirates/armee/) | course de foule : portes +/×, loups, scies, Boucher Géant au bout de la route |
+| 🎣 **Pêche Profonde** (Deep Fishing) | [`peche/`](peche/) | [/peche/](https://jackoin73.github.io/conchons-pirates/peche/) | pêche à améliorations : descendre sans toucher, remonter en attrapant tout |
 | 🧊 **Cochon sur Glace** (Pig on Ice) | [`glissade/`](glissade/) | [/glissade/](https://jackoin73.github.io/conchons-pirates/glissade/) | puzzle express contre la montre : faire glisser le cochon jusqu'à la boue |
 | 🐖 **Tri de Cochons** (Pig Sort) | [`tri/`](tri/) | [/tri/](https://jackoin73.github.io/conchons-pirates/tri/) | puzzle de tri contre la montre : un enclos par couleur de cochon |
 | 📦 **Cochon Déménageur** (Piggy Movers) | [`demenageur/`](demenageur/) | [/demenageur/](https://jackoin73.github.io/conchons-pirates/demenageur/) | sokoban express contre la montre : pousser les caisses sur la boue |
@@ -60,6 +61,7 @@ fourchette/         Fourchette Folle (moteur commun)
 rebonds/            Cochons Rebonds (moteur commun)
 boue/               Boue.io (moteur commun)
 armee/              Armée de Cochons (moteur commun)
+peche/              Pêche Profonde (moteur commun)
 glissade/           Cochon sur Glace (moteur commun)
 tri/                Tri de Cochons (moteur commun)
 demenageur/         Cochon Déménageur (moteur commun)
