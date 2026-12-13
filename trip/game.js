@@ -15,12 +15,12 @@ const A = Arcade({
     fr: { sub: 'Le cochon a mangé les mauvais champignons. Plane le plus longtemps possible sans faire de bad trip !', tap: 'Glisse le doigt pour bouger le cochon',
       over: 'Redescente brutale !', res: ['Petit joueur…', 'Joli voyage !', 'Explorateur cosmique !', 'Chaman suprême !'], unit: ' pts',
       U: { hearts: ['Esprit solide', 'Un cœur de plus au départ'], calm: ['Respiration zen', 'Contrôles inversés plus courts'], magnet: ['Aura magnétique', 'Attire champignons et pièces'], water: ['Gourde', 'Plus de bouteilles d’eau'] },
-      up: n => `🍄 Trip x${n}`, nirvana: 'NIRVANA !', nirvanaSub: 'Invincible, x10', bad: 'Bad trip !', water: 'Un peu d’eau, ça calme', inv: 'CONTRÔLES INVERSÉS !', invEnd: 'Retour à la normale',
+      tripUp: n => `🍄 Trip x${n}`, nirvana: 'NIRVANA !', nirvanaSub: 'Invincible, x10', bad: 'Bad trip !', water: 'Un peu d’eau, ça calme', inv: 'CONTRÔLES INVERSÉS !', invEnd: 'Retour à la normale',
       info: () => `🍄 ${G.shrooms} · Trip max x${G.maxTrip} · Monstres évités : ${G.bads}` },
     en: { sub: 'The pig ate the wrong mushrooms. Stay high as long as you can without a bad trip!', tap: 'Drag your finger to move the pig',
       over: 'Hard comedown!', res: ['Lightweight…', 'Nice trip!', 'Cosmic explorer!', 'Supreme shaman!'], unit: ' pts',
       U: { hearts: ['Strong mind', 'One more heart at start'], calm: ['Zen breathing', 'Shorter reversed controls'], magnet: ['Magnetic aura', 'Pulls mushrooms and coins'], water: ['Water bottle', 'More water bottles'] },
-      up: n => `🍄 Trip x${n}`, nirvana: 'NIRVANA!', nirvanaSub: 'Invincible, x10', bad: 'Bad trip!', water: 'Some water, chill', inv: 'REVERSED CONTROLS!', invEnd: 'Back to normal',
+      tripUp: n => `🍄 Trip x${n}`, nirvana: 'NIRVANA!', nirvanaSub: 'Invincible, x10', bad: 'Bad trip!', water: 'Some water, chill', inv: 'REVERSED CONTROLS!', invEnd: 'Back to normal',
       info: () => `🍄 ${G.shrooms} · Max trip x${G.maxTrip} · Monsters dodged: ${G.bads}` },
   },
   gauge: () => ({ v: G.nirvana > 0 ? 1 : G.trip / 5, label: G.nirvana > 0 ? '🌈 x10' : '🍄 x' + (1 + G.trip), max: G.nirvana > 0 }),
@@ -81,7 +81,7 @@ function step(dt) {
       o.dead = true; G.shrooms++; A.Snd.tone('sine', 300, 1200, 0.3, 0.2); A.fx(sx, sy, 16, `hsl(${Math.random() * 360},90%,60%)`, 260, 0.7, 4, 0);
       if (G.nirvana > 0) G.nirvana += 1;
       else if (G.trip >= 4) { G.nirvana = 6; G.trip = 5; A.Snd.fanfare(); A.banner(T.nirvana, T.nirvanaSub); Portal.happy(); }
-      else { G.trip++; A.banner(T.up(1 + G.trip)); }
+      else { G.trip++; A.banner(T.tripUp(1 + G.trip)); }
       G.maxTrip = Math.max(G.maxTrip, G.nirvana > 0 ? 10 : 1 + G.trip);
     } else if (o.ty === 'water') { o.dead = true; G.waters++; A.Snd.glug(); G.trip = Math.max(0, G.trip - 1); G.inv = 0; A.R.hearts = Math.min(A.R.hearts + 1, 3 + A.lv('hearts')); A.banner(T.water); }
     else if (o.ty === 'bad') {
