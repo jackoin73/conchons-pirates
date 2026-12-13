@@ -4,7 +4,7 @@ Une série de jeux web arcade pour téléphone, tous avec des cochons, réunis d
 Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
-35 jeux.
+36 jeux.
 
 | Jeu | Dossier | Jouer | Genre |
 |---|---|---|---|
@@ -43,6 +43,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🌀 **Cochon Spirale** (Spiral Pig) | [`spirale/`](spirale/) | [/spirale/](https://jackoin73.github.io/conchons-pirates/spirale/) | chute en spirale : tourner la tour, tomber par les trous, fracasser en chute libre |
 | 🌭 **Saucisse.io** (Sausage.io) | [`saucisse/`](saucisse/) | [/saucisse/](https://jackoin73.github.io/conchons-pirates/saucisse/) | arène façon serpent .io contre 9 saucisses : manger, grandir, couper la route |
 | 👴 **Pépé Trampoline** (Grandpa Trampoline) | [`pepe/`](pepe/) | [/pepe/](https://jackoin73.github.io/conchons-pirates/pepe/) | jeu loufoque : faire rebondir des papis et mamies sur un trampoline |
+| 🍻 **Apéro Cochon** (Pig Party) | [`apero/`](apero/) | [/apero/](https://jackoin73.github.io/conchons-pirates/apero/) | jeu d'apéro à plusieurs sur un seul téléphone : cartes, bombe, duel de réflexes, mode sans alcool (adultes) |
 <!-- JEUX:FIN -->
 
 Chaque dossier de jeu a son propre README : règles, monétisation, fiche pour les portails et comment refaire les zips.
