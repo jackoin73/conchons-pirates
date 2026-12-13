@@ -43,6 +43,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/kart/', crazy: '', poki: '' } },
   { id: 'rebonds', icon: '🎱', name: { fr: 'Cochons Rebonds', en: 'Bouncy Pigs' }, desc: { fr: 'Vise et casse les blocs avec une rafale de cochons', en: 'Aim and smash blocks with a pig barrage' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/rebonds/', crazy: '', poki: '' } },
+  { id: 'boue', icon: '🟫', name: { fr: 'Boue.io', en: 'Mud.io' }, desc: { fr: 'Trace des boucles et vole le territoire des autres cochons', en: 'Draw loops and steal the other pigs’ land' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/boue/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';

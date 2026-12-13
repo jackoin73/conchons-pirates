@@ -21,7 +21,7 @@ for J in prout; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 # Jeux du moteur commun (commun/cochon-arcade.js) : build.sh <dossier>
-for J in fourchette rebonds plongeon glissade; do
+for J in fourchette rebonds boue plongeon glissade; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 echo "Tous les zips sont dans $OUT"
