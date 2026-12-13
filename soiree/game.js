@@ -1,4 +1,4 @@
-// Retour de Soirée : un cochon bourré rentre chez lui à pied. Il penche tout le temps : touche à gauche ou à droite pour le rattraper.
+// Retour de Soirée : un cochon bourré rentre chez lui à pied. Il titube tout seul : maintiens à gauche ou à droite pour le diriger.
 'use strict';
 (() => {
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -7,21 +7,23 @@ const JOKES = {
   en: ['Not your house!', 'That’s the bakery…', 'That’s the police station 🚓', 'That’s your ex’s place 😬', 'That’s the neighbour’s house', 'Wrong key…', 'That’s a phone booth', 'Mom’s waiting… elsewhere'],
 };
 const G = { d: 0, x: 0, th: 0, om: 0, drunk: 1, auto: 0, mult: 1, cam: 0, obs: [], gen: 300, home: 400, beers: 0, kebabs: 0, step: 0, falls: 0, cars: [], wob: 0, ph: Math.random() * 9 };
+window.__soiree = { G: () => G, center: d => center(d), half: d => half(d) }; // pour les tests automatiques
 const center = d => 70 * Math.sin(d / 420) + 38 * Math.sin(d / 170 + 1);
-const half = d => Math.max(52, 100 - d / 160);
-let left = false, right = false;
+const half = d => Math.max(70, 105 - d / 240);
+let left = false, right = false, ptr = 0, ctrl = 1;
+const dir = () => (right ? 1 : 0) - (left ? 1 : 0) || ptr;
 
 const A = Arcade({
   id: 'soiree', key: 'so_save', title: ['Retour', 'de Soirée'], tiers: [800, 2500, 6000], coinDiv: 40,
   ups: [['hearts', '❤️', 120, 3], ['stable', '🦵', 90, 5], ['magnet', '🧲', 100, 5], ['kebab', '🥙', 140, 4]],
   hearts: () => 3 + A.lv('hearts'),
   T: {
-    fr: { sub: 'Il est 4 h, t’as trop bu. Rentre chez toi sans finir dans le caniveau !', tap: 'Touche à gauche ou à droite pour garder l’équilibre',
+    fr: { sub: 'Il est 4 h, t’as trop bu. Rentre chez toi sans finir dans le caniveau !', tap: 'Maintiens à gauche ou à droite pour diriger ton cochon',
       over: 'Dodo sur le trottoir !', res: ['Petite nature…', 'Joli retour !', 'Fêtard confirmé !', 'Roi de la nuit !'], unit: ' pts',
       U: { hearts: ['Foie en acier', 'Un cœur de plus au départ'], stable: ['Jambes de marin', 'Tangue un peu moins'], magnet: ['Aimant', 'Attire les pièces de plus loin'], kebab: ['Kebab du coin', 'Plus de kebabs sur le chemin'] },
       beer: n => `🍺 x${n}`, auto: 'PILOTE AUTOMATIQUE !', autoSub: 'Tes jambes rentrent toutes seules, x10', kebab: 'Kebab ! Ça dessoûle', slip: 'Ça glisse !', fall: 'Boum !', road: 'Pas sur la route !',
       info: () => `${Math.floor(G.d / 10)} m parcourus · 🍺 ${G.beers} · 🥙 ${G.kebabs}`, gauge: n => n >= 5 ? 'AUTO' : `🍺 x${n}` },
-    en: { sub: '4 AM, too many drinks. Walk home without ending up in the gutter!', tap: 'Tap left or right to keep your balance',
+    en: { sub: '4 AM, too many drinks. Walk home without ending up in the gutter!', tap: 'Hold left or right to steer your pig',
       over: 'Napping on the sidewalk!', res: ['Lightweight…', 'Nice walk home!', 'Party animal!', 'King of the night!'], unit: ' pts',
       U: { hearts: ['Iron liver', 'One more heart at start'], stable: ['Sea legs', 'Wobble a bit less'], magnet: ['Magnet', 'Pulls coins from further away'], kebab: ['Corner kebab', 'More kebabs on the way'] },
       beer: n => `🍺 x${n}`, auto: 'AUTOPILOT!', autoSub: 'Your legs walk home alone, x10', kebab: 'Kebab! Sobering up', slip: 'Slippery!', fall: 'Bam!', road: 'Not on the road!',
@@ -32,20 +34,20 @@ const A = Arcade({
   info: () => A.T().info(),
   newRun() {
     Object.assign(G, { d: 0, x: center(0), th: 0.05, om: 0, drunk: 1, auto: 0, mult: 1, obs: [], gen: 260, home: 400, beers: 0, kebabs: 0, step: 0, falls: 0, cars: [], ph: Math.random() * 9 });
-    G.cam = G.x; left = right = false;
+    G.cam = G.x; left = right = false; ptr = 0; ctrl = 1; G.vx = 0;
   },
-  revive() { G.th = 0; G.om = 0; G.x = center(G.d); G.obs = G.obs.filter(o => o.d > G.d + 250); },
+  revive() { G.th = 0; G.om = 0; G.vx = 0; ctrl = 1; G.x = center(G.d); G.obs = G.obs.filter(o => o.d > G.d + 250); },
   step,
   draw,
   idle(dt) { if (A.state === 'menu') { G.d += 60 * dt; G.x = center(G.d) + Math.sin(A.t * 0.8) * 20; G.th = Math.sin(A.t * 1.1) * 0.35; G.cam = center(G.d); G.step += dt * 5; } },
-  down(x) { push(x < A.W / 2 ? -1 : 1); },
-  key2(c, dn, rep) {
-    if (!dn || rep) return;
-    if (['ArrowLeft', 'KeyA', 'KeyQ'].includes(c)) push(-1); else if (['ArrowRight', 'KeyD'].includes(c)) push(1); else return false;
+  // Maintenir à gauche / à droite = marcher de ce côté (le doigt peut glisser d'un côté à l'autre)
+  down(x) { ptr = x < A.W / 2 ? -1 : 1; A.Snd.tone('triangle', ptr < 0 ? 300 : 360, ptr < 0 ? 240 : 300, 0.05, 0.08); },
+  move(x, y, e) { if (ptr && (e.buttons || e.pointerType === 'touch')) ptr = x < A.W / 2 ? -1 : 1; },
+  up() { ptr = 0; },
+  key2(c, dn) {
+    if (['ArrowLeft', 'KeyA', 'KeyQ'].includes(c)) left = dn; else if (['ArrowRight', 'KeyD'].includes(c)) right = dn; else return false;
   },
 });
-
-function push(s) { G.om += s * 1.45; A.Snd.tone('triangle', s < 0 ? 300 : 360, s < 0 ? 240 : 300, 0.06, 0.12); }
 
 function generate() {
   const kb = 0.05 + A.lv('kebab') * 0.025;
@@ -71,25 +73,26 @@ function step(dt) {
   const spd = Math.min(230, 95 + G.d / 45);
   G.d += spd * dt; G.step += dt * spd / 18;
   A.R.score += spd * dt / 10 * (G.auto > 0 ? 10 : G.mult) * 1;
-  // équilibre (pendule inversé) : la gravité fait tomber, l'ivresse pousse au hasard
-  const stab = 1 - A.lv('stable') * 0.09, n = (0.55 + G.drunk * 0.42) * stab;
-  const wind = n * (Math.sin(A.R.t * 1.3 + G.ph) * 0.9 + Math.sin(A.R.t * 2.9 + G.ph * 2) * 0.6 + Math.sin(A.R.t * 0.55) * 0.8);
-  if (G.auto > 0) { G.auto -= dt; G.om += (-G.th * 8 - G.om * 3 + (center(G.d + 60) - G.x) * 0.03) * dt; if (G.auto <= 0) { G.drunk = 1; G.mult = 1; A.R.inv = 1.2; } }
-  else G.om += ((2.5 + G.drunk * 0.3 + Math.min(0.6, G.d / 8000)) * Math.sin(G.th) + wind * Math.min(1, 0.3 + A.R.t / 4)) * dt;
-  if (Math.random() < dt * (0.15 + G.drunk * 0.12) && G.auto <= 0) G.om += rnd(-1, 1) * (0.6 + G.drunk * 0.2) * stab; // hoquet
-  G.om *= Math.pow(0.55, dt);
-  G.th += G.om * dt;
-  G.x += Math.sin(G.th) * 210 * dt;
-  G.cam += (center(G.d) - G.cam) * Math.min(1, dt * 2);
-  if (Math.abs(G.th) > 1.2) { // chute
-    G.falls++; A.fx(A.W / 2, A.H * 0.72, 16, '#ffa3bd', 260, 0.6, 4);
-    if (G.auto <= 0) { A.banner(T.fall); A.R.inv = 0; A.hurt(); } G.th = Math.sign(G.th) * -0.1; G.om = 0;
-  }
+  // Déplacement : le joueur dirige directement, l'ivresse le fait dériver (vent qui change doucement) + hoquets.
+  const stab = 1 - A.lv('stable') * 0.09, n = (0.6 + G.drunk * 0.32) * stab;
+  const wind = n * (Math.sin(A.R.t * 0.9 + G.ph) * 0.9 + Math.sin(A.R.t * 2.1 + G.ph * 2) * 0.45 + Math.sin(A.R.t * 0.4) * 0.6);
   const c = center(G.d), h = half(G.d);
-  if (Math.abs(G.x - c) > h + 6) {
+  ctrl = Math.min(1, ctrl + dt * 1.5);
+  let target;
+  if (G.auto > 0) {
+    G.auto -= dt; target = (center(G.d + 60) - G.x) * 3;
+    if (G.auto <= 0) { G.drunk = 1; G.mult = 1; A.R.inv = 1.2; }
+  } else target = dir() * 175 * ctrl + wind * 55 * Math.min(1, 0.3 + A.R.t / 4);
+  if (Math.random() < dt * (0.12 + G.drunk * 0.08) && G.auto <= 0) G.vx += rnd(-1, 1) * (60 + G.drunk * 20) * stab; // hoquet
+  G.vx += (target - G.vx) * Math.min(1, dt * 7);
+  G.x += G.vx * dt;
+  // penché = vitesse latérale + roulis d'ivrogne (purement visuel)
+  G.th += ((G.vx / 420) + Math.sin(A.R.t * 3 + G.ph) * 0.08 * G.drunk - G.th) * Math.min(1, dt * 8);
+  G.cam += (center(G.d) - G.cam) * Math.min(1, dt * 2);
+  if (Math.abs(G.x - c) > h + 22) {
     if (G.auto > 0) G.x = c + Math.sign(G.x - c) * h;
-    else { A.banner(T.road); A.Snd.tone('square', 440, 440, 0.25, 0.15); A.Snd.tone('square', 350, 350, 0.3, 0.15, 0.25); A.R.inv = 0; A.hurt(); G.x = c + Math.sign(G.x - c) * h * 0.4; G.th = 0; G.om = 0; }
-  }
+    else { A.banner(T.road); A.Snd.tone('square', 440, 440, 0.25, 0.15); A.Snd.tone('square', 350, 350, 0.3, 0.15, 0.25); A.R.inv = 0; A.hurt(); G.x = c + Math.sign(G.x - c) * h * 0.4; G.vx = 0; G.th = 0; }
+  } else if (Math.abs(G.x - c) > h) G.vx -= Math.sign(G.x - c) * 500 * dt; // bord du trottoir : ça repousse un peu
   if (A.state !== 'run') return;
   generate();
   // voitures sur la route (décor)
@@ -112,9 +115,9 @@ function step(dt) {
       else { G.mult++; G.drunk = Math.min(5, G.drunk + 0.8); A.banner(T.beer(G.mult)); }
     } else if (o.ty === 'kebab') {
       o.dead = true; G.kebabs++; A.Snd.buy(); G.drunk = Math.max(0.5, G.drunk - 1.5); A.R.hearts = Math.min(A.R.hearts + 1, 3 + A.lv('hearts')); A.banner(T.kebab);
-    } else if (o.ty === 'puddle') { if (!o.hit) { o.hit = true; G.om += (Math.random() < 0.5 ? -1 : 1) * 2.2; A.Snd.hiss(0.3, 0.4, 2000); A.banner(T.slip); A.fx(sx, sy, 14, '#8ad0ff', 200, 0.5, 4); } }
+    } else if (o.ty === 'puddle') { if (!o.hit) { o.hit = true; G.vx += (Math.random() < 0.5 ? -1 : 1) * 160; ctrl = 0.3; A.Snd.hiss(0.3, 0.4, 2000); A.banner(T.slip); A.fx(sx, sy, 14, '#8ad0ff', 200, 0.5, 4); } }
     else if (G.auto > 0) { o.dead = true; A.R.score += 50; A.Snd.hit(); A.fx(sx, sy, 18, '#999', 350, 0.7, 5); A.shake = 6; }
-    else if (A.R.inv <= 0) { o.dead = true; A.fx(sx, sy, 16, o.ty === 'cat' ? '#333' : '#888', 320, 0.7, 5); G.om += Math.sign(G.x - o.x || 1) * 1.6; A.hurt(); if (o.ty === 'cat') A.Snd.tone('sawtooth', 900, 1400, 0.25, 0.15); }
+    else if (A.R.inv <= 0) { o.dead = true; A.fx(sx, sy, 16, o.ty === 'cat' ? '#333' : '#888', 320, 0.7, 5); G.vx += Math.sign(G.x - o.x || 1) * 180; A.hurt(); if (o.ty === 'cat') A.Snd.tone('sawtooth', 900, 1400, 0.25, 0.15); }
   }
   G.obs = G.obs.filter(o => o.d > G.d - 300 && !(o.dead && o.ty !== 'puddle'));
   // « maison » tous les 400 m
@@ -211,5 +214,4 @@ function draw() {
   }
   cv.style.filter = G.auto > 0 ? `hue-rotate(${(A.t * 300) % 360}deg) saturate(1.5)` : w > 0.6 ? `blur(${(w - 0.6) * 1.5}px)` : '';
 }
-window.__soiree = G;
 })();
