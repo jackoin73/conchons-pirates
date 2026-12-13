@@ -10,6 +10,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🍾 **Cochon Rhum Runner** (Rum Pig Runner) | [`rhum-runner/`](rhum-runner/) | [/rhum-runner/](https://jackoin73.github.io/conchons-pirates/rhum-runner/) | course de 60 s complètement bourrée |
 | 🍴 **Fourchette Folle** (Crazy Fork) | [`fourchette/`](fourchette/) | [/fourchette/](https://jackoin73.github.io/conchons-pirates/fourchette/) | adresse en un doigt : planter des fourchettes dans une cible qui tourne |
 | 🥴 **Retour de Soirée** (Drunk Way Home) | [`soiree/`](soiree/) | [/soiree/](https://jackoin73.github.io/conchons-pirates/soiree/) | équilibre arcade : rentrer bourré à 4 h du matin (adultes, voir son README pour les portails) |
+| 🏎️ **Cochon Kart** (Pig Kart) | [`kart/`](kart/) | [/kart/](https://jackoin73.github.io/conchons-pirates/kart/) | courses de karts vues de dessus contre 5 cochons, dérapages turbo, bonus absurdes |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
 | 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
@@ -33,6 +34,7 @@ outils/
 pirates/            Cochons Pirates (+ docs/ : guides CrazyGames, portails, Google Play)
 canon/              Cochon Canon
 rhum-runner/        Cochon Rhum Runner
+kart/               Cochon Kart
 fourchette/         Fourchette Folle (moteur commun)
 prout/              Prout Express (jeu loufoque)
 ninja-poulet/       Ninja Poulet
