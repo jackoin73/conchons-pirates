@@ -47,6 +47,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/boue/', crazy: '', poki: '' } },
   { id: 'armee', icon: '🪖', name: { fr: 'Armée de Cochons', en: 'Pig Army' }, desc: { fr: 'Choisis les bonnes portes et renverse le Boucher Géant', en: 'Pick the right gates and topple the Giant Butcher' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/armee/', crazy: '', poki: '' } },
+  { id: 'peche', icon: '🎣', name: { fr: 'Pêche Profonde', en: 'Deep Fishing' }, desc: { fr: 'Descends sans rien toucher, remonte en attrapant tout', en: 'Dive without touching anything, catch it all going up' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/peche/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
