@@ -1,0 +1,45 @@
+// « Autres jeux de cochons » : promo croisée entre les jeux du studio.
+// Sur un portail, on ne montre que les liens vers des jeux publiés sur CE portail (les portails interdisent les liens externes).
+// Remplir les adresses crazy / poki quand les jeux y sont en ligne.
+// SOURCE UNIQUE : modifier ce fichier (commun/games.js) puis lancer `sh outils/synchro.sh` pour le recopier dans chaque jeu.
+// La page d'accueil du dépôt (index.html) affiche aussi cette liste.
+'use strict';
+const PIG_GAMES = [
+  { id: 'pirates', icon: '🏴‍☠️', name: { fr: 'Cochons Pirates', en: 'Pirate Pigs' }, desc: { fr: 'Batailles navales à coups de cochons volants', en: 'Naval battles with flying pigs' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/pirates/', crazy: '', poki: '' } },
+  { id: 'canon', icon: '💥', name: { fr: 'Cochon Canon', en: 'Pig Cannon' }, desc: { fr: 'Tire le cochon le plus loin possible', en: 'Launch the pig as far as you can' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/canon/', crazy: '', poki: '' } },
+  { id: 'runner', icon: '🍾', name: { fr: 'Cochon Rhum Runner', en: 'Rum Pig Runner' }, desc: { fr: '60 secondes de course complètement bourrée', en: '60 seconds of tipsy running' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/rhum-runner/', crazy: '', poki: '' } },
+  { id: 'royale', icon: '👑', name: { fr: 'Cochon Royale', en: 'Pig Royale' }, desc: { fr: 'Bataille royale en ligne à 16 navires', en: '16-ship online battle royale' },
+    url: { web: 'https://cochon-royale.onrender.com/', crazy: '', poki: '' } },
+  { id: 'fourchette', icon: '🍴', name: { fr: 'Fourchette Folle', en: 'Crazy Fork' }, desc: { fr: 'Plante tes fourchettes dans le saucisson qui tourne', en: 'Stick forks in the spinning sausage' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/fourchette/', crazy: '', poki: '' } },
+  { id: 'prout', icon: '💨', name: { fr: 'Prout Express', en: 'Fart Express' }, desc: { fr: 'Un cochon qui vole en pétant', en: 'A pig that flies by farting' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/prout/', crazy: '', poki: '' } },
+  { id: 'chat', icon: '🐱', name: { fr: 'Chat Cambrioleur', en: 'Cat Burglar' }, desc: { fr: 'Saute de mur en mur pour cambrioler l\'immeuble', en: 'Jump from wall to wall up the building' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/chat-cambrioleur/', crazy: '', poki: '' } },
+  { id: 'glouton', icon: '🪐', name: { fr: 'Glouton Galactique', en: 'Galactic Glutton' }, desc: { fr: 'Change d\'orbite pour dévorer les étoiles', en: 'Switch orbits to gobble up stars' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/glouton-galactique/', crazy: '', poki: '' } },
+  { id: 'pingouin', icon: '🐧', name: { fr: 'Pingouin Panique', en: 'Penguin Panic' }, desc: { fr: 'Esquive les glaçons, attrape les poissons', en: 'Dodge icicles, catch the fish' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/pingouin-panique/', crazy: '', poki: '' } },
+  { id: 'ninja', icon: '🐔', name: { fr: 'Ninja Poulet', en: 'Ninja Chicken' }, desc: { fr: 'Saute de mur en mur, fuis la horde de renards', en: 'Wall-jump up the tower, flee the fox horde' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/ninja-poulet/', crazy: '', poki: '' } },
+  { id: 'soiree', icon: '🥴', name: { fr: 'Retour de Soirée', en: 'Drunk Way Home' }, desc: { fr: 'Rentre chez toi bourré sans tomber', en: 'Stagger home without falling' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/soiree/', crazy: '', poki: '' } },
+];
+function pigGamesFor(self, kind, lang) {
+  const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
+  return PIG_GAMES.filter(g => g.id !== self && g.url[k]).map(g => ({ icon: g.icon, name: g.name[lang], desc: g.desc[lang], url: g.url[k] }));
+}
+// Remplit un conteneur avec les liens ; renvoie false s'il n'y a rien à montrer
+function renderPigGames(el, self, kind, lang) {
+  const list = pigGamesFor(self, kind, lang); el.innerHTML = '';
+  for (const g of list) {
+    const a = document.createElement('a'); a.className = 'item gamelink'; a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
+    const i = document.createElement('span'); i.className = 'ic'; i.textContent = g.icon;
+    const tx = document.createElement('div'); tx.className = 'tx'; const b = document.createElement('b'); b.textContent = g.name; const s = document.createElement('small'); s.textContent = g.desc; tx.append(b, s);
+    a.append(i, tx); el.append(a);
+  }
+  return list.length > 0;
+}
