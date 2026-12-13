@@ -45,6 +45,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/tornade/', crazy: '', poki: '' } },
   { id: 'chat-spaghetti', icon: '🍝', name: { fr: 'Chat Spaghetti', en: 'Spaghetti Cat' }, desc: { fr: 'Étire ton cou de spaghetti de toit en toit', en: 'Stretch your noodle neck from roof to roof' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/chat-spaghetti/', crazy: '', poki: '' } },
+  { id: 'banane', icon: '🍌', name: { fr: 'Banane Cosmique', en: 'Cosmic Banana' }, desc: { fr: 'Une banane astronaute qui inverse la gravité', en: 'An astronaut banana that flips gravity' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/banane/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
