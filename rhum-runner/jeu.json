@@ -1,0 +1,14 @@
+{
+  "id": "runner",
+  "icon": "🍾",
+  "name": {
+    "fr": "Cochon Rhum Runner",
+    "en": "Rum Pig Runner"
+  },
+  "desc": {
+    "fr": "60 secondes de course complètement bourrée",
+    "en": "60 seconds of tipsy running"
+  },
+  "genre": "course de 60 s complètement bourrée",
+  "ordre": 30
+}

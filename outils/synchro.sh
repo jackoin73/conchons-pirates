@@ -1,17 +1,7 @@
 #!/bin/sh
-# Recopie les fichiers communs (commun/) dans chaque jeu qui les utilise.
-# À lancer après avoir modifié commun/games.js (liste « Autres jeux de cochons »).
+# Régénère la liste des jeux (commun/games.js, tableau du README) et recopie commun/*.js dans chaque jeu.
+# Inutile dans une PR de jeu : GitHub le fait tout seul après chaque fusion sur main.
 #   sh outils/synchro.sh
 set -e
 cd "$(dirname "$0")/.."
-for f in commun/*.js; do
-  n=$(basename "$f")
-  for d in */; do
-    d=${d%/}
-    [ "$d" = commun ] && continue
-    for t in "$d/$n" "$d/public/$n"; do
-      if [ -f "$t" ] && ! cmp -s "$f" "$t"; then cp "$f" "$t"; echo "mis à jour : $t"; fi
-    done
-  done
-done
-echo "OK"
+node outils/genere.js

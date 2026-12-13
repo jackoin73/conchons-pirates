@@ -1,0 +1,14 @@
+{
+  "id": "banane",
+  "icon": "🍌",
+  "name": {
+    "fr": "Banane Cosmique",
+    "en": "Cosmic Banana"
+  },
+  "desc": {
+    "fr": "Une banane astronaute qui inverse la gravité",
+    "en": "An astronaut banana that flips gravity"
+  },
+  "genre": "jeu loufoque à un doigt : inverser la gravité dans un tunnel spatial",
+  "ordre": 220
+}

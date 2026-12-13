@@ -1,0 +1,14 @@
+{
+  "id": "saucisse",
+  "icon": "🌭",
+  "name": {
+    "fr": "Saucisse.io",
+    "en": "Sausage.io"
+  },
+  "desc": {
+    "fr": "Grandis sur le grill et fais foncer les autres saucisses",
+    "en": "Grow on the grill and make the others crash"
+  },
+  "genre": "arène façon serpent .io contre 9 saucisses : manger, grandir, couper la route",
+  "ordre": 340
+}

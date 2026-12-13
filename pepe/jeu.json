@@ -1,0 +1,14 @@
+{
+  "id": "pepe",
+  "icon": "👴",
+  "name": {
+    "fr": "Pépé Trampoline",
+    "en": "Grandpa Trampoline"
+  },
+  "desc": {
+    "fr": "Fais rebondir les papis sans en laisser tomber un",
+    "en": "Bounce the grandparents, drop none"
+  },
+  "genre": "jeu loufoque : faire rebondir des papis et mamies sur un trampoline",
+  "ordre": 350
+}

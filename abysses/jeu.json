@@ -1,0 +1,14 @@
+{
+  "id": "abysses",
+  "icon": "🐙",
+  "name": {
+    "fr": "Fusion des Abysses",
+    "en": "Abyss Merge"
+  },
+  "desc": {
+    "fr": "Fusionne les cochons des mers jusqu’au Kraken",
+    "en": "Merge sea pigs all the way to the Kraken"
+  },
+  "genre": "jeu de fusion : cochons des mers jusqu'au Kraken",
+  "ordre": 130
+}

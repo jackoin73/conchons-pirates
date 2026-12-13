@@ -1,0 +1,14 @@
+{
+  "id": "kart",
+  "icon": "🏎️",
+  "name": {
+    "fr": "Cochon Kart",
+    "en": "Pig Kart"
+  },
+  "desc": {
+    "fr": "Courses de karts déjantées, dérapages et bonus absurdes",
+    "en": "Wacky kart races, drifts and absurd power-ups"
+  },
+  "genre": "courses de karts vues de dessus contre 5 cochons, dérapages turbo, bonus absurdes",
+  "ordre": 190
+}

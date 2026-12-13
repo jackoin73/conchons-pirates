@@ -1,0 +1,18 @@
+{
+  "id": "royale",
+  "icon": "👑",
+  "name": {
+    "fr": "Cochon Royale",
+    "en": "Pig Royale"
+  },
+  "desc": {
+    "fr": "Bataille royale en ligne à 16 navires",
+    "en": "16-ship online battle royale"
+  },
+  "genre": "bataille royale multijoueur en ligne (serveur Node)",
+  "ordre": 40,
+  "url": {
+    "web": "https://cochon-royale.onrender.com/"
+  },
+  "build": "plateformes"
+}

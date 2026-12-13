@@ -1,0 +1,14 @@
+{
+  "id": "demenageur",
+  "icon": "📦",
+  "name": {
+    "fr": "Cochon Déménageur",
+    "en": "Piggy Movers"
+  },
+  "desc": {
+    "fr": "Sokoban express : pousse les caisses sur la boue",
+    "en": "Speed sokoban: push crates onto the mud"
+  },
+  "genre": "sokoban express contre la montre : pousser les caisses sur la boue",
+  "ordre": 260
+}

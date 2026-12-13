@@ -1,0 +1,14 @@
+{
+  "id": "tri",
+  "icon": "🐖",
+  "name": {
+    "fr": "Tri de Cochons",
+    "en": "Pig Sort"
+  },
+  "desc": {
+    "fr": "Range les cochons par couleur, vite !",
+    "en": "Sort the pigs by color, fast!"
+  },
+  "genre": "puzzle de tri contre la montre : un enclos par couleur de cochon",
+  "ordre": 250
+}
