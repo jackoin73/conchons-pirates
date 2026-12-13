@@ -1,0 +1,7 @@
+{
+  "id": "descente",
+  "icon": "🍺",
+  "name": { "fr": "Concours de Descente", "en": "Chug Contest" },
+  "desc": { "fr": "Tournoi : bois ta chope plus vite sans roter", "en": "Tournament: chug faster without burping" },
+  "genre": "tapotage en rythme : tournoi de descente de chope contre 8 adversaires (adultes, voir son README pour les portails)"
+}
