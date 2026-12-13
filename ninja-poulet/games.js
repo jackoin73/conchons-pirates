@@ -82,6 +82,8 @@ const PIG_GAMES = [
     url: { web: "https://jackoin73.github.io/conchons-pirates/poulpe/", crazy: "", poki: "" } },
   { id: "apero", icon: "🍻", name: { fr: "Apéro Cochon", en: "Pig Party" }, desc: { fr: "Jeu d’apéro à plusieurs sur un téléphone", en: "Party drinking game on one phone" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/apero/", crazy: "", poki: "" } },
+  { id: "lancer-saucisse", icon: "🌭", name: { fr: "Lancer de Saucisse", en: "Sausage Throw" }, desc: { fr: "Le javelot, mais avec une saucisse", en: "Javelin, but with a sausage" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/lancer-saucisse/", crazy: "", poki: "" } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
