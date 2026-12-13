@@ -16,6 +16,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🧊 **Cochon sur Glace** (Pig on Ice) | [`glissade/`](glissade/) | [/glissade/](https://jackoin73.github.io/conchons-pirates/glissade/) | puzzle express contre la montre : faire glisser le cochon jusqu'à la boue |
 | 🐖 **Tri de Cochons** (Pig Sort) | [`tri/`](tri/) | [/tri/](https://jackoin73.github.io/conchons-pirates/tri/) | puzzle de tri contre la montre : un enclos par couleur de cochon |
 | 📦 **Cochon Déménageur** (Piggy Movers) | [`demenageur/`](demenageur/) | [/demenageur/](https://jackoin73.github.io/conchons-pirates/demenageur/) | sokoban express contre la montre : pousser les caisses sur la boue |
+| 🌽 **Cochons Affamés** (Hungry Pigs) | [`auges/`](auges/) | [/auges/](https://jackoin73.github.io/conchons-pirates/auges/) | puzzle « relier les paires » contre la montre : chaque cochon jusqu'à son auge |
 | 🥴 **Retour de Soirée** (Drunk Way Home) | [`soiree/`](soiree/) | [/soiree/](https://jackoin73.github.io/conchons-pirates/soiree/) | équilibre arcade : rentrer bourré à 4 h du matin (adultes, voir son README pour les portails) |
 | 🍺 **Barman Express** (Bartender Rush) | [`barman/`](barman/) | [/barman/](https://jackoin73.github.io/conchons-pirates/barman/) | service de bar arcade : remplir pile au bon niveau (adultes, voir son README pour les portails) |
 | 🐱 **Chat Cambrioleur** (Cat Burglar) | [`chat-cambrioleur/`](chat-cambrioleur/) | [/chat-cambrioleur/](https://jackoin73.github.io/conchons-pirates/chat-cambrioleur/) | grimper un immeuble en sautant de mur en mur |
@@ -65,6 +66,7 @@ peche/              Pêche Profonde (moteur commun)
 glissade/           Cochon sur Glace (moteur commun)
 tri/                Tri de Cochons (moteur commun)
 demenageur/         Cochon Déménageur (moteur commun)
+auges/              Cochons Affamés (moteur commun)
 prout/              Prout Express (jeu loufoque)
 tornade/            Tornade à Vaches (jeu loufoque)
 chat-spaghetti/     Chat Spaghetti (jeu loufoque)
