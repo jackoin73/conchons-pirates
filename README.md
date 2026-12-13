@@ -17,6 +17,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🐖 **Tri de Cochons** (Pig Sort) | [`tri/`](tri/) | [/tri/](https://jackoin73.github.io/conchons-pirates/tri/) | puzzle de tri contre la montre : un enclos par couleur de cochon |
 | 📦 **Cochon Déménageur** (Piggy Movers) | [`demenageur/`](demenageur/) | [/demenageur/](https://jackoin73.github.io/conchons-pirates/demenageur/) | sokoban express contre la montre : pousser les caisses sur la boue |
 | 🥴 **Retour de Soirée** (Drunk Way Home) | [`soiree/`](soiree/) | [/soiree/](https://jackoin73.github.io/conchons-pirates/soiree/) | équilibre arcade : rentrer bourré à 4 h du matin (adultes, voir son README pour les portails) |
+| 🍻 **Apéro Cochon** (Pig Party) | [`apero/`](apero/) | [/apero/](https://jackoin73.github.io/conchons-pirates/apero/) | jeu d'apéro à plusieurs sur un seul téléphone : cartes, bombe, duel de réflexes, mode sans alcool (adultes) |
 | 🍺 **Barman Express** (Bartender Rush) | [`barman/`](barman/) | [/barman/](https://jackoin73.github.io/conchons-pirates/barman/) | service de bar arcade : remplir pile au bon niveau (adultes, voir son README pour les portails) |
 | 🐱 **Chat Cambrioleur** (Cat Burglar) | [`chat-cambrioleur/`](chat-cambrioleur/) | [/chat-cambrioleur/](https://jackoin73.github.io/conchons-pirates/chat-cambrioleur/) | grimper un immeuble en sautant de mur en mur |
 | 🪐 **Glouton Galactique** (Galactic Glutton) | [`glouton-galactique/`](glouton-galactique/) | [/glouton-galactique/](https://jackoin73.github.io/conchons-pirates/glouton-galactique/) | tourner autour d'une planète et changer d'orbite d'une touche |
@@ -79,6 +80,7 @@ gardien/            Gardien Cochon (moteur commun)
 ninja-poulet/       Ninja Poulet
 soiree/             Retour de Soirée (moteur arcade.js partagé avec les futurs jeux « soirée »)
 barman/             Barman Express (même moteur arcade.js que soiree/)
+apero/              Apéro Cochon (jeu à plusieurs, sans canvas)
 mamie/              Mamie Turbo
 abysses/            Fusion des Abysses
 burgers/            Tour de Burgers
