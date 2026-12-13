@@ -1,0 +1,7 @@
+{
+  "id": "golf",
+  "icon": "⛳",
+  "name": { "fr": "Golf à la Ferme", "en": "Farm Golf" },
+  "desc": { "fr": "Mini-golf en 9 trous, gare à la mare à boue", "en": "9-hole mini golf, mind the mud pond" },
+  "genre": "mini-golf en 9 trous : murets, mare à boue, bottes de foin, cochons qui traversent"
+}
