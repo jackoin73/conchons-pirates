@@ -17,7 +17,7 @@ for J in canon rhum-runner ninja-poulet soiree barman apero mamie abysses burger
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 # Jeux loufoques (kit commun/loufoque-kit.js) : build.sh <dossier>
-for J in prout tornade chat-spaghetti banane dragon pizza; do
+for J in prout tornade chat-spaghetti banane dragon pizza pepe; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 # Jeux du moteur commun (commun/cochon-arcade.js) : build.sh <dossier>
