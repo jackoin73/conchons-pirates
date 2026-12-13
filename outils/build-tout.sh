@@ -14,6 +14,7 @@ for J in pirates royale; do
 done
 # Jeux dont le script fait tous les portails d'un coup : build.sh <dossier>
 for J in canon rhum-runner ninja-poulet soiree mamie abysses burgers gnomes chat-cambrioleur glouton-galactique pingouin-panique; do
+for J in canon rhum-runner ninja-poulet soiree kart; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 # Jeux loufoques (kit commun/loufoque-kit.js) : build.sh <dossier>

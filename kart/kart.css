@@ -1,0 +1,32 @@
+html,body{background:#2f6a2a}
+h1 span{color:#5ad16a}
+#hud{align-items:flex-start}
+.pill.pos{flex-direction:row;align-items:baseline;gap:2px;min-width:70px}
+.pill.pos b{font-size:40px;line-height:1;color:#ff4f86}
+.pill.pos small{font-size:18px;font-family:'Lilita One',cursive}
+.pill.lap{margin:0 auto;align-items:center}
+.pill.lap small{font-size:12px}
+#mini{position:static;width:110px;height:110px;background:#fff4ddcc;border:3px solid #4a2a14;border-radius:14px;flex:none}
+#hud2{position:fixed;top:128px;right:10px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+#turbo{width:110px;height:16px;background:#fff4ddee;border:3px solid #4a2a14;border-radius:9px;overflow:hidden}
+#turbo i{display:block;height:100%;width:0;background:#3fa9ff}
+#turbo.l2 i{background:#ff9a2a}#turbo.l3 i{background:#ff4fd8;animation:rainbow .4s linear infinite}
+@keyframes rainbow{to{filter:hue-rotate(360deg)}}
+#itemBtn{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:92px;height:92px;border-radius:50%;padding:0;background:#fff4ddee;border:4px solid #4a2a14;box-shadow:0 6px 0 #4a2a14;z-index:3;font-size:50px;line-height:1}
+#itemBtn:active{transform:translateX(-50%) translateY(3px)}
+#itemBtn.full{background:#ffcf3f;animation:pulseC 0.8s infinite}
+#itemBtn.roll span{display:inline-block;animation:roll .12s linear infinite}
+@keyframes pulseC{50%{transform:translateX(-50%) scale(1.08)}}
+@keyframes roll{50%{transform:translateY(-6px) scale(.85)}}
+.steer{position:fixed;bottom:22px;font-size:34px;color:#fff;opacity:.35;pointer-events:none;-webkit-text-stroke:1.5px #4a2a14}
+.steer.on{opacity:.9}
+#steerL{left:18px}#steerR{right:18px}
+#count{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-family:'Lilita One',cursive;font-size:clamp(70px,24vw,130px);color:#ffcf3f;-webkit-text-stroke:3px #4a2a14;text-shadow:0 6px 0 #4a2a14;pointer-events:none;animation:popc .5s}
+@keyframes popc{from{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+.rank{display:flex;flex-direction:column;gap:3px;text-align:left;font-size:15px}
+.rank div{display:flex;gap:8px;background:#fff;border-radius:10px;padding:3px 10px;border:2px solid #e8c89a}
+.rank div.me{border-color:#ff6b9a;background:#ffe3ec;font-weight:900}
+.rank i{font-style:normal;width:26px;font-weight:900}
+.item.lock{opacity:.55}
+.item .tr{font-size:22px;flex:none}
+#hint{white-space:normal;width:92vw;text-align:center;bottom:auto;top:58%;font-size:clamp(20px,5.5vw,30px)}

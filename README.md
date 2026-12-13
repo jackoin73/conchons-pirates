@@ -16,6 +16,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🐧 **Pingouin Panique** (Penguin Panic) | [`pingouin-panique/`](pingouin-panique/) | [/pingouin-panique/](https://jackoin73.github.io/conchons-pirates/pingouin-panique/) | esquiver ce qui tombe du ciel sur la banquise |
 | 🦽 **Mamie Turbo** (Turbo Granny) | [`mamie/`](mamie/) | [/mamie/](https://jackoin73.github.io/conchons-pirates/mamie/) | esquive arcade en fauteuil roulant à réaction, à un doigt |
 | 🧙 **Invasion de Gnomes** (Gnome Invasion) | [`gnomes/`](gnomes/) | [/gnomes/](https://jackoin73.github.io/conchons-pirates/gnomes/) | survie arcade de 5 min, tir automatique, améliorations à chaque niveau |
+| 🏎️ **Cochon Kart** (Pig Kart) | [`kart/`](kart/) | [/kart/](https://jackoin73.github.io/conchons-pirates/kart/) | courses de karts vues de dessus contre 5 cochons, dérapages turbo, bonus absurdes |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
 | 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
 | 🤿 **Plongeon Cochon** (Pig Dive) | [`plongeon/`](plongeon/) | [/plongeon/](https://jackoin73.github.io/conchons-pirates/plongeon/) | sport et réflexes en un doigt : saltos du grand plongeoir sans faire de plat |
@@ -42,6 +43,7 @@ outils/
 pirates/            Cochons Pirates (+ docs/ : guides CrazyGames, portails, Google Play)
 canon/              Cochon Canon
 rhum-runner/        Cochon Rhum Runner
+kart/               Cochon Kart
 fourchette/         Fourchette Folle (moteur commun)
 glissade/           Cochon sur Glace (moteur commun)
 prout/              Prout Express (jeu loufoque)

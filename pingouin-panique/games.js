@@ -39,6 +39,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/plongeon/', crazy: '', poki: '' } },
   { id: 'glissade', icon: '🧊', name: { fr: 'Cochon sur Glace', en: 'Pig on Ice' }, desc: { fr: 'Puzzle express : fais glisser le cochon dans la boue', en: 'Speed puzzle: slide the pig into the mud' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/glissade/', crazy: '', poki: '' } },
+  { id: 'kart', icon: '🏎️', name: { fr: 'Cochon Kart', en: 'Pig Kart' }, desc: { fr: 'Courses de karts déjantées, dérapages et bonus absurdes', en: 'Wacky kart races, drifts and absurd power-ups' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/kart/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
