@@ -9,12 +9,21 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 💥 **Cochon Canon** (Pig Cannon) | [`canon/`](canon/) | [/canon/](https://jackoin73.github.io/conchons-pirates/canon/) | lancer de cochon au canon et améliorations |
 | 🍾 **Cochon Rhum Runner** (Rum Pig Runner) | [`rhum-runner/`](rhum-runner/) | [/rhum-runner/](https://jackoin73.github.io/conchons-pirates/rhum-runner/) | course de 60 s complètement bourrée |
 | 🍴 **Fourchette Folle** (Crazy Fork) | [`fourchette/`](fourchette/) | [/fourchette/](https://jackoin73.github.io/conchons-pirates/fourchette/) | adresse en un doigt : planter des fourchettes dans une cible qui tourne |
+| 🧊 **Cochon sur Glace** (Pig on Ice) | [`glissade/`](glissade/) | [/glissade/](https://jackoin73.github.io/conchons-pirates/glissade/) | puzzle express contre la montre : faire glisser le cochon jusqu'à la boue |
 | 🥴 **Retour de Soirée** (Drunk Way Home) | [`soiree/`](soiree/) | [/soiree/](https://jackoin73.github.io/conchons-pirates/soiree/) | équilibre arcade : rentrer bourré à 4 h du matin (adultes, voir son README pour les portails) |
+| 🐱 **Chat Cambrioleur** (Cat Burglar) | [`chat-cambrioleur/`](chat-cambrioleur/) | [/chat-cambrioleur/](https://jackoin73.github.io/conchons-pirates/chat-cambrioleur/) | grimper un immeuble en sautant de mur en mur |
+| 🪐 **Glouton Galactique** (Galactic Glutton) | [`glouton-galactique/`](glouton-galactique/) | [/glouton-galactique/](https://jackoin73.github.io/conchons-pirates/glouton-galactique/) | tourner autour d'une planète et changer d'orbite d'une touche |
+| 🐧 **Pingouin Panique** (Penguin Panic) | [`pingouin-panique/`](pingouin-panique/) | [/pingouin-panique/](https://jackoin73.github.io/conchons-pirates/pingouin-panique/) | esquiver ce qui tombe du ciel sur la banquise |
+| 🦽 **Mamie Turbo** (Turbo Granny) | [`mamie/`](mamie/) | [/mamie/](https://jackoin73.github.io/conchons-pirates/mamie/) | esquive arcade en fauteuil roulant à réaction, à un doigt |
+| 🧙 **Invasion de Gnomes** (Gnome Invasion) | [`gnomes/`](gnomes/) | [/gnomes/](https://jackoin73.github.io/conchons-pirates/gnomes/) | survie arcade de 5 min, tir automatique, améliorations à chaque niveau |
+| 🏎️ **Cochon Kart** (Pig Kart) | [`kart/`](kart/) | [/kart/](https://jackoin73.github.io/conchons-pirates/kart/) | courses de karts vues de dessus contre 5 cochons, dérapages turbo, bonus absurdes |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
 | 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
 | 🤿 **Plongeon Cochon** (Pig Dive) | [`plongeon/`](plongeon/) | [/plongeon/](https://jackoin73.github.io/conchons-pirates/plongeon/) | sport et réflexes en un doigt : saltos du grand plongeoir sans faire de plat |
 | 🥅 **Gardien Cochon** (Pig Keeper) | [`gardien/`](gardien/) | [/gardien/](https://jackoin73.github.io/conchons-pirates/gardien/) | sport et réflexes en un doigt : arrêter ballons, pastèques et poulets, esquiver les bombes |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
+| 🐙 **Fusion des Abysses** (Abyss Merge) | [`abysses/`](abysses/) | [/abysses/](https://jackoin73.github.io/conchons-pirates/abysses/) | jeu de fusion : cochons des mers jusqu'au Kraken |
+| 🍔 **Tour de Burgers** (Burger Tower) | [`burgers/`](burgers/) | [/burgers/](https://jackoin73.github.io/conchons-pirates/burgers/) | empilement d'un seul doigt, burger géant jusqu'à la lune, clients loufoques |
 
 Chaque dossier de jeu a son propre README : règles, monétisation, fiche pour les portails et comment refaire les zips.
 
@@ -27,20 +36,29 @@ render.yaml         hébergement Render du serveur de Cochon Royale (rootDir: ro
 commun/
   games.js          LA liste des jeux (noms FR/EN, icônes, liens web / CrazyGames / Poki)
   loufoque-kit.js   moteur commun des jeux loufoques (menus, sons, skins, pubs, FR/EN)
+  cochon-arcade.js  moteur commun des petits jeux arcade (menus, boutique, pubs, sauvegarde, sons, cochon dessiné)
 outils/
-  cochon-arcade.js         moteur commun des petits jeux (menus, boutique, pubs, sauvegarde, sons, cochon dessiné)
-  synchro.sh        recopie commun/*.js (games.js, cochon-arcade.js) dans chaque jeu qui les utilise
+  synchro.sh        recopie commun/*.js (games.js et les moteurs) dans chaque jeu qui les utilise
   nouveau-jeu-arcade.sh  crée un jeu vide sur le moteur commun (modèle dans outils/modele-arcade/)
   build-tout.sh     fait les zips de tous les jeux pour tous les portails, dans dist/
 pirates/            Cochons Pirates (+ docs/ : guides CrazyGames, portails, Google Play)
 canon/              Cochon Canon
 rhum-runner/        Cochon Rhum Runner
+kart/               Cochon Kart
 fourchette/         Fourchette Folle (moteur commun)
+glissade/           Cochon sur Glace (moteur commun)
 prout/              Prout Express (jeu loufoque)
+chat-cambrioleur/   Chat Cambrioleur
+glouton-galactique/ Glouton Galactique
+pingouin-panique/   Pingouin Panique
 plongeon/           Plongeon Cochon (moteur commun)
 gardien/            Gardien Cochon (moteur commun)
 ninja-poulet/       Ninja Poulet
 soiree/             Retour de Soirée (moteur arcade.js partagé avec les futurs jeux « soirée »)
+mamie/              Mamie Turbo
+abysses/            Fusion des Abysses
+burgers/            Tour de Burgers
+gnomes/             Invasion de Gnomes
 royale/             Cochon Royale : public/ (le jeu), server/ (serveur WebSocket), HEBERGEMENT.md
 ```
 
@@ -48,8 +66,7 @@ Chaque jeu est **autonome** : tous ses fichiers sont dans son dossier, il se jou
 
 Les nouveaux petits jeux utilisent le moteur commun `commun/cochon-arcade.js` : il fournit les menus, la boutique d'améliorations et de costumes, le cadeau du jour, les pubs récompensées (continuer, doubler les pièces), la pub entre deux parties, la sauvegarde, les sons, les effets, le joystick virtuel et le dessin du cochon. Un jeu n'a plus qu'à écrire son `game.js` (`Arcade.create({...})`). Pour en créer un : `sh outils/nouveau-jeu-arcade.sh <dossier> "<Titre>" "<description>"`.
 
-L'autre chose commune est la liste des jeux (`commun/games.js`), qui sert au menu « Autres jeux de cochons » dans les jeux et à la page d'accueil. On la modifie à un seul endroit, puis `sh outils/synchro.sh` la recopie dans les jeux.
-Ce qui est commun vit dans `commun/` et se recopie dans les jeux avec `sh outils/synchro.sh` : la liste des jeux (`commun/games.js`, pour le menu « Autres jeux » et la page d'accueil) et le moteur des jeux loufoques (`commun/loufoque-kit.js`). On modifie ces fichiers à un seul endroit.
+Ce qui est commun vit dans `commun/` et se recopie dans les jeux avec `sh outils/synchro.sh` : la liste des jeux (`commun/games.js`, pour le menu « Autres jeux » et la page d'accueil) le moteur des jeux loufoques (`commun/loufoque-kit.js`) et le moteur arcade (`commun/cochon-arcade.js`). On modifie ces fichiers à un seul endroit.
 
 ## Ajouter un jeu
 

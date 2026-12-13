@@ -13,7 +13,7 @@ for J in pirates royale; do
   for P in crazygames poki gd itch; do sh "$J/tools/build.sh" "$P" "$OUT/$J"; done
 done
 # Jeux dont le script fait tous les portails d'un coup : build.sh <dossier>
-for J in canon rhum-runner ninja-poulet soiree; do
+for J in canon rhum-runner ninja-poulet soiree mamie abysses burgers gnomes chat-cambrioleur glouton-galactique pingouin-panique kart; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 # Jeux loufoques (kit commun/loufoque-kit.js) : build.sh <dossier>
@@ -21,7 +21,7 @@ for J in prout; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 # Jeux du moteur commun (commun/cochon-arcade.js) : build.sh <dossier>
-for J in fourchette plongeon gardien; do
+for J in fourchette plongeon glissade gardien; do
   sh "$J/tools/build.sh" "$OUT/$J"
 done
 echo "Tous les zips sont dans $OUT"

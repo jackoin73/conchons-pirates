@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1d3a">
+<title>Fusion des Abysses</title>
+<meta name="description" content="Lâche des cochons des mers dans l'aquarium : deux pareils fusionnent en un plus gros, jusqu'au Kraken-cochon !">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="abysses.css">
+<!--SDK-->
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" class="hide">
+  <div class="pill"><b id="hScore">0</b><small id="hBest"></small></div>
+  <div id="hCombo" class="combo hide"></div>
+  <div class="pill coins">🦪 <b id="hPearls">0</b></div>
+  <button id="pauseBtn" class="mini" aria-label="Pause">II</button>
+</div>
+<div id="powers" class="hide">
+  <button id="pBomb" class="pw"><span>💣</span><b></b></button>
+  <button id="pShake" class="pw"><span>🌊</span><b></b></button>
+  <button id="pPearl" class="pw"><span>🦪</span><b></b></button>
+</div>
+<div id="hint" class="hide"></div>
+<div id="banner" class="hide"></div>
+
+<section id="menu" class="panel">
+  <h1>Fusion<span>des Abysses</span></h1>
+  <p id="mSub" class="sub"></p>
+  <p id="mStats" class="stats"></p>
+  <button id="playBtn" class="big"></button>
+  <div class="row">
+    <button id="shopBtn" class="mid"></button>
+    <button id="themeBtn" class="mid"></button>
+  </div>
+  <button id="giftBtn" class="gift hide"></button>
+  <button id="moreBtn" class="mid hide"></button>
+  <div class="row small">
+    <button id="langBtn">EN</button>
+    <button id="sndBtn">🔊</button>
+  </div>
+</section>
+
+<section id="shop" class="panel hide">
+  <h2 id="shopTitle"></h2>
+  <p class="wallet">🦪 <b id="sPearls">0</b></p>
+  <div id="shopList" class="list"></div>
+  <div class="row">
+    <button id="shopBack" class="mid"></button>
+    <button id="shopGo" class="mid go"></button>
+  </div>
+</section>
+
+<section id="pause" class="panel hide">
+  <h2 id="pTitle"></h2>
+  <button id="pResume" class="big"></button>
+  <button id="pQuit" class="link"></button>
+</section>
+
+<section id="revive" class="panel hide">
+  <h2 id="vTitle"></h2>
+  <p id="vTxt" class="sub"></p>
+  <button id="vAd" class="adbtn"></button>
+  <button id="vNo" class="link"></button>
+</section>
+
+<section id="result" class="panel hide">
+  <h2 id="rTitle"></h2>
+  <p class="bigdist" id="rScore"></p>
+  <p id="rRec" class="rec hide"></p>
+  <p id="rInfo" class="goal"></p>
+  <p class="earn">🦪 +<b id="rPearls">0</b></p>
+  <button id="x2Btn" class="adbtn"></button>
+  <div class="row">
+    <button id="rShop" class="mid"></button>
+    <button id="rAgain" class="mid go"></button>
+  </div>
+  <button id="rHome" class="link"></button>
+</section>
+
+<section id="more" class="panel hide">
+  <h2 id="moreTitle"></h2>
+  <div id="moreList" class="list"></div>
+  <button id="moreBack" class="mid"></button>
+</section>
+
+<div id="adov" class="hide"><div><b>📺</b><p id="adTxt"></p><i></i></div></div>
+<div id="toast" class="hide"></div>
+
+<script src="portal.js"></script>
+<script src="games.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

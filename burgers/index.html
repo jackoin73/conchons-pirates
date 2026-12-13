@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffb347">
+<title>Tour de Burgers</title>
+<meta name="claude:search" content="Jeu d'empilement arcade d'un seul doigt : un ingrédient glisse au-dessus de la pile, on touche l'écran pour le lâcher. Ce qui dépasse est tranché et tombe. Les lâchers parfaits font un combo et regonflent le burger. Le burger monte de la cuisine jusqu'aux nuages, à l'espace et à la lune, avec des ingrédients bizarres (chaussette, poisson, pneu, météorite) et des clients loufoques qui passent commande. Dessin cartoon, en français et en anglais.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="burgers.css">
+<!--SDK-->
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" class="hide">
+  <div class="pill"><b id="hScore">0</b><small id="hBest"></small></div>
+  <div class="pill zone"><b id="hZone"></b><small id="hCombo"></small></div>
+  <div class="pill coins">🪙 <b id="hCoins">0</b></div>
+</div>
+<div id="order" class="hide"><span id="oIc"></span><span id="oTx"></span></div>
+<div id="hint" class="hide"></div>
+<div id="banner" class="hide"></div>
+
+<section id="menu" class="panel">
+  <h1>Tour de<span>Burgers</span></h1>
+  <p id="mSub" class="sub"></p>
+  <div class="client" id="mClient"></div>
+  <p id="mStats" class="stats"></p>
+  <button id="playBtn" class="big"></button>
+  <div class="row">
+    <button id="upBtn" class="mid"></button>
+    <button id="hatBtn" class="mid"></button>
+  </div>
+  <button id="giftBtn" class="gift hide"></button>
+  <button id="moreBtn" class="mid hide"></button>
+  <div class="row small">
+    <button id="langBtn">EN</button>
+    <button id="sndBtn">🔊</button>
+  </div>
+</section>
+
+<section id="shop" class="panel hide">
+  <h2 id="shopTitle"></h2>
+  <p class="wallet">🪙 <b id="sCoins">0</b></p>
+  <div id="shopList" class="list"></div>
+  <div class="row">
+    <button id="shopBack" class="mid"></button>
+    <button id="shopGo" class="mid go"></button>
+  </div>
+</section>
+
+<section id="revive" class="panel hide">
+  <h2 id="vTitle"></h2>
+  <p id="vTxt" class="sub"></p>
+  <button id="vAd" class="adbtn"></button>
+  <button id="vNo" class="link"></button>
+</section>
+
+<section id="result" class="panel hide">
+  <h2 id="rTitle"></h2>
+  <p class="bigdist" id="rScore"></p>
+  <p id="rRec" class="rec hide"></p>
+  <p id="rInfo" class="goal"></p>
+  <div class="client" id="rClient"></div>
+  <p class="earn">🪙 +<b id="rCoins">0</b></p>
+  <button id="x2Btn" class="adbtn"></button>
+  <div class="row">
+    <button id="rUp" class="mid"></button>
+    <button id="rAgain" class="mid go"></button>
+  </div>
+  <button id="rHome" class="link"></button>
+</section>
+
+<section id="more" class="panel hide">
+  <h2 id="moreTitle"></h2>
+  <div id="moreList" class="list"></div>
+  <button id="moreBack" class="mid"></button>
+</section>
+
+<div id="adov" class="hide"><div><b>📺</b><p id="adTxt"></p><i></i></div></div>
+<div id="toast" class="hide"></div>
+
+<script src="portal.js"></script>
+<script src="games.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
