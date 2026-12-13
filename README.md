@@ -32,8 +32,8 @@ render.yaml         hébergement Render du serveur de Cochon Royale (rootDir: ro
 commun/
   games.js          LA liste des jeux (noms FR/EN, icônes, liens web / CrazyGames / Poki)
   loufoque-kit.js   moteur commun des jeux loufoques (menus, sons, skins, pubs, FR/EN)
+  cochon-arcade.js  moteur commun des petits jeux (menus, boutique, pubs, sauvegarde, sons, cochon dessiné)
 outils/
-  cochon-arcade.js         moteur commun des petits jeux (menus, boutique, pubs, sauvegarde, sons, cochon dessiné)
   synchro.sh        recopie commun/*.js (games.js, cochon-arcade.js) dans chaque jeu qui les utilise
   nouveau-jeu-arcade.sh  crée un jeu vide sur le moteur commun (modèle dans outils/modele-arcade/)
   build-tout.sh     fait les zips de tous les jeux pour tous les portails, dans dist/
