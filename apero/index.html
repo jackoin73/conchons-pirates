@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#3a1450">
+<title>Apéro Cochon</title>
+<meta name="description" content="Jeu d'apéro entre amis sur un seul téléphone : cartes Je n'ai jamais, Qui pourrait, actions, règles, duels, bombe cochon à se passer et duel de réflexes. Mode avec ou sans alcool.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="apero.css">
+<!--SDK-->
+</head>
+<body>
+<section id="home" class="panel">
+  <h1>Apéro<span>Cochon</span></h1>
+  <p id="hSub" class="sub"></p>
+  <div id="players" class="chips"></div>
+  <form id="addForm" class="row"><input id="name" maxlength="14" autocomplete="off"><button id="addBtn" class="mid go" type="submit">+</button></form>
+  <div class="row"><button id="modeA" class="mid"></button><button id="modeB" class="mid"></button></div>
+  <button id="goBtn" class="big"></button>
+  <button id="moreBtn" class="mid hide"></button>
+  <div class="row small"><button id="langBtn">EN</button><button id="sndBtn">🔊</button></div>
+  <p id="modo" class="modo"></p>
+</section>
+
+<section id="card" class="hide">
+  <div id="cTop"><button id="cHome" class="mini">✕</button><span id="cCount"></span><button id="cSkip" class="mini">⏭</button></div>
+  <div id="cBox"><div id="cType"></div><div id="cIcon"></div><p id="cText"></p><p id="cRule" class="hide"></p></div>
+  <div id="cZone"></div>
+  <button id="cNext" class="big"></button>
+</section>
+
+<section id="more" class="panel hide"><h2 id="moreTitle"></h2><div id="moreList" class="list"></div><button id="moreBack" class="mid"></button></section>
+<div id="adov" class="hide"><div><b>📺</b><p id="adTxt"></p><i></i></div></div>
+<div id="toast" class="hide"></div>
+<script src="portal.js"></script>
+<script src="games.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
