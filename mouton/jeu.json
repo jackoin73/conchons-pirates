@@ -1,0 +1,8 @@
+{
+  "id": "mouton",
+  "icon": "🐑",
+  "name": { "fr": "Mouton Bowling", "en": "Sheep Bowling" },
+  "desc": { "fr": "Lance un mouton en boule sur les quilles", "en": "Roll a balled-up sheep into the pins" },
+  "genre": "jeu loufoque : bowling avec un mouton, 10 lancers, obstacles absurdes",
+  "ordre": 380
+}
