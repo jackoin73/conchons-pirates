@@ -2,7 +2,7 @@
 
 Jouer : https://jackoin73.github.io/conchons-pirates/soiree/
 
-Il est 4 h du matin et le cochon a trop bu. Il rentre chez lui à pied sur un trottoir qui serpente, en penchant sans arrêt d'un côté ou de l'autre (un pendule inversé : plus il penche, plus il tombe vite). On touche la **moitié gauche** ou **droite** de l'écran pour le rattraper ; quand il penche, il dérive aussi de ce côté, donc il faut aussi le garder sur le trottoir.
+Il est 4 h du matin et le cochon a trop bu. Il rentre chez lui à pied sur un trottoir qui serpente, en titubant : l'ivresse le fait dériver tout seul d'un côté ou de l'autre (plus il a bu, plus ça tangue) et il a le hoquet. On **maintient le doigt** sur la moitié gauche ou droite de l'écran pour le faire marcher de ce côté (on peut glisser le doigt d'un côté à l'autre) et le garder sur le trottoir. Le bord du trottoir repousse un peu ; on ne perd un cœur que si on descend vraiment sur la route.
 
 - **Obstacles** : lampadaires, poubelles, plots, chats qui traversent (un cœur en moins). Sortir du trottoir = coup de klaxon et un cœur en moins. Les **flaques** font glisser.
 - **🍺 Bières** : +1 au multiplicateur (jusqu'à x5) mais le cochon tangue plus et l'écran se dédouble. La 6e déclenche le **Pilote automatique** : 6 s où les jambes rentrent toutes seules, invincible, x10, couleurs arc-en-ciel.
@@ -13,7 +13,7 @@ Il est 4 h du matin et le cochon a trop bu. Il rentre chez lui à pied sur un tr
 **Améliorations** (pièces) : Foie en acier (+1 cœur), Jambes de marin (tangue moins), Aimant, Kebab du coin (plus de kebabs).
 **Pubs** (via `portal.js`) : continuer avec un cœur, doubler les pièces, doubler le cadeau du jour, pub entre deux parties toutes les 3 parties. Sans portail (GitHub Pages, itch.io) : fausse pub de démo de 2 s.
 
-Contrôles : toucher gauche / droite ; clavier ← → (ou Q/A et D).
+Contrôles : maintenir gauche / droite ; clavier ← → (ou Q/A et D).
 
 ## Portails
 
