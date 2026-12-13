@@ -18,6 +18,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
 | 🐙 **Fusion des Abysses** (Abyss Merge) | [`abysses/`](abysses/) | [/abysses/](https://jackoin73.github.io/conchons-pirates/abysses/) | jeu de fusion : cochons des mers jusqu'au Kraken |
+| 🍔 **Tour de Burgers** (Burger Tower) | [`burgers/`](burgers/) | [/burgers/](https://jackoin73.github.io/conchons-pirates/burgers/) | empilement d'un seul doigt, burger géant jusqu'à la lune, clients loufoques |
 
 Chaque dossier de jeu a son propre README : règles, monétisation, fiche pour les portails et comment refaire les zips.
 
@@ -47,6 +48,7 @@ ninja-poulet/       Ninja Poulet
 soiree/             Retour de Soirée (moteur arcade.js partagé avec les futurs jeux « soirée »)
 mamie/              Mamie Turbo
 abysses/            Fusion des Abysses
+burgers/            Tour de Burgers
 royale/             Cochon Royale : public/ (le jeu), server/ (serveur WebSocket), HEBERGEMENT.md
 ```
 
