@@ -32,9 +32,9 @@ render.yaml         hébergement Render du serveur de Cochon Royale (rootDir: ro
 commun/
   games.js          LA liste des jeux (noms FR/EN, icônes, liens web / CrazyGames / Poki)
   loufoque-kit.js   moteur commun des jeux loufoques (menus, sons, skins, pubs, FR/EN)
-  cochon-arcade.js  moteur commun des petits jeux (menus, boutique, pubs, sauvegarde, sons, cochon dessiné)
+  cochon-arcade.js  moteur commun des petits jeux arcade (menus, boutique, pubs, sauvegarde, sons, cochon dessiné)
 outils/
-  synchro.sh        recopie commun/*.js (games.js, cochon-arcade.js) dans chaque jeu qui les utilise
+  synchro.sh        recopie commun/*.js (games.js et les moteurs) dans chaque jeu qui les utilise
   nouveau-jeu-arcade.sh  crée un jeu vide sur le moteur commun (modèle dans outils/modele-arcade/)
   build-tout.sh     fait les zips de tous les jeux pour tous les portails, dans dist/
 pirates/            Cochons Pirates (+ docs/ : guides CrazyGames, portails, Google Play)
@@ -58,8 +58,7 @@ Chaque jeu est **autonome** : tous ses fichiers sont dans son dossier, il se jou
 
 Les nouveaux petits jeux utilisent le moteur commun `commun/cochon-arcade.js` : il fournit les menus, la boutique d'améliorations et de costumes, le cadeau du jour, les pubs récompensées (continuer, doubler les pièces), la pub entre deux parties, la sauvegarde, les sons, les effets, le joystick virtuel et le dessin du cochon. Un jeu n'a plus qu'à écrire son `game.js` (`Arcade.create({...})`). Pour en créer un : `sh outils/nouveau-jeu-arcade.sh <dossier> "<Titre>" "<description>"`.
 
-L'autre chose commune est la liste des jeux (`commun/games.js`), qui sert au menu « Autres jeux de cochons » dans les jeux et à la page d'accueil. On la modifie à un seul endroit, puis `sh outils/synchro.sh` la recopie dans les jeux.
-Ce qui est commun vit dans `commun/` et se recopie dans les jeux avec `sh outils/synchro.sh` : la liste des jeux (`commun/games.js`, pour le menu « Autres jeux » et la page d'accueil) et le moteur des jeux loufoques (`commun/loufoque-kit.js`). On modifie ces fichiers à un seul endroit.
+Ce qui est commun vit dans `commun/` et se recopie dans les jeux avec `sh outils/synchro.sh` : la liste des jeux (`commun/games.js`, pour le menu « Autres jeux » et la page d'accueil) le moteur des jeux loufoques (`commun/loufoque-kit.js`) et le moteur arcade (`commun/cochon-arcade.js`). On modifie ces fichiers à un seul endroit.
 
 ## Ajouter un jeu
 
