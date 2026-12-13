@@ -35,6 +35,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/burgers/', crazy: '', poki: '' } },
   { id: 'gnomes', icon: '🧙', name: { fr: 'Invasion de Gnomes', en: 'Gnome Invasion' }, desc: { fr: 'Survis 5 minutes à des hordes de nains de jardin', en: 'Survive 5 minutes of garden gnome hordes' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/gnomes/', crazy: '', poki: '' } },
+  { id: 'plongeon', icon: '🤿', name: { fr: 'Plongeon Cochon', en: 'Pig Dive' }, desc: { fr: 'Saltos du grand plongeoir, sans faire de plat', en: 'High-dive flips without a belly flop' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/plongeon/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';

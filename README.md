@@ -17,6 +17,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🧙 **Invasion de Gnomes** (Gnome Invasion) | [`gnomes/`](gnomes/) | [/gnomes/](https://jackoin73.github.io/conchons-pirates/gnomes/) | survie arcade de 5 min, tir automatique, améliorations à chaque niveau |
 | 👑 **Cochon Royale** (Pig Royale) | [`royale/`](royale/) | [cochon-royale.onrender.com](https://cochon-royale.onrender.com/) | bataille royale multijoueur en ligne (serveur Node) |
 | 💨 **Prout Express** (Fart Express) | [`prout/`](prout/) | [/prout/](https://jackoin73.github.io/conchons-pirates/prout/) | jeu loufoque à un doigt : un cochon qui vole en pétant |
+| 🤿 **Plongeon Cochon** (Pig Dive) | [`plongeon/`](plongeon/) | [/plongeon/](https://jackoin73.github.io/conchons-pirates/plongeon/) | sport et réflexes en un doigt : saltos du grand plongeoir sans faire de plat |
 | 🐔 **Ninja Poulet** (Ninja Chicken) | [`ninja-poulet/`](ninja-poulet/) | [/ninja-poulet/](https://jackoin73.github.io/conchons-pirates/ninja-poulet/) | saut de mur en mur dans une tour infinie, un seul doigt |
 | 🐙 **Fusion des Abysses** (Abyss Merge) | [`abysses/`](abysses/) | [/abysses/](https://jackoin73.github.io/conchons-pirates/abysses/) | jeu de fusion : cochons des mers jusqu'au Kraken |
 | 🍔 **Tour de Burgers** (Burger Tower) | [`burgers/`](burgers/) | [/burgers/](https://jackoin73.github.io/conchons-pirates/burgers/) | empilement d'un seul doigt, burger géant jusqu'à la lune, clients loufoques |
@@ -45,6 +46,7 @@ prout/              Prout Express (jeu loufoque)
 chat-cambrioleur/   Chat Cambrioleur
 glouton-galactique/ Glouton Galactique
 pingouin-panique/   Pingouin Panique
+plongeon/           Plongeon Cochon (moteur commun)
 ninja-poulet/       Ninja Poulet
 soiree/             Retour de Soirée (moteur arcade.js partagé avec les futurs jeux « soirée »)
 mamie/              Mamie Turbo
