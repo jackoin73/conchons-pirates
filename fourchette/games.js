@@ -43,6 +43,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/kart/', crazy: '', poki: '' } },
   { id: 'tri', icon: '🐖', name: { fr: 'Tri de Cochons', en: 'Pig Sort' }, desc: { fr: 'Range les cochons par couleur, vite !', en: 'Sort the pigs by color, fast!' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/tri/', crazy: '', poki: '' } },
+  { id: 'demenageur', icon: '📦', name: { fr: 'Cochon Déménageur', en: 'Piggy Movers' }, desc: { fr: 'Sokoban express : pousse les caisses sur la boue', en: 'Speed sokoban: push crates onto the mud' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/demenageur/', crazy: '', poki: '' } },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
