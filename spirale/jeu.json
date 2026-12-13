@@ -1,0 +1,14 @@
+{
+  "id": "spirale",
+  "icon": "🌀",
+  "name": {
+    "fr": "Cochon Spirale",
+    "en": "Spiral Pig"
+  },
+  "desc": {
+    "fr": "Tourne la tour, tombe par les trous, évite le rouge",
+    "en": "Spin the tower, fall through gaps, avoid the red"
+  },
+  "genre": "chute en spirale : tourner la tour, tomber par les trous, fracasser en chute libre",
+  "ordre": 330
+}

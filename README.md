@@ -4,7 +4,7 @@ Une série de jeux web arcade pour téléphone, tous avec des cochons, réunis d
 Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
-31 jeux.
+35 jeux.
 
 | Jeu | Dossier | Jouer | Genre |
 |---|---|---|---|
@@ -39,6 +39,10 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🟫 **Boue.io** (Mud.io) | [`boue/`](boue/) | [/boue/](https://jackoin73.github.io/conchons-pirates/boue/) | conquête de territoire façon .io (solo contre 4 cochons) : boucles dans la boue, couper les traces |
 | 🪖 **Armée de Cochons** (Pig Army) | [`armee/`](armee/) | [/armee/](https://jackoin73.github.io/conchons-pirates/armee/) | course de foule : portes +/×, loups, scies, Boucher Géant au bout de la route |
 | 🎣 **Pêche Profonde** (Deep Fishing) | [`peche/`](peche/) | [/peche/](https://jackoin73.github.io/conchons-pirates/peche/) | pêche à améliorations : descendre sans toucher, remonter en attrapant tout |
+| 🍅 **Duel de Cochons** (Pig Duel) | [`duel/`](duel/) | [/duel/](https://jackoin73.github.io/conchons-pirates/duel/) | duel d'artillerie au tour par tour contre 8 adversaires loufoques, vent, tirs en pleine tête |
+| 🌀 **Cochon Spirale** (Spiral Pig) | [`spirale/`](spirale/) | [/spirale/](https://jackoin73.github.io/conchons-pirates/spirale/) | chute en spirale : tourner la tour, tomber par les trous, fracasser en chute libre |
+| 🌭 **Saucisse.io** (Sausage.io) | [`saucisse/`](saucisse/) | [/saucisse/](https://jackoin73.github.io/conchons-pirates/saucisse/) | arène façon serpent .io contre 9 saucisses : manger, grandir, couper la route |
+| 👴 **Pépé Trampoline** (Grandpa Trampoline) | [`pepe/`](pepe/) | [/pepe/](https://jackoin73.github.io/conchons-pirates/pepe/) | jeu loufoque : faire rebondir des papis et mamies sur un trampoline |
 <!-- JEUX:FIN -->
 
 Chaque dossier de jeu a son propre README : règles, monétisation, fiche pour les portails et comment refaire les zips.
