@@ -57,6 +57,8 @@ const PIG_GAMES = [
     url: { web: 'https://jackoin73.github.io/conchons-pirates/tri/', crazy: '', poki: '' } },
   { id: 'demenageur', icon: '📦', name: { fr: 'Cochon Déménageur', en: 'Piggy Movers' }, desc: { fr: 'Sokoban express : pousse les caisses sur la boue', en: 'Speed sokoban: push crates onto the mud' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/demenageur/', crazy: '', poki: '' } },
+  { id: 'barman', icon: '🍺', name: { fr: 'Barman Express', en: 'Bartender Rush' }, desc: { fr: 'Sers bières et cocktails pile au bon niveau', en: 'Pour beers and cocktails to the perfect line' },
+    url: { web: 'https://jackoin73.github.io/conchons-pirates/barman/', crazy: '', poki: '' } },
   { id: 'rebonds', icon: '🎱', name: { fr: 'Cochons Rebonds', en: 'Bouncy Pigs' }, desc: { fr: 'Vise et casse les blocs avec une rafale de cochons', en: 'Aim and smash blocks with a pig barrage' },
     url: { web: 'https://jackoin73.github.io/conchons-pirates/rebonds/', crazy: '', poki: '' } },
   { id: 'boue', icon: '🟫', name: { fr: 'Boue.io', en: 'Mud.io' }, desc: { fr: 'Trace des boucles et vole le territoire des autres cochons', en: 'Draw loops and steal the other pigs’ land' },
