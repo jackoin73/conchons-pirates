@@ -1,0 +1,7 @@
+{
+  "id": "trip",
+  "icon": "🍄",
+  "name": { "fr": "Trip de Cochon", "en": "Pig Trip" },
+  "desc": { "fr": "Plane dans un tunnel psychédélique sans bad trip", "en": "Float through a psychedelic tunnel, avoid the bad trip" },
+  "genre": "esquive psychédélique : champignons, hallucinations, contrôles inversés (adultes, voir son README pour les portails)"
+}
