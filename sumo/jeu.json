@@ -1,0 +1,13 @@
+{
+  "id": "sumo",
+  "icon": "🍙",
+  "name": {
+    "fr": "Sumo Cochon",
+    "en": "Sumo Pig"
+  },
+  "desc": {
+    "fr": "Pousse tous les animaux hors du cercle",
+    "en": "Push every animal out of the ring"
+  },
+  "genre": "sport et réflexes en un doigt : tapoter pour pousser, maintenir pour contrer les charges"
+}
