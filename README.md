@@ -4,7 +4,7 @@ Une série de jeux web arcade pour téléphone, tous avec des cochons, réunis d
 Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
-52 jeux.
+54 jeux.
 
 | Jeu | Dossier | Jouer | Genre |
 |---|---|---|---|
@@ -50,6 +50,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🐙 **Poulpe DJ** (Octopus DJ) | [`poulpe/`](poulpe/) | [/poulpe/](https://jackoin73.github.io/conchons-pirates/poulpe/) | jeu loufoque de rythme : 4 couloirs, musique électro générée qui accélère |
 | 🐑 **Mouton Bowling** (Sheep Bowling) | [`mouton/`](mouton/) | [/mouton/](https://jackoin73.github.io/conchons-pirates/mouton/) | jeu loufoque : bowling avec un mouton, 10 lancers, obstacles absurdes |
 | 🥖 **Boulangerie Ninja** (Bakery Ninja) | [`boulangerie/`](boulangerie/) | [/boulangerie/](https://jackoin73.github.io/conchons-pirates/boulangerie/) | jeu loufoque : trancher au doigt les viennoiseries lancées en l'air |
+| 🎂 **Pas Touche au Gâteau** (Hands Off the Cake) | [`gateau/`](gateau/) | [/gateau/](https://jackoin73.github.io/conchons-pirates/gateau/) | jeu loufoque de réflexes : taper les mains voleuses de gâteau (façon tape-taupe) |
 | 🍻 **Apéro Cochon** (Pig Party) | [`apero/`](apero/) | [/apero/](https://jackoin73.github.io/conchons-pirates/apero/) | jeu d'apéro à plusieurs sur un seul téléphone : cartes, bombe, duel de réflexes, mode sans alcool (adultes) |
 | 🫧 **Bulles à Cochons** (Piggy Bubbles) | [`bulles/`](bulles/) | [/bulles/](https://jackoin73.github.io/conchons-pirates/bulles/) | tir de bulles : viser, grouper 3 couleurs, faire tomber les grappes |
 | 🍺 **Concours de Descente** (Chug Contest) | [`descente/`](descente/) | [/descente/](https://jackoin73.github.io/conchons-pirates/descente/) | tapotage en rythme : tournoi de descente de chope contre 8 adversaires (adultes, voir son README pour les portails) |
@@ -57,6 +58,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🏚️ **Défense de la Porcherie** (Pigsty Defense) | [`porcherie/`](porcherie/) | [/porcherie/](https://jackoin73.github.io/conchons-pirates/porcherie/) | défense de tours : maïs, boue, glacière et ruche contre loups, renards, ours et le Boucher |
 | ⛳ **Golf à la Ferme** (Farm Golf) | [`golf/`](golf/) | [/golf/](https://jackoin73.github.io/conchons-pirates/golf/) | mini-golf en 9 trous : murets, mare à boue, bottes de foin, cochons qui traversent |
 | 🌭 **Lancer de Saucisse** (Sausage Throw) | [`lancer-saucisse/`](lancer-saucisse/) | [/lancer-saucisse/](https://jackoin73.github.io/conchons-pirates/lancer-saucisse/) | sport en un doigt : tapoter pour courir, viser, lancer une saucisse le plus loin possible |
+| 🏓 **Pong des Cochons** (Pig Pong) | [`pong/`](pong/) | [/pong/](https://jackoin73.github.io/conchons-pirates/pong/) | adresse : lancer de balle de ping-pong dans des gobelets, la visée tremble à chaque gobelet (adultes) |
 | 🍙 **Sumo Cochon** (Sumo Pig) | [`sumo/`](sumo/) | [/sumo/](https://jackoin73.github.io/conchons-pirates/sumo/) | sport et réflexes en un doigt : tapoter pour pousser, maintenir pour contrer les charges |
 | 🔪 **Tranche Charcutier** (Butcher Slice) | [`tranche/`](tranche/) | [/tranche/](https://jackoin73.github.io/conchons-pirates/tranche/) | découpe au doigt : trancher ce qui vole, sauf les porcelets et les bombes |
 | 🍄 **Trip de Cochon** (Pig Trip) | [`trip/`](trip/) | [/trip/](https://jackoin73.github.io/conchons-pirates/trip/) | esquive psychédélique : champignons, hallucinations, contrôles inversés (adultes, voir son README pour les portails) |
