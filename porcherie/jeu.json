@@ -1,0 +1,7 @@
+{
+  "id": "porcherie",
+  "icon": "🏚️",
+  "name": { "fr": "Défense de la Porcherie", "en": "Pigsty Defense" },
+  "desc": { "fr": "Place des tours, protège les cochons des loups", "en": "Build towers, protect the pigs from wolves" },
+  "genre": "défense de tours : maïs, boue, glacière et ruche contre loups, renards, ours et le Boucher"
+}

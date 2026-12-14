@@ -1,0 +1,7 @@
+{
+  "id": "tranche",
+  "icon": "🔪",
+  "name": { "fr": "Tranche Charcutier", "en": "Butcher Slice" },
+  "desc": { "fr": "Tranche tout ce qui vole, sauf les porcelets", "en": "Slice everything that flies, except piglets" },
+  "genre": "découpe au doigt : trancher ce qui vole, sauf les porcelets et les bombes"
+}
