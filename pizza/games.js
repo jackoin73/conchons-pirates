@@ -46,6 +46,8 @@ const PIG_GAMES = [
     url: { web: "https://jackoin73.github.io/conchons-pirates/auges/", crazy: "", poki: "" } },
   { id: "groins", icon: "🃏", name: { fr: "Mémoire de Groins", en: "Snout Memory" }, desc: { fr: "Retrouve les paires de cochons, vite !", en: "Match the pig pairs, fast!" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/groins/", crazy: "", poki: "" } },
+  { id: "balance", icon: "⚖️", name: { fr: "Balance à Cochons", en: "Pig Scales" }, desc: { fr: "Équilibre la balance avec les bons cochons", en: "Balance the scales with the right pigs" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/balance/", crazy: "", poki: "" } },
   { id: "tornade", icon: "🌪️", name: { fr: "Tornade à Vaches", en: "Cow Tornado" }, desc: { fr: "Deviens une tornade et aspire toute la ferme", en: "Become a tornado and suck up the whole farm" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/tornade/", crazy: "", poki: "" } },
   { id: "chat-spaghetti", icon: "🍝", name: { fr: "Chat Spaghetti", en: "Spaghetti Cat" }, desc: { fr: "Étire ton cou de spaghetti de toit en toit", en: "Stretch your noodle neck from roof to roof" },

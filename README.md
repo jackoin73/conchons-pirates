@@ -4,7 +4,7 @@ Une série de jeux web arcade pour téléphone, tous avec des cochons, réunis d
 Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
-51 jeux.
+52 jeux.
 
 | Jeu | Dossier | Jouer | Genre |
 |---|---|---|---|
@@ -29,6 +29,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🏎️ **Cochon Kart** (Pig Kart) | [`kart/`](kart/) | [/kart/](https://jackoin73.github.io/conchons-pirates/kart/) | courses de karts vues de dessus contre 5 cochons, dérapages turbo, bonus absurdes |
 | 🌽 **Cochons Affamés** (Hungry Pigs) | [`auges/`](auges/) | [/auges/](https://jackoin73.github.io/conchons-pirates/auges/) | puzzle « relier les paires » contre la montre : chaque cochon jusqu'à son auge |
 | 🃏 **Mémoire de Groins** (Snout Memory) | [`groins/`](groins/) | [/groins/](https://jackoin73.github.io/conchons-pirates/groins/) | jeu de mémoire express contre la montre : retrouver les paires de cochons |
+| ⚖️ **Balance à Cochons** (Pig Scales) | [`balance/`](balance/) | [/balance/](https://jackoin73.github.io/conchons-pirates/balance/) | calcul mental express contre la montre : équilibrer la balance avec des cochons |
 | 🌪️ **Tornade à Vaches** (Cow Tornado) | [`tornade/`](tornade/) | [/tornade/](https://jackoin73.github.io/conchons-pirates/tornade/) | jeu loufoque : une tornade qui aspire la ferme et grossit (80 s) |
 | 🍝 **Chat Spaghetti** (Spaghetti Cat) | [`chat-spaghetti/`](chat-spaghetti/) | [/chat-spaghetti/](https://jackoin73.github.io/conchons-pirates/chat-spaghetti/) | jeu loufoque à un doigt : le cou du chat s'étire en pont entre les toits |
 | 🍌 **Banane Cosmique** (Cosmic Banana) | [`banane/`](banane/) | [/banane/](https://jackoin73.github.io/conchons-pirates/banane/) | jeu loufoque à un doigt : inverser la gravité dans un tunnel spatial |
