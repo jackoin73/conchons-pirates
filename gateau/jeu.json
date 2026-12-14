@@ -1,0 +1,8 @@
+{
+  "id": "gateau",
+  "icon": "🎂",
+  "name": { "fr": "Pas Touche au Gâteau", "en": "Hands Off the Cake" },
+  "desc": { "fr": "Tape les mains qui volent le gâteau, pas celle de mamie", "en": "Slap the cake thieves, never Grandma" },
+  "genre": "jeu loufoque de réflexes : taper les mains voleuses de gâteau (façon tape-taupe)",
+  "ordre": 410
+}
