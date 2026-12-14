@@ -4,7 +4,7 @@ Une série de jeux web arcade pour téléphone, tous avec des cochons, réunis d
 Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
-44 jeux.
+46 jeux.
 
 | Jeu | Dossier | Jouer | Genre |
 |---|---|---|---|
@@ -48,7 +48,9 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🧀 **Fromage Fou** (Crazy Cheese) | [`fromage/`](fromage/) | [/fromage/](https://jackoin73.github.io/conchons-pirates/fromage/) | jeu loufoque : une meule de fromage dévale la montagne sur 3 couloirs |
 | 🐙 **Poulpe DJ** (Octopus DJ) | [`poulpe/`](poulpe/) | [/poulpe/](https://jackoin73.github.io/conchons-pirates/poulpe/) | jeu loufoque de rythme : 4 couloirs, musique électro générée qui accélère |
 | 🐑 **Mouton Bowling** (Sheep Bowling) | [`mouton/`](mouton/) | [/mouton/](https://jackoin73.github.io/conchons-pirates/mouton/) | jeu loufoque : bowling avec un mouton, 10 lancers, obstacles absurdes |
+| 🥖 **Boulangerie Ninja** (Bakery Ninja) | [`boulangerie/`](boulangerie/) | [/boulangerie/](https://jackoin73.github.io/conchons-pirates/boulangerie/) | jeu loufoque : trancher au doigt les viennoiseries lancées en l'air |
 | 🍻 **Apéro Cochon** (Pig Party) | [`apero/`](apero/) | [/apero/](https://jackoin73.github.io/conchons-pirates/apero/) | jeu d'apéro à plusieurs sur un seul téléphone : cartes, bombe, duel de réflexes, mode sans alcool (adultes) |
+| 🍺 **Concours de Descente** (Chug Contest) | [`descente/`](descente/) | [/descente/](https://jackoin73.github.io/conchons-pirates/descente/) | tapotage en rythme : tournoi de descente de chope contre 8 adversaires (adultes, voir son README pour les portails) |
 | 🌭 **Lancer de Saucisse** (Sausage Throw) | [`lancer-saucisse/`](lancer-saucisse/) | [/lancer-saucisse/](https://jackoin73.github.io/conchons-pirates/lancer-saucisse/) | sport en un doigt : tapoter pour courir, viser, lancer une saucisse le plus loin possible |
 | 🍙 **Sumo Cochon** (Sumo Pig) | [`sumo/`](sumo/) | [/sumo/](https://jackoin73.github.io/conchons-pirates/sumo/) | sport et réflexes en un doigt : tapoter pour pousser, maintenir pour contrer les charges |
 | 🍄 **Trip de Cochon** (Pig Trip) | [`trip/`](trip/) | [/trip/](https://jackoin73.github.io/conchons-pirates/trip/) | esquive psychédélique : champignons, hallucinations, contrôles inversés (adultes, voir son README pour les portails) |
