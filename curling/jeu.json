@@ -1,0 +1,13 @@
+{
+  "id": "curling",
+  "icon": "🥌",
+  "name": {
+    "fr": "Curling Fromage",
+    "en": "Cheese Curling"
+  },
+  "desc": {
+    "fr": "Lance ta meule dans la cible et balaie comme un fou",
+    "en": "Slide your cheese wheel to the target and sweep like crazy"
+  },
+  "genre": "sport en un doigt : viser, doser la force, balayer une meule de fromage jusqu'à la cible"
+}
