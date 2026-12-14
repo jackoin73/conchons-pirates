@@ -4,7 +4,7 @@ Une série de jeux web arcade pour téléphone, tous avec des cochons, réunis d
 Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
-50 jeux.
+51 jeux.
 
 | Jeu | Dossier | Jouer | Genre |
 |---|---|---|---|
@@ -52,6 +52,7 @@ Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 | 🍻 **Apéro Cochon** (Pig Party) | [`apero/`](apero/) | [/apero/](https://jackoin73.github.io/conchons-pirates/apero/) | jeu d'apéro à plusieurs sur un seul téléphone : cartes, bombe, duel de réflexes, mode sans alcool (adultes) |
 | 🫧 **Bulles à Cochons** (Piggy Bubbles) | [`bulles/`](bulles/) | [/bulles/](https://jackoin73.github.io/conchons-pirates/bulles/) | tir de bulles : viser, grouper 3 couleurs, faire tomber les grappes |
 | 🍺 **Concours de Descente** (Chug Contest) | [`descente/`](descente/) | [/descente/](https://jackoin73.github.io/conchons-pirates/descente/) | tapotage en rythme : tournoi de descente de chope contre 8 adversaires (adultes, voir son README pour les portails) |
+| 🥌 **Curling Fromage** (Cheese Curling) | [`curling/`](curling/) | [/curling/](https://jackoin73.github.io/conchons-pirates/curling/) | sport en un doigt : viser, doser la force, balayer une meule de fromage jusqu'à la cible |
 | 🏚️ **Défense de la Porcherie** (Pigsty Defense) | [`porcherie/`](porcherie/) | [/porcherie/](https://jackoin73.github.io/conchons-pirates/porcherie/) | défense de tours : maïs, boue, glacière et ruche contre loups, renards, ours et le Boucher |
 | ⛳ **Golf à la Ferme** (Farm Golf) | [`golf/`](golf/) | [/golf/](https://jackoin73.github.io/conchons-pirates/golf/) | mini-golf en 9 trous : murets, mare à boue, bottes de foin, cochons qui traversent |
 | 🌭 **Lancer de Saucisse** (Sausage Throw) | [`lancer-saucisse/`](lancer-saucisse/) | [/lancer-saucisse/](https://jackoin73.github.io/conchons-pirates/lancer-saucisse/) | sport en un doigt : tapoter pour courir, viser, lancer une saucisse le plus loin possible |

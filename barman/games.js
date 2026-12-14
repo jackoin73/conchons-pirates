@@ -92,6 +92,8 @@ const PIG_GAMES = [
     url: { web: "https://jackoin73.github.io/conchons-pirates/bulles/", crazy: "", poki: "" } },
   { id: "descente", icon: "🍺", name: { fr: "Concours de Descente", en: "Chug Contest" }, desc: { fr: "Tournoi : bois ta chope plus vite sans roter", en: "Tournament: chug faster without burping" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/descente/", crazy: "", poki: "" } },
+  { id: "curling", icon: "🥌", name: { fr: "Curling Fromage", en: "Cheese Curling" }, desc: { fr: "Lance ta meule dans la cible et balaie comme un fou", en: "Slide your cheese wheel to the target and sweep like crazy" },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/curling/", crazy: "", poki: "" } },
   { id: "porcherie", icon: "🏚️", name: { fr: "Défense de la Porcherie", en: "Pigsty Defense" }, desc: { fr: "Place des tours, protège les cochons des loups", en: "Build towers, protect the pigs from wolves" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/porcherie/", crazy: "", poki: "" } },
   { id: "golf", icon: "⛳", name: { fr: "Golf à la Ferme", en: "Farm Golf" }, desc: { fr: "Mini-golf en 9 trous, gare à la mare à boue", en: "9-hole mini golf, mind the mud pond" },
