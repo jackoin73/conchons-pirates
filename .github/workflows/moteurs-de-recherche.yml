@@ -1,0 +1,26 @@
+# Prévient Bing, DuckDuckGo, Yandex… (protocole gratuit IndexNow, sans compte) quand la liste des pages change.
+# Google n'utilise pas IndexNow : il lit sitemap.xml via la Search Console.
+# La clé n'est pas un secret : c'est le fichier <clé>.txt publié à la racine du site.
+name: Moteurs de recherche
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attendre la mise en ligne puis envoyer les adresses
+        env:
+          SITE: https://jackoin73.github.io/conchons-pirates
+          KEY: b83ed6b0b7940db4528956245bc2bd74
+        run: |
+          for i in $(seq 1 20); do curl -fs "$SITE/$KEY.txt" >/dev/null && break; sleep 15; done
+          curl -fs "$SITE/$KEY.txt" >/dev/null
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s --arg k "$KEY" --arg s "$SITE" \
+            '{host: "jackoin73.github.io", key: $k, keyLocation: ($s + "/" + $k + ".txt"), urlList: .}' > corps.json
+          curl -sS --fail-with-body -w '\nHTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @corps.json

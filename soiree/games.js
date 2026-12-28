@@ -9,7 +9,7 @@ const PIG_GAMES = [
   { id: "canon", icon: "💥", name: { fr: "Cochon Canon", en: "Pig Cannon" }, desc: { fr: "Tire le cochon le plus loin possible", en: "Launch the pig as far as you can" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/canon/", crazy: "", poki: "" } },
   { id: "runner", icon: "🍾", name: { fr: "Cochon Rhum Runner", en: "Rum Pig Runner" }, desc: { fr: "60 secondes de course complètement bourrée", en: "60 seconds of tipsy running" },
-    url: { web: "https://jackoin73.github.io/conchons-pirates/rhum-runner/", crazy: "", poki: "" } },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/rhum-runner/", crazy: "", poki: "" }, adulte: true },
   { id: "royale", icon: "👑", name: { fr: "Cochon Royale", en: "Pig Royale" }, desc: { fr: "Bataille royale en ligne à 16 navires", en: "16-ship online battle royale" },
     url: { web: "https://cochon-royale.onrender.com/", crazy: "", poki: "" } },
   { id: "fourchette", icon: "🍴", name: { fr: "Fourchette Folle", en: "Crazy Fork" }, desc: { fr: "Plante tes fourchettes dans le saucisson qui tourne", en: "Stick forks in the spinning sausage" },
@@ -25,7 +25,7 @@ const PIG_GAMES = [
   { id: "ninja", icon: "🐔", name: { fr: "Ninja Poulet", en: "Ninja Chicken" }, desc: { fr: "Saute de mur en mur, fuis la horde de renards", en: "Wall-jump up the tower, flee the fox horde" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/ninja-poulet/", crazy: "", poki: "" } },
   { id: "soiree", icon: "🥴", name: { fr: "Retour de Soirée", en: "Drunk Way Home" }, desc: { fr: "Rentre chez toi bourré sans tomber", en: "Stagger home without falling" },
-    url: { web: "https://jackoin73.github.io/conchons-pirates/soiree/", crazy: "", poki: "" } },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/soiree/", crazy: "", poki: "" }, adulte: true },
   { id: "mamie", icon: "🦽", name: { fr: "Mamie Turbo", en: "Turbo Granny" }, desc: { fr: "Une mamie en fauteuil à réaction esquive tout", en: "A rocket wheelchair granny dodges everything" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/mamie/", crazy: "", poki: "" } },
   { id: "abysses", icon: "🐙", name: { fr: "Fusion des Abysses", en: "Abyss Merge" }, desc: { fr: "Fusionne les cochons des mers jusqu’au Kraken", en: "Merge sea pigs all the way to the Kraken" },
@@ -63,7 +63,7 @@ const PIG_GAMES = [
   { id: "demenageur", icon: "📦", name: { fr: "Cochon Déménageur", en: "Piggy Movers" }, desc: { fr: "Sokoban express : pousse les caisses sur la boue", en: "Speed sokoban: push crates onto the mud" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/demenageur/", crazy: "", poki: "" } },
   { id: "barman", icon: "🍺", name: { fr: "Barman Express", en: "Bartender Rush" }, desc: { fr: "Sers bières et cocktails pile au bon niveau", en: "Pour beers and cocktails to the perfect line" },
-    url: { web: "https://jackoin73.github.io/conchons-pirates/barman/", crazy: "", poki: "" } },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/barman/", crazy: "", poki: "" }, adulte: true },
   { id: "rebonds", icon: "🎱", name: { fr: "Cochons Rebonds", en: "Bouncy Pigs" }, desc: { fr: "Vise et casse les blocs avec une rafale de cochons", en: "Aim and smash blocks with a pig barrage" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/rebonds/", crazy: "", poki: "" } },
   { id: "boue", icon: "🟫", name: { fr: "Boue.io", en: "Mud.io" }, desc: { fr: "Trace des boucles et vole le territoire des autres cochons", en: "Draw loops and steal the other pigs’ land" },
@@ -91,11 +91,11 @@ const PIG_GAMES = [
   { id: "gateau", icon: "🎂", name: { fr: "Pas Touche au Gâteau", en: "Hands Off the Cake" }, desc: { fr: "Tape les mains qui volent le gâteau, pas celle de mamie", en: "Slap the cake thieves, never Grandma" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/gateau/", crazy: "", poki: "" } },
   { id: "apero", icon: "🍻", name: { fr: "Apéro Cochon", en: "Pig Party" }, desc: { fr: "Jeu d’apéro à plusieurs sur un téléphone", en: "Party drinking game on one phone" },
-    url: { web: "https://jackoin73.github.io/conchons-pirates/apero/", crazy: "", poki: "" } },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/apero/", crazy: "", poki: "" }, adulte: true },
   { id: "bulles", icon: "🫧", name: { fr: "Bulles à Cochons", en: "Piggy Bubbles" }, desc: { fr: "Groupe 3 bulles pareilles pour les éclater", en: "Match 3 bubbles to pop them" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/bulles/", crazy: "", poki: "" } },
   { id: "descente", icon: "🍺", name: { fr: "Concours de Descente", en: "Chug Contest" }, desc: { fr: "Tournoi : bois ta chope plus vite sans roter", en: "Tournament: chug faster without burping" },
-    url: { web: "https://jackoin73.github.io/conchons-pirates/descente/", crazy: "", poki: "" } },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/descente/", crazy: "", poki: "" }, adulte: true },
   { id: "curling", icon: "🥌", name: { fr: "Curling Fromage", en: "Cheese Curling" }, desc: { fr: "Lance ta meule dans la cible et balaie comme un fou", en: "Slide your cheese wheel to the target and sweep like crazy" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/curling/", crazy: "", poki: "" } },
   { id: "porcherie", icon: "🏚️", name: { fr: "Défense de la Porcherie", en: "Pigsty Defense" }, desc: { fr: "Place des tours, protège les cochons des loups", en: "Build towers, protect the pigs from wolves" },
@@ -105,20 +105,22 @@ const PIG_GAMES = [
   { id: "lancer-saucisse", icon: "🌭", name: { fr: "Lancer de Saucisse", en: "Sausage Throw" }, desc: { fr: "Le javelot, mais avec une saucisse", en: "Javelin, but with a sausage" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/lancer-saucisse/", crazy: "", poki: "" } },
   { id: "pong", icon: "🏓", name: { fr: "Pong des Cochons", en: "Pig Pong" }, desc: { fr: "Lance la balle dans les gobelets d’un coup de doigt", en: "Flick the ball into the cups" },
-    url: { web: "https://jackoin73.github.io/conchons-pirates/pong/", crazy: "", poki: "" } },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/pong/", crazy: "", poki: "" }, adulte: true },
   { id: "sumo", icon: "🍙", name: { fr: "Sumo Cochon", en: "Sumo Pig" }, desc: { fr: "Pousse tous les animaux hors du cercle", en: "Push every animal out of the ring" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/sumo/", crazy: "", poki: "" } },
   { id: "tranche", icon: "🔪", name: { fr: "Tranche Charcutier", en: "Butcher Slice" }, desc: { fr: "Tranche tout ce qui vole, sauf les porcelets", en: "Slice everything that flies, except piglets" },
     url: { web: "https://jackoin73.github.io/conchons-pirates/tranche/", crazy: "", poki: "" } },
   { id: "trip", icon: "🍄", name: { fr: "Trip de Cochon", en: "Pig Trip" }, desc: { fr: "Plane dans un tunnel psychédélique sans bad trip", en: "Float through a psychedelic tunnel, avoid the bad trip" },
-    url: { web: "https://jackoin73.github.io/conchons-pirates/trip/", crazy: "", poki: "" } },
+    url: { web: "https://jackoin73.github.io/conchons-pirates/trip/", crazy: "", poki: "" }, adulte: true },
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
-  return PIG_GAMES.filter(g => g.id !== self && g.url[k]).map(g => ({ icon: g.icon, name: g.name[lang], desc: g.desc[lang], url: g.url[k] }));
+  const adulte = (PIG_GAMES.find(g => g.id === self) || {}).adulte;   // les jeux adultes ne sont proposés que depuis un autre jeu adulte
+  return PIG_GAMES.filter(g => g.id !== self && g.url[k] && (adulte || !g.adulte)).map(g => ({ icon: g.icon, name: g.name[lang], desc: g.desc[lang], url: g.url[k] }));
 }
 // Remplit un conteneur avec les liens ; renvoie false s'il n'y a rien à montrer
 function renderPigGames(el, self, kind, lang) {
+  renderPigGames.lang = lang;   // langue choisie dans le jeu, reprise par le bouton « Défier un ami »
   const list = pigGamesFor(self, kind, lang); el.innerHTML = '';
   for (const g of list) {
     const a = document.createElement('a'); a.className = 'item gamelink'; a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
@@ -128,3 +130,27 @@ function renderPigGames(el, self, kind, lang) {
   }
   return list.length > 0;
 }
+// Bouton « Défier un ami » sur l'écran de fin, seulement sur le site de Jackoin (jamais sur un portail, ni pour les jeux adultes).
+// Rien n'est envoyé nulle part : le téléphone ouvre son propre menu de partage, ou le lien est copié.
+(function () {
+  const HOST = 'jackoin73.github.io';
+  if (location.hostname !== HOST && location.hostname !== 'localhost') return;
+  const me = PIG_GAMES.find(g => new URL(g.url.web).pathname.split('/').slice(-2)[0] === location.pathname.replace(/index\.html$/, '').split('/').slice(-2)[0] && g.url.web.includes(HOST));
+  if (!me || me.adulte) return;
+  const add = () => {
+    const box = document.getElementById('result'); if (!box || document.getElementById('shareBtn')) return;
+    const fr = () => (renderPigGames.lang || navigator.language || 'fr').toLowerCase().startsWith('fr');
+    const b = document.createElement('button'); b.id = 'shareBtn'; b.className = 'link'; b.style.display = 'block'; b.style.margin = '6px auto 0';
+    const label = () => { b.textContent = fr() ? '📣 Défier un ami' : '📣 Challenge a friend'; };
+    b.addEventListener('click', async e => {
+      e.stopPropagation();
+      const el = box.querySelector('.bigdist'), sc = el ? el.textContent.trim() : '', l = fr() ? 'fr' : 'en', n = me.name[l];
+      const text = l === 'fr' ? `${me.icon} ${sc ? `J'ai fait ${sc} à ${n}` : `Je joue à ${n}`}. Tu fais mieux ?` : `${me.icon} ${sc ? `I got ${sc} in ${n}` : `I'm playing ${n}`}. Can you beat me?`;
+      if (navigator.share) { try { await navigator.share({ title: n, text, url: me.url.web }); return; } catch (err) { if (err.name === 'AbortError') return; } }
+      try { await navigator.clipboard.writeText(text + ' ' + me.url.web); b.textContent = l === 'fr' ? '✅ Lien copié' : '✅ Link copied'; setTimeout(label, 1800); } catch (err) {}
+    });
+    label(); box.append(b);
+    new MutationObserver(label).observe(box, { attributes: true, attributeFilter: ['class'] });
+  };
+  if (document.readyState === 'complete') add(); else addEventListener('load', add);
+})();

@@ -14,7 +14,7 @@ for P in crazygames poki gd itch; do
     poki) TAG='<script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>' ;;
     *) TAG='' ;;
   esac
-  sed "s#<!--SDK-->#$TAG#" index.html > "$T/index.html"
+  sed -e "/<!--WEB-->/d" -e "s#<!--SDK-->#$TAG#" index.html > "$T/index.html"
   rm -f "$OUT/$NAME-$P.zip"; (cd "$T" && zip -q -9 -r - index.html $FILES) > "$OUT/$NAME-$P.zip"
   rm -rf "$T"; echo "OK : $OUT/$NAME-$P.zip"
 done

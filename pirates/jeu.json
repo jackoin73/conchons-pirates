@@ -11,5 +11,6 @@
   },
   "genre": "bataille navale arcade, cochons volants, rhum, mode GAB",
   "ordre": 10,
-  "build": "plateformes"
+  "build": "plateformes",
+  "pub": false
 }
