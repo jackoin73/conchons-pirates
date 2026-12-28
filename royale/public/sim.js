@@ -128,7 +128,7 @@
     join(conn, name) {
       const id = this.nextId++;
       conn.name = cleanName(name) || 'Pirate ' + id;
-      conn.bonus = 0;
+      conn.bonus = conn.bonus || 0; // bonus de pub gardé jusqu'à la manche où l'on joue vraiment
       this.conns.set(id, conn);
       let canPlay = this.phase === 'lobby' || (this.phase === 'play' && this.elapsed < C.JOIN_WINDOW);
       if (canPlay) {
@@ -138,7 +138,7 @@
           if (bot) this.ships.delete(bot.id); else if (this.ships.size >= C.MAX_SHIPS) canPlay = false;
         }
       }
-      if (canPlay) this.ships.set(id, this.makeShip(id, conn.name, false, 0));
+      if (canPlay) { this.ships.set(id, this.makeShip(id, conn.name, false, conn.bonus)); conn.bonus = 0; }
       this.rosterDirty = true;
       this.sendInit(id);
       return id;

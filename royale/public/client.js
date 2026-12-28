@@ -86,11 +86,22 @@ function connect(opts) {
 function startOffline(name, code) {
   disconnect();
   G.offline = true;
-  const room = new Royale.Room(code ? { code } : {});
+  let room = new Royale.Room(code ? { code } : {});
   let id = 0;
-  const loop = setInterval(() => room.tick(), 1000 / Royale.C.TICK);
+  // la partie contre les bots se fige quand on quitte l'onglet ou l'iframe
+  const loop = setInterval(() => { if (!G.away) room.tick(); }, 1000 / Royale.C.TICK);
+  const offlineNext = () => { room.leave(id); if (!code) room = new Royale.Room({}); id = room.join(conn, name); };
   net = {
-    send(m) { if (m.t === 'next') { room.leave(id); id = room.join(conn, name); } else room.input(id, m); },
+    send(m) {
+      if (m.t !== 'next') return room.input(id, m);
+      // rejouer = une nouvelle manche (dans la même salle, on aurait dû attendre la fin de la manche en cours).
+      // Le serveur (Render) peut mettre ~1 min à se réveiller : on le resonde, et s'il répond on repasse en ligne.
+      if (code || !window.ROYALE_SERVER) return offlineNext();
+      let done = false;
+      const fin = online => { if (done) return; done = true; clearTimeout(tm); try { w.close(); } catch (e) {} online ? connect({}) : offlineNext(); };
+      let w; try { w = new WebSocket(window.ROYALE_SERVER); w.onopen = () => fin(true); w.onerror = () => fin(false); } catch (e) { return offlineNext(); }
+      const tm = setTimeout(() => fin(false), 1500);
+    },
     close() { clearInterval(loop); },
   };
   const conn = { send: s => onMsg(s) };
@@ -139,6 +150,7 @@ const input = { x: 0, y: 0, f: 0, d: 0 };
 const keys = {};
 let mouse = null, touchStick = null, lastSent = '';
 addEventListener('keydown', e => {
+  if (Portal.busy) { e.preventDefault(); return; } // rien ne part pendant une pub
   keys[e.code] = 1;
   if (G.inGame && /^Digit[1-5]$/.test(e.code)) upgrade(Royale.UP_KEYS[+e.code.slice(5) - 1]);
   if (e.code === 'Space' && G.inGame) e.preventDefault();
@@ -637,3 +649,14 @@ function drawMini(ships, me) {
 }
 
 requestAnimationFrame(frame);
+
+// Onglet caché ou iframe du portail qui perd le focus : son coupé ; contre les bots, la partie se fige
+G.away = false;
+function away(on) {
+  if (on === G.away) return; G.away = on;
+  for (const k in keys) keys[k] = 0;
+  try { if (Sound.ac) on ? Sound.ac.suspend() : (!Sound.muted && !Portal.busy && Sound.ac.resume()); } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => away(document.hidden));
+addEventListener('blur', () => away(true)); addEventListener('focus', () => away(false));
+addEventListener('pagehide', () => away(true));
