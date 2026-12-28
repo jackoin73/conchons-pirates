@@ -2562,7 +2562,11 @@ function drawPreview(cv, tab, id) {
 }
 $('resumeBtn').onclick = () => setPause(false);
 $('quitBtn').onclick = () => { game.state = 'play'; gameOver(); };
-document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); });
+// Onglet caché ou iframe du portail qui perd le focus : pause et tout le son coupé (règle des portails)
+function awayOn() { setPause(true); if (Sound.ac && Sound.ac.state === 'running') { Sound.ac.suspend(); Sound.away = true; } }
+function awayOff() { if (document.hidden) return; if (Sound.away && Sound.ac && !Ads.busy) Sound.ac.resume(); Sound.away = false; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) awayOn(); else awayOff(); });
+addEventListener('blur', awayOn); addEventListener('focus', awayOff);
 
 // ---------- Boucle ----------
 let last = performance.now();
@@ -2580,7 +2584,8 @@ function frame(now) {
   render();
   // prévient le portail quand on joue / quand on ne joue plus
   const playing = game.state === 'play';
-  if (playing !== wasPlaying) { wasPlaying = playing; playing ? Ads.gameplayStart() : Ads.gameplayStop(); }
+  // (on attend que le SDK soit prêt : sinon le gameplayStart de la toute première partie était perdu)
+  if (Ads.ready && playing !== wasPlaying) { wasPlaying = playing; playing ? Ads.gameplayStart() : Ads.gameplayStop(); }
   requestAnimationFrame(frame);
 }
 let wasPlaying = false;
