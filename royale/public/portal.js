@@ -4,6 +4,8 @@
 // Sinon : version web, sans aucun SDK ni pub.
 const PLATFORM = window.CP_PLATFORM || (/crazygames/i.test(location.hostname + ' ' + document.referrer) ? 'crazygames' : 'web');
 const PORTAL = PLATFORM !== 'web';
+// portails à pub (PEGI 12) : ni sang ni alcool, et aucun bouton pour les remettre
+const STRICT = ['crazygames', 'poki', 'gd'].includes(PLATFORM);
 
 const Portal = {
   kind: 'none', sdk: null, ready: false, busy: false, gdReward: false, lastMid: 0,
@@ -78,5 +80,5 @@ const Portal = {
     this.request('midgame', next, next);
   },
 };
-if (window.CrazyGames || window.PokiSDK || window.gdsdk) Portal.init();
-else window.addEventListener('load', () => Portal.init());
+// au chargement complet : client.js doit déjà être là, sinon le pseudo et le lien d'invitation se perdent
+window.addEventListener('load', () => Portal.init());
