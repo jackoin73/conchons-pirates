@@ -586,7 +586,7 @@ function openLevel() {
 }
 function renderLevel() {
   const T = t(), L = $('#cards'); L.innerHTML = '';
-  $('#lvTitle').textContent = T.lvTitle(G.P.lvl - G.pending + 1);
+  $('#lvTitle').textContent = T.lvTitle(Math.max(1, G.P.lvl - G.pending + 1));
   for (const o of curOpts) {
     const d = document.createElement('div'); d.className = 'item card';
     let ic, name, desc, tag = '';
@@ -603,6 +603,7 @@ function renderLevel() {
   $('#rerollAd').textContent = T.rerollAd; $('#rerollAd').classList.toggle('hide', G.adReroll);
 }
 function choose(o) {
+  if (Portal.busy) return;
   const P = G.P;
   if (o.k === 'w') { P.weap[o.id] = o.lv; if (o.lv === 5) { banner(t().evoT + ' !', t().Wn[o.id][0]); G.shake = 8; } }
   else if (o.k === 'p') { P.pass[o.id] = o.lv; if (o.id === 'potager') { P.max += 25; P.hp = Math.min(P.max, P.hp + 40); } }
@@ -817,7 +818,7 @@ function texts() {
   $('#pTitle').textContent = T.pause; $('#pResume').textContent = T.resume; $('#pQuit').textContent = T.quit;
   $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
   $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'gnomes', Portal.kind, LANG));
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); if (g) $('#giftBtn').textContent = T.gift(giftAmt()); // dataset.g : bouton « doubler le cadeau » à garder
   const can = UPS.some(([k]) => save.lv[k] < maxLv(k) && save.coins >= cost(k, save.lv[k]));
   for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
 }
@@ -941,7 +942,7 @@ $('#vAd').onclick = () => {
     } else { $('#vAd').disabled = false; toast(t().noad); }
   });
 };
-$('#vNo').onclick = () => { if (G.state === 'revive') { G.state = 'run'; G.revived = true; finish(false); } };
+$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') { G.state = 'run'; G.revived = true; finish(false); } };
 $('#x2Btn').onclick = () => {
   const b = $('#x2Btn'); b.disabled = true;
   Portal.rewarded(ok => {

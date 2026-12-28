@@ -477,7 +477,7 @@ function clientCard(el, title, state) {
   const [ic, name, quote] = T.C[o.c];
   const f = document.createElement('span'); f.className = 'face'; f.textContent = ic;
   const d = document.createElement('div');
-  const b = document.createElement('b'); b.textContent = title + ' : ' + name;
+  const b = document.createElement('b'); b.textContent = title + (LANG === 'fr' ? ' : ' : ': ') + name;
   const q = document.createElement('q'); q.textContent = quote;
   const g = document.createElement('div'); g.textContent = T.goal[o.k](o.n);
   const r = document.createElement('small'); r.textContent = T.reward(o.r);
@@ -486,10 +486,11 @@ function clientCard(el, title, state) {
 
 function texts() {
   const T = t(); document.documentElement.lang = LANG;
+  document.title = LANG === 'fr' ? 'Tour de Burgers' : 'Burger Tower'; $('#menu h1').innerHTML = LANG === 'fr' ? 'Tour de<span>Burgers</span>' : 'Burger<span>Tower</span>';
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#hatBtn').textContent = T.hats;
   $('#mStats').textContent = T.stats(save.best, save.runs); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + ' : ' + save.best;
+  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + (LANG === 'fr' ? ' : ' : ': ') + save.best;
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
   $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
   $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'burgers', Portal.kind, LANG));
@@ -614,7 +615,7 @@ $('#vAd').onclick = () => {
     else { $('#vAd').disabled = false; toast(t().noad); }
   });
 };
-$('#vNo').onclick = () => { if (G.state === 'revive') finish(); };
+$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') finish(); };
 $('#x2Btn').onclick = () => {
   const b = $('#x2Btn'); b.disabled = true;
   Portal.rewarded(ok => {

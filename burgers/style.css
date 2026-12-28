@@ -68,3 +68,6 @@ h2{font-family:'Lilita One',cursive;font-weight:400;font-size:32px;color:#ff6b9a
 @media (max-height:520px){.panel{padding:10px 14px;gap:6px}h1{font-size:38px}.bigdist{font-size:40px}.big{min-height:52px;font-size:24px}}
 .gamelink{text-decoration:none;color:inherit}
 .gamelink:active{transform:translateY(2px)}
+/* Téléphone à l'horizontale : les panneaux rapetissent pour que tous les boutons tiennent sans défiler */
+@media (max-height:430px) and (orientation:landscape){.panel{zoom:.74;max-height:calc(96vh / .74)}}
+@media (max-height:430px) and (orientation:landscape){.panel{zoom:.64;max-height:calc(96vh / .64)}}

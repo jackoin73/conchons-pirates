@@ -502,6 +502,7 @@ function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); retu
 
 function texts() {
   const T = t(); document.documentElement.lang = LANG;
+  document.title = LANG === 'fr' ? 'Ninja Poulet' : 'Ninja Chicken'; $('#menu h1').innerHTML = LANG === 'fr' ? 'Ninja<span>Poulet</span>' : 'Ninja<span>Chicken</span>';
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#hatBtn').textContent = T.hats;
   $('#mStats').textContent = T.stats(save.best, save.runs); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
@@ -509,7 +510,7 @@ function texts() {
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
   $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
   $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'ninja', Portal.kind, LANG));
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); if (g) $('#giftBtn').textContent = T.gift(giftAmt()); // dataset.g : bouton « doubler le cadeau » à garder
   const can = UPS.some(([k]) => save.lv[k] < maxLv(k) && save.coins >= cost(k, save.lv[k]));
   for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
 }
@@ -633,7 +634,7 @@ $('#vAd').onclick = () => {
     else { $('#vAd').disabled = false; toast(t().noad); }
   });
 };
-$('#vNo').onclick = () => { if (G.state === 'revive') finish(); };
+$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') finish(); };
 $('#x2Btn').onclick = () => {
   const b = $('#x2Btn'); b.disabled = true;
   Portal.rewarded(ok => {
@@ -649,7 +650,7 @@ $('#giftBtn').onclick = function claim() {
   }
   if (!b.dataset.g) return;
   b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok) { save.coins += +b.dataset.g; b.dataset.g = ''; store(); toast('+' + giftAmt() + ' 🌾'); } else toast(t().noad); texts(); });
+  Portal.rewarded(ok => { b.disabled = false; if (ok) { const n = +b.dataset.g; save.coins += n; b.dataset.g = ''; store(); toast('+' + n + ' 🌾'); } else toast(t().noad); texts(); });
 };
 
 (async () => {

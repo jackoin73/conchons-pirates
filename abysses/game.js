@@ -647,7 +647,7 @@ $('#vAd').onclick = () => {
     else { $('#vAd').disabled = false; toast(t().noad); }
   });
 };
-$('#vNo').onclick = () => { if (G.state === 'revive') { G.state = 'play'; finish(); } };
+$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') { G.state = 'play'; finish(); } };
 $('#x2Btn').onclick = () => {
   const b = $('#x2Btn'); b.disabled = true;
   Portal.rewarded(ok => {

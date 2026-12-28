@@ -460,7 +460,7 @@ $('#vAd').onclick = () => {
   });
 };
 $('#vAd').addEventListener('click', () => $('#banner').classList.add('hide'));
-$('#vNo').onclick = () => { if (G.state === 'revive') { G.state = 'run'; finish(); } };
+$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') { G.state = 'run'; finish(); } };
 $('#x2Btn').onclick = () => {
   const b = $('#x2Btn'); b.disabled = true;
   Portal.rewarded(ok => {
