@@ -20,6 +20,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('cr_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('cr_' + k, JSON.stringify(v)); } catch (e) {} },
 };
+// anciennes versions : pseudo et nombre de parties étaient gardés sur l'appareil, on les efface
+for (const k of ['cr_name', 'cr_games']) try { localStorage.removeItem(k); } catch (e) {}
 let wild = store.get('wild', !PORTAL);   // gore : activé hors portail, désactivé sur les portails (tout public)
 
 // ---------- sons (synthétisés, pas de fichiers) ----------
@@ -65,7 +67,6 @@ function connect(opts) {
   disconnect();
   G.snaps = []; G.proj.clear(); G.loot.clear(); G.fx = []; G.dead = null; G.me = null;
   const name = ($('name').value || '').trim();
-  store.set('name', name);
   const hello = { t: 'hello', name, room: opts.code || null };
   if (opts.offline || !window.ROYALE_SERVER) return startOffline(name, opts.code);
   setNet(T('connecting'));
@@ -323,7 +324,6 @@ function showOver(m) {
   if (m.win) { Sound.level(); Portal.happy(); }
   const best = store.get('best', 99);
   if (m.rank < best) store.set('best', m.rank);
-  store.set('games', store.get('games', 0) + 1);
 }
 $('again').onclick = () => {
   $('over').classList.add('hidden');
@@ -361,7 +361,6 @@ $('sound').onclick = () => { Sound.on = !Sound.on; store.set('sound', Sound.on);
 $('wild').onclick = () => { wild = !wild; store.set('wild', wild); refreshToggles(); };
 refreshToggles();
 applyLang();
-$('name').value = store.get('name', '');
 
 async function refreshOnline() {
   const u = window.ROYALE_SERVER;

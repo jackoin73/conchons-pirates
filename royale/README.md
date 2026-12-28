@@ -20,6 +20,16 @@ Bataille royale multijoueur en ligne, dans l'univers de Cochons Pirates : jusqu'
 
 `public/portal.js` gère CrazyGames, Poki et GameDistribution : pub entre deux parties au « Rejouer » (au plus une toutes les 2 minutes), pub récompensée « +1 amélioration gratuite » à la manche suivante, pseudo du compte CrazyGames, liens d'invitation et statut de salle pour « jouer avec ses amis » sur CrazyGames.
 
+## Données des joueurs
+
+Le but est d'en garder le moins possible. Il n'y a ni compte, ni base de données, ni fichier écrit par le serveur, ni mesure d'audience.
+
+- **Pseudo** : envoyé au serveur de jeu, qui le transmet aux autres joueurs de la salle. Il reste uniquement en mémoire vive, jusqu'à ce que le joueur se déconnecte, et n'est pas enregistré sur l'appareil : il faut le retaper à chaque visite.
+- **Adresse IP** : le serveur en calcule une empreinte (HMAC-SHA256 tronqué, avec un sel tiré au hasard à chaque démarrage) pour limiter le nombre de connexions par adresse. Seule l'empreinte sert de clé, en mémoire, et elle est effacée à la dernière déconnexion. Le code n'écrit aucune adresse dans un journal ; la connexion réseau elle-même passe forcément par l'adresse IP.
+- **Sur l'appareil** (`localStorage`) : son, gore, langue et meilleure place. Ces réglages ne sont pas envoyés au serveur.
+- **Version web** : aucun script extérieur. Les zips CrazyGames, Poki et GameDistribution chargent le SDK du portail, qui applique ses propres règles ; sur CrazyGames, le pseudo du compte peut préremplir le champ.
+- **Hébergeur** : Render, Fly.io ou un autre peut garder ses propres journaux techniques (dont les adresses IP). Ce code ne les contrôle pas.
+
 ## Structure
 
 | Fichier | Rôle |

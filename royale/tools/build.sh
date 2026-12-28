@@ -2,7 +2,8 @@
 # Construit le zip de Cochon Royale pour un portail.
 #   SERVER=wss://cochon-royale.onrender.com/ws sh tools/build.sh crazygames|poki|gd|itch [dossier]
 #   gd : GD_GAME_ID=abc123 en plus
-# Sans SERVER, le jeu du zip tourne en hors ligne contre des bots.
+# Sans SERVER, le zip garde l'adresse SERVER_URL de public/config.js.
+# La balise du SDK prend la place de <!--SDK--> dans index.html (la version web n'a aucun SDK).
 set -e
 cd "$(dirname "$0")/.."
 P=${1:?plateforme : crazygames, poki, gd ou itch}
@@ -17,15 +18,16 @@ case "$P" in
   itch) TAG="<script>window.CP_PLATFORM='itch'</script>" ;;
   *) echo "plateforme inconnue : $P"; exit 1 ;;
 esac
-python3 - "$TMP" "$CG" "$TAG" "${SERVER:-}" <<'PY'
-import sys
-tmp, cg, tag, server = sys.argv[1:]
+python3 - "$TMP" "$TAG" "${SERVER:-}" <<'PY'
+import re, sys
+tmp, tag, server = sys.argv[1:]
 s = open('public/index.html').read()
-assert cg in s
-open(tmp + '/index.html', 'w').write(s.replace(cg, tag))
+assert s.count('<!--SDK-->') == 1
+open(tmp + '/index.html', 'w').write(s.replace('<!--SDK-->', tag))
 c = open('public/config.js').read()
 if server:
-    c = c.replace("const SERVER_URL = '';", "const SERVER_URL = %r;" % server)
+    c, n = re.subn(r"const SERVER_URL = '[^']*';", lambda m: "const SERVER_URL = %r;" % server, c)
+    assert n == 1
 open(tmp + '/config.js', 'w').write(c)
 PY
 mkdir -p "$OUT"

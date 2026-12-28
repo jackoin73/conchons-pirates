@@ -2497,7 +2497,7 @@ $('title').addEventListener('pointerup', e => {
   const now = Date.now();
   titleTaps = now - titleT < 1000 ? titleTaps + 1 : 1; titleT = now;
   if (titleTaps >= 3 && titleTaps < 5) { $('title').classList.remove('wiggle'); void $('title').offsetWidth; $('title').classList.add('wiggle'); }
-  if (titleTaps >= 5) { $('cheatBox').classList.remove('hidden'); setTimeout(() => $('cheatInput').focus(), 50); titleTaps = 0; Sound.init(); Sound.oink(1); }
+  if (titleTaps >= 5 && !STRICT) { $('cheatBox').classList.remove('hidden'); setTimeout(() => $('cheatInput').focus(), 50); titleTaps = 0; Sound.init(); Sound.oink(1); }
 });
 $('cheatOk').onclick = () => { if (tryCheat($('cheatInput').value)) { $('cheatInput').value = ''; $('cheatBox').classList.add('hidden'); } };
 $('cheatInput').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('cheatOk').click(); });

@@ -2,7 +2,7 @@
 // Génère tout ce qui dépend de la liste des jeux, à partir des fichiers <dossier>/jeu.json :
 //   - commun/games.js (liste PIG_GAMES : page d'accueil + menu « Autres jeux de cochons »)
 //   - le tableau des jeux du README (entre les balises JEUX:DEBUT / JEUX:FIN)
-//   - les copies de commun/*.js dans chaque jeu (comme outils/synchro.sh)
+//   - les copies de commun/*.js et de commun/fonts/ dans chaque jeu (comme outils/synchro.sh)
 // Lancé automatiquement par GitHub (.github/workflows/liste-jeux.yml) à chaque fusion sur main.
 // Une PR de jeu ne doit donc toucher QUE son dossier : jamais commun/games.js, le README racine ni outils/.
 //   node outils/genere.js
@@ -55,5 +55,16 @@ if (R.includes(A) && R.includes(B)) {
 for (const f of fs.readdirSync(path.join(ROOT, 'commun')).filter(f => f.endsWith('.js'))) {
   const src = rd('commun/' + f);
   for (const d of fs.readdirSync(ROOT)) for (const t of [`${d}/${f}`, `${d}/public/${f}`]) if (d !== 'commun' && fs.existsSync(path.join(ROOT, t))) wr(t, src);
+}
+
+// 5. Polices : commun/fonts/ dans chaque jeu qui les utilise (jamais Google Fonts, qui reçoit l'IP des joueurs),
+//    et le même tools/build.sh pour tous les jeux du moteur cochon-arcade.js (pour que les polices soient dans les zips)
+const uses = d => fs.readdirSync(path.join(ROOT, d)).some(f => /\.(css|js|html)$/.test(f) && rd(`${d}/${f}`).includes('fonts/lilita-one.woff2'));
+for (const { dossier: d } of games) {
+  if (uses(d)) for (const f of fs.readdirSync(path.join(ROOT, 'commun/fonts'))) {
+    const s = path.join(ROOT, 'commun/fonts', f), t = path.join(ROOT, d, 'fonts', f);
+    if (!fs.existsSync(t) || !fs.readFileSync(s).equals(fs.readFileSync(t))) { fs.mkdirSync(path.dirname(t), { recursive: true }); fs.copyFileSync(s, t); console.log(`mis à jour : ${d}/fonts/${f}`); }
+  }
+  if (fs.existsSync(path.join(ROOT, d, 'cochon-arcade.js')) && fs.existsSync(path.join(ROOT, d, 'tools/build.sh'))) wr(`${d}/tools/build.sh`, rd('outils/modele-arcade/tools/build.sh'));
 }
 console.log(`OK : ${games.length} jeux`);

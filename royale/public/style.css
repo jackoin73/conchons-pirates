@@ -13,6 +13,7 @@ h1 { font-size: 46px; line-height: .9; color: #ff7aa8; text-shadow: 0 4px 0 #8a2
 h1 span { color: #ffd23f; text-shadow: 0 4px 0 #8a5a00; }
 h2 { font-size: 34px; color: #c0392b; }
 .tag { font-weight: bold; opacity: .8; }
+.privacy { font-size: 11px; line-height: 1.25; opacity: .7; margin-top: -4px; }
 .big { font-size: 24px; padding: 14px; background: #e74c3c; border-bottom-color: #8e2a1f; }
 .row { display: flex; gap: 8px; }
 .row > * { flex: 1; }
@@ -54,5 +55,5 @@ h2 { font-size: 34px; color: #c0392b; }
 #stick { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); display: none; transform: translate(-50%, -50%); }
 #stick div { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: rgba(255,255,255,.55); }
 body.desk #fireBtn, body.desk #dashBtn { display: none; }
-@media (max-height: 500px) { #ups button { width: 50px; font-size: 10px; } #ups button b { font-size: 16px; } #banner { top: 14%; } }
+@media (max-height: 500px) { .card { gap: 6px; } #ups button { width: 50px; font-size: 10px; } #ups button b { font-size: 16px; } #banner { top: 14%; } }
 @media (max-width: 520px) { #bottom { bottom: 136px; } #ups button { width: 50px; } }

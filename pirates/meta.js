@@ -219,6 +219,7 @@ const CHEATS = {
   RAZ: () => { localStorage.removeItem(PROFILE_KEY); setTimeout(() => location.reload(), 600); return 'Profil remis à zéro'; },
 };
 function tryCheat(code) {
+  if (STRICT) return false;
   const c = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
   const fn = CHEATS[c];
   if (!fn) { toast('❌', 'Code inconnu', ''); return false; }
@@ -267,6 +268,8 @@ const ACHIEVEMENTS = [
   { id: 'untouched', ic: '🛡️', name: 'Intouchable', desc: 'Finir une vague sans dégâts', coins: 400 },
 ];
 
+// succès liés aux joints : impossibles à obtenir sur les portails tout public
+if (STRICT) for (const id of ['rasta', 'badtrip', 'cocktail']) ACHIEVEMENTS.splice(ACHIEVEMENTS.findIndex(a => a.id === id), 1);
 for (const a of ACHIEVEMENTS) { a.coins = (a.coins || 0) + (a.gems || 0) * 40; a.gems = 0; }
 
 function unlock(id) {

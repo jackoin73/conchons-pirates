@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap');
+/* Polices dans le dossier fonts/ : aucun appel à Google, donc pas d'adresse IP envoyée (RGPD), et Poki l'exige */
+@font-face{font-family:'Lilita One';font-display:swap;src:url(fonts/lilita-one.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700 900;font-display:swap;src:url(fonts/nunito.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;overflow:hidden;background:#7ec8f0;font-family:Nunito,system-ui,sans-serif;color:#2a1a10;touch-action:none}
 canvas{position:fixed;inset:0;display:block}

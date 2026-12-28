@@ -10,6 +10,7 @@ mkdir -p "$D/tools"
 sed -e "s#__TITRE__#$2#" -e "s#__DESC__#$3#" outils/modele-arcade/index.html > "$D/index.html"
 cp outils/modele-arcade/tools/build.sh "$D/tools/"
 cp commun/cochon-arcade.js commun/games.js "$D/"
+cp -r commun/fonts "$D/"
 cp canon/portal.js "$D/"
 cat > "$D/jeu.json" <<JSON
 {
