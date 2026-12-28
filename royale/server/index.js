@@ -67,7 +67,11 @@ function closeIfEmpty(r) {
 }
 
 // ---------- WebSocket ----------
-const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1024 });
+// Messages compressés : environ 1,5 Ko/s par joueur au lieu de 6, car l'offre gratuite de Render s'arrête à 5 Go par mois.
+const wss = new WebSocketServer({
+  server, path: '/ws', maxPayload: 1024,
+  perMessageDeflate: { threshold: 200, zlibDeflateOptions: { level: 3, memLevel: 6, windowBits: 13 }, clientNoContextTakeover: true },
+});
 // Limite de connexions par adresse IP, sans garder l'adresse : la clé est une empreinte (HMAC tronqué)
 // salée au hasard à chaque démarrage. Rien n'est écrit sur disque ni dans les logs.
 const perIp = new Map();
