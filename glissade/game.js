@@ -13,9 +13,9 @@ const A = Arcade.create({
   colors: { a: '#3fb6ff', b: '#ffe14f', bg: '#1b3a5a' },
   revive: (A) => { G.time = 20; G.dead = null; A.banner('+20 s'); },
   txt: {
-    fr: { sub: 'Le cochon glisse jusqu\'au prochain obstacle. Amène-le dans la boue avant la fin du chrono !', swipe: 'Glisse le doigt pour faire glisser le cochon', lvl: 'Niveau',
+    fr: { sub: 'Le cochon glisse jusqu\'au prochain obstacle. Amène-le dans la boue avant la fin du chrono !', swipe: 'Glisse le doigt ou utilise les flèches', lvl: 'Niveau',
       perfect: 'PARFAIT !', ok: 'Dans la boue !', par: n => `Coups : ${n}`, best: 'Record', splash: 'Plouf ! -3 s', hintNone: 'Plus d\'indices', info: l => `Niveaux réussis : ${l}` },
-    en: { sub: 'The pig slides until it hits something. Get it into the mud before time runs out!', swipe: 'Swipe to slide the pig', lvl: 'Level',
+    en: { sub: 'The pig slides until it hits something. Get it into the mud before time runs out!', swipe: 'Swipe or use the arrow keys', lvl: 'Level',
       perfect: 'PERFECT!', ok: 'Into the mud!', par: n => `Moves: ${n}`, best: 'Best', splash: 'Splash! -3 s', hintNone: 'No hints left', info: l => `Levels cleared: ${l}` },
   },
   ups: [
