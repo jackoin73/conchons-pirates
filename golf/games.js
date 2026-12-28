@@ -115,7 +115,8 @@ const PIG_GAMES = [
 ];
 function pigGamesFor(self, kind, lang) {
   const k = kind === 'crazy' ? 'crazy' : kind === 'poki' ? 'poki' : 'web';
-  return PIG_GAMES.filter(g => g.id !== self && g.url[k]).map(g => ({ icon: g.icon, name: g.name[lang], desc: g.desc[lang], url: g.url[k] }));
+  const adulte = (PIG_GAMES.find(g => g.id === self) || {}).adulte;   // les jeux adultes ne sont proposés que depuis un autre jeu adulte
+  return PIG_GAMES.filter(g => g.id !== self && g.url[k] && (adulte || !g.adulte)).map(g => ({ icon: g.icon, name: g.name[lang], desc: g.desc[lang], url: g.url[k] }));
 }
 // Remplit un conteneur avec les liens ; renvoie false s'il n'y a rien à montrer
 function renderPigGames(el, self, kind, lang) {
