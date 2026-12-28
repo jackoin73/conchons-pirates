@@ -16,3 +16,4 @@ h1 span{color:#e8503a;font-size:1.05em}
 .client.ko{opacity:.8}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){.client .face{animation:none}}
+#pauseOv{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#0008;color:#fff;font-family:'Lilita One',cursive;font-size:clamp(24px,6vw,40px);-webkit-text-stroke:1.5px #4a2a14;text-align:center;padding:20px;touch-action:none;user-select:none;-webkit-user-select:none}

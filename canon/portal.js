@@ -15,8 +15,6 @@ const Portal = {
         this.kind = 'poki'; this.sdk = window.PokiSDK;
       }
     } catch (e) { this.kind = 'none'; }
-    // zip de portail mais SDK absent ou en panne : ni fausse pub, ni liens vers le site
-    if (this.kind === 'none' && window.PORTAL_ZIP) this.kind = 'off';
     this.ready = true;
   },
   loaded() {
@@ -61,8 +59,7 @@ const Portal = {
         mute(true);
         const p = type === 'rewarded' ? this.sdk.rewardedBreak() : this.sdk.commercialBreak();
         p.then(r => end(type === 'rewarded' ? !!r : true)).catch(() => end(false));
-      } else if (this.kind === 'off') end(type !== 'rewarded');
-      else if (type === 'rewarded') {
+      } else if (type === 'rewarded') {
         mute(true);
         const ov = document.getElementById('adov');
         ov.classList.remove('hide');
@@ -72,4 +69,54 @@ const Portal = {
   },
   rewarded(cb) { this._ad('rewarded', cb); },
   midgame(next) { this._ad('midgame', () => next()); },
+};
+
+// ---------- Règles des portails, communes à tous les jeux ----------
+// 1. Pendant une pub, le clavier et les touchers ne vont pas au jeu (sinon Entrée relance une partie derrière la pub).
+// 2. Quand l'onglet est caché ou que l'iframe du portail perd le focus, tout le son du jeu se coupe,
+//    et le jeu est prévenu par Portal.onHide (pour se mettre en pause s'il le veut) ; il revient au retour.
+(() => {
+  const block = e => { if (Portal.busy) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); } };
+  for (const ev of ['keydown', 'keyup', 'pointerdown', 'touchstart', 'mousedown']) addEventListener(ev, block, true);
+  // On garde la liste des AudioContext créés par le jeu pour pouvoir les couper tous
+  const ctxs = [];
+  for (const k of ['AudioContext', 'webkitAudioContext']) {
+    const C = window[k]; if (!C || C.__portal) continue;
+    const W = function (...a) { const c = new C(...a); ctxs.push(c); return c; };
+    W.prototype = C.prototype; W.__portal = true; window[k] = W;
+  }
+  let away = false;
+  const hide = () => {
+    if (away) return; away = true;
+    for (const c of ctxs) try { if (c.state === 'running') { c.suspend(); c.__portalOff = true; } } catch (e) {}
+    try { Portal.onHide && Portal.onHide(); } catch (e) {}
+  };
+  const show = () => {
+    if (!away || document.hidden) return; away = false;
+    if (!Portal.busy) for (const c of ctxs) try { if (c.__portalOff) { c.__portalOff = false; c.resume(); } } catch (e) {}
+    try { Portal.onShow && Portal.onShow(); } catch (e) {}
+  };
+  document.addEventListener('visibilitychange', () => document.hidden ? hide() : show());
+  addEventListener('blur', hide); addEventListener('focus', show);
+  addEventListener('pagehide', hide);
+})();
+
+// Voile de pause commun : Portal.pauseOverlay('fr'|'en', reprise) affiche « Pause · touche pour reprendre ».
+// Le toucher ou la touche qui reprend ne va pas au jeu.
+Portal.pauseOverlay = (lang, onResume) => {
+  let v = document.getElementById('portalPause');
+  if (!v) {
+    v = document.createElement('div'); v.id = 'portalPause';
+    v.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#0009;color:#fff;font:bold clamp(22px,6vw,38px) system-ui,sans-serif;text-align:center;padding:20px;text-shadow:0 2px 0 #000;touch-action:none';
+    document.body.appendChild(v);
+  }
+  v.textContent = /^fr/i.test(lang || '') ? '⏸ Pause · touche pour reprendre' : '⏸ Paused · tap to resume';
+  v.style.display = 'flex';
+  const go = e => {
+    if (Portal.busy || document.hidden) return;
+    e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault();
+    removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true);
+    v.style.display = 'none'; onResume && onResume();
+  };
+  addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
 };

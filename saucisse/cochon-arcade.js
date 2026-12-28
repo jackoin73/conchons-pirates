@@ -515,6 +515,7 @@ function create(def) {
   };
   Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && A.state === 'play' && def.autoPause !== false) pause(); });
+  Portal.onHide = () => { if (A.state === 'play' && def.autoPause !== false) pause(); }; // iframe du portail qui perd le focus
 
   (async () => {
     await Portal.init(); load();

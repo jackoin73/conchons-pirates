@@ -30,3 +30,14 @@ h1 span{color:#5ad16a}
 .item.lock{opacity:.55}
 .item .tr{font-size:22px;flex:none}
 #hint{white-space:normal;width:92vw;text-align:center;bottom:auto;top:58%;font-size:clamp(20px,5.5vw,30px)}
+#pauseOv{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#0008;color:#fff;font-family:'Lilita One',cursive;font-size:clamp(24px,6vw,40px);-webkit-text-stroke:1.5px #4a2a14;text-align:center;padding:20px}
+/* Paysage peu haut : écran de fin sur deux colonnes pour que « Rejouer » reste visible sans défiler */
+@media (max-height:520px) and (orientation:landscape){
+  #result{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:16px;row-gap:6px;width:min(96vw,760px);align-items:center}
+  #result>h2,#rPlace,#rRec{grid-column:1}
+  #rRank{grid-column:1;grid-row:span 4}
+  #result .earn,#x2Btn,#result .row,#rNext,#rHome{grid-column:2}
+  #menu{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:16px;row-gap:6px;width:min(96vw,760px);align-items:center}
+  #menu h1,#mSub,#mStats{grid-column:1}
+  #playBtn,#menu .row,#giftBtn,#moreBtn{grid-column:2}
+}

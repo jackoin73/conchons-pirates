@@ -13,6 +13,7 @@ addEventListener('resize', resize); resize();
 // ---------- Textes ----------
 const TXT = {
   fr: {
+    paused: '⏸ Pause · touche pour reprendre',
     sub: '60 secondes. Saute, bois, ne tombe pas à l’eau !', play: 'COURIR !', up: '🔧 Améliorer', hats: '🎩 Chapeaux',
     stats: (b, r) => `Record : ${b} pts · Parties : ${r}`, tap: 'Touche pour sauter (2× = double saut)', best: 'Record',
     upTitle: 'Améliorations', hatTitle: 'Chapeaux', back: 'Retour', go: 'Courir !', max: 'MAX', wear: 'Porter', worn: 'Porté',
@@ -26,6 +27,7 @@ const TXT = {
     Hn: { none: 'Tout nu', bandana: 'Bandana', pirate: 'Tricorne', crown: 'Couronne', viking: 'Casque viking', top: 'Haut-de-forme', chef: 'Toque', gold: 'Cochon en or' },
   },
   en: {
+    paused: '⏸ Paused · tap to resume',
     sub: '60 seconds. Jump, drink, don’t fall in the water!', play: 'RUN!', up: '🔧 Upgrades', hats: '🎩 Hats',
     stats: (b, r) => `Best: ${b} pts · Runs: ${r}`, tap: 'Tap to jump (2× = double jump)', best: 'Best',
     upTitle: 'Upgrades', hatTitle: 'Hats', back: 'Back', go: 'Run!', max: 'MAX', wear: 'Wear', worn: 'Worn',
@@ -305,6 +307,7 @@ function render() {
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.033, (now - last) / 1000); last = now;
+  if (paused) { render(); requestAnimationFrame(loop); return; } // pause : rien n'avance
   if (G.state === 'run') {
     for (let i = 0; i < 2; i++) { if (G.state !== 'run') break; step(dt / 2); }
     hudUpdate();
@@ -379,12 +382,30 @@ function renderShop() {
   }
 }
 
+// ---------- Pause automatique : onglet caché ou iframe du portail qui perd le focus (Portal.onHide) ----------
+// La boucle n'avance plus la partie ; un toucher ou une touche reprend, sans saut (chrono remis à zéro).
+let paused = false, wasPlaying = false;
+const PAUSABLE = ['run'];
+function pause() {
+  if (paused || !PAUSABLE.includes(G.state)) return;
+  paused = true; wasPlaying = Portal.playing; Portal.gameplayStop(); $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
+}
+function resume() {
+  if (!paused) return;
+  paused = false; last = performance.now(); $('#pauseOv').classList.add('hide'); if (wasPlaying) Portal.gameplayStart();
+}
+Portal.onHide = pause;
+$('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
+addEventListener('keydown', e => { if (!paused) return; e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) resume(); }, true);
+
 let runsSinceAd = 0;
 function start() {
+  if (Portal.busy) return; // jamais de partie derrière une pub
+  paused = false; $('#pauseOv').classList.add('hide');
   Snd.init(); newRun(); G.state = 'run'; show(null); hint(t().tap); setTimeout(() => hint(''), 2200);
   texts(); hudUpdate(); Portal.gameplayStart();
 }
-function relaunch() { runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
+function relaunch() { if (Portal.busy) return; runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
 
 let lastEarn = 0, endByTime = false;
 function gameOver(byTime) {
