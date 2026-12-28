@@ -27,7 +27,8 @@ function copie(dir, dest, adaptateur, tete) {
 function liens(dest, jeux) {
   const f = path.join(dest, 'games.js'); let s = fs.readFileSync(f, 'utf8');
   const L = jeux.map(j => ({ id: j.id, icon: j.icon, name: j.name, desc: j.desc, url: { web: j.dir ? '../' + j.dir + '/index.html' : '../index.html' } }));
-  const n = s.replace(/const PIG_GAMES = \[[\s\S]*?\n\];/, () => 'const PIG_GAMES = ' + JSON.stringify(L) + ';').replace("a.target = '_blank';", '');
+  const n = s.replace(/const PIG_GAMES = \[[\s\S]*?\n\];/, () => 'const PIG_GAMES = ' + JSON.stringify(L) + ';').replace("a.target = '_blank';", '')
+    .replace(/\n\/\/ Bouton « Défier un ami »[\s\S]*$/, '\n');   // partage : réservé au site de Jackoin
   if (n === s || n.includes('jackoin73.github.io')) throw new Error(dest + ' : games.js inattendu');
   fs.writeFileSync(f, n);
 }
