@@ -82,6 +82,7 @@ outils/
   synchro.sh        lance genere.js
   nouveau-jeu-arcade.sh  crée un jeu vide sur le moteur commun (modèle dans outils/modele-arcade/)
   build-tout.sh     fait les zips de tous les jeux (tous les dossiers qui ont un jeu.json), dans dist/
+  boutiques.js      fait le pack itch.io, les versions GameMonetize et les versions licence
 <dossier>/          un jeu par dossier (voir le tableau) : index.html, game.js, jeu.json, README.md, tools/build.sh
   jeu.json          fiche du jeu : id, icône, nom et description FR/EN, genre, ordre, adresses sur les portails
 royale/             Cochon Royale : public/ (le jeu), server/ (serveur WebSocket), HEBERGEMENT.md
@@ -101,6 +102,7 @@ Voir [AJOUTER-UN-JEU.md](AJOUTER-UN-JEU.md).
 
 - Un jeu : depuis son dossier, `sh tools/build.sh ...` (voir son README).
 - Tous les jeux d'un coup : `sh outils/build-tout.sh` (ajouter `SERVER=wss://cochon-royale.onrender.com/ws` devant pour que Cochon Royale se connecte au serveur). Les zips arrivent dans `dist/<jeu>/`, qui n'est pas versionné.
+- Autres boutiques (pack itch.io, GameMonetize, version licence) : `node outils/boutiques.js`, voir [outils/boutiques/README.md](outils/boutiques/README.md).
 
 ## Hébergement
 
