@@ -29,9 +29,9 @@
 
   const COLORS = ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#9b59b6', '#e67e22', '#1abc9c', '#ff6b9d',
     '#95a5a6', '#c0392b', '#2980b9', '#27ae60', '#8e44ad', '#d35400', '#16a085', '#f39c12'];
-  const BOT_NAMES = ['Capitaine Groin', 'Barbe-Lard', 'Jambon Sparrow', 'Saucisse Noire', 'Rillette', 'Le Porcelet',
+  const BOT_NAMES = ['Capitaine Groin', 'Barbe-Lard', 'Jambon Salé', 'Saucisse Noire', 'Rillette', 'Le Porcelet',
     'Groink le Rouge', 'Lardon Fou', 'Truie Volante', 'Couenne', 'Sir Bacon', 'Pata Negra', 'Chorizo Jack',
-    'Miss Piggy-Ahoy', 'Boudin Blanc', 'Cochonou', 'Grand Verrat', 'Hog Hook', 'Pork Morgan', 'Ham Solo'];
+    'Miss Tire-Bouchon', 'Boudin Blanc', 'Groin-Groin', 'Grand Verrat', 'Hog Hook', 'Pork Morgan', 'Queue-en-Tire'];
 
   const rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;

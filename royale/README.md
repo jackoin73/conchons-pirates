@@ -13,7 +13,7 @@ Bataille royale multijoueur en ligne, dans l'univers de Cochons Pirates : jusqu'
 - **Bots** : chaque salle est complétée à 10 navires par des bots, donc on peut jouer même seul. Les humains prennent leur place.
 - **Copains** : « Avec des copains » crée une salle privée avec un code et un lien d'invitation (`?room=CODE`). Les manches s'enchaînent avec le même groupe.
 - **Hors ligne** : si le serveur ne répond pas (ou bouton « Entraînement »), la même simulation tourne dans le navigateur contre des bots.
-- **Tout public par défaut sur les portails** : débris de bois et morceaux de jambon rose. Le bouton 🩸 Gore remet le sang (activé par défaut sur notre propre site).
+- **Tout public sur les portails** : débris de bois et morceaux de jambon rose. Sur CrazyGames, Poki et GameDistribution, le bouton 🩸 Gore n'existe pas et le rhum s'affiche comme une potion (`STRICT` dans `public/portal.js`). Ailleurs, le bouton remet le sang (activé par défaut sur notre propre site).
 - **Langues** : français et anglais, selon le navigateur, bouton 🌐 pour changer.
 
 ## Monétisation (portails)
@@ -42,6 +42,7 @@ Le but est d'en garder le moins possible. Il n'y a ni compte, ni base de donnée
 | `server/index.js` | serveur Node : fichiers du jeu + WebSocket `/ws`, matchmaking, `/health`, `/stats` |
 | `server/test.js` | test : 3 joueurs connectés, une manche jouée jusqu'au bout |
 | `tools/build.sh` | zip pour un portail |
+| `tools/visuels.js` | les 3 couvertures et les 2 vidéos pour CrazyGames |
 
 ## Lancer en local
 
