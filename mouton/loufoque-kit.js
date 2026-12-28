@@ -283,7 +283,7 @@ K.finish = () => { if (K.state === 'play' || K.state === 'dead') { K.state = 'de
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - (loop.last || now)) / 1000); loop.last = now; K.time += dt;
-  if (K.state === 'play') { K.t += dt; G.update(dt); }
+  if (K.state === 'play' && !K.paused) { K.t += dt; G.update(dt); }
   else if (K.state === 'dead') { deadT += dt; if (G.deadUpdate) G.deadUpdate(dt); if (deadT > 1) afterDeath(); }
   else if (G.idle) G.idle(dt);
   for (const p of K.parts) { p.life -= dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
@@ -331,6 +331,12 @@ function wire() {
   $('#giftBtn').onclick = () => { K.save.gift = today(); K.save.coins += giftAmt(); store(); Snd.win(); toast('+' + giftAmt() + ' 🪙'); texts(); };
   Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) loop.last = 0; });
+  // Onglet caché ou iframe sans focus : pause (son coupé par portal.js)
+  Portal.onHide = () => {
+    if (K.state !== 'play' || K.paused) return;
+    K.paused = true; K.ptr.down = false; if (G.up) G.up(K.ptr.x, K.ptr.y); Portal.gameplayStop();
+    Portal.pauseOverlay(K.lang, () => { K.paused = false; loop.last = 0; Portal.gameplayStart(); });
+  };
 }
 
 K.start = async c => {

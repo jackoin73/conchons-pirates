@@ -100,3 +100,23 @@ const Portal = {
   addEventListener('blur', hide); addEventListener('focus', show);
   addEventListener('pagehide', hide);
 })();
+
+// Voile de pause commun : Portal.pauseOverlay('fr'|'en', reprise) affiche « Pause · touche pour reprendre ».
+// Le toucher ou la touche qui reprend ne va pas au jeu.
+Portal.pauseOverlay = (lang, onResume) => {
+  let v = document.getElementById('portalPause');
+  if (!v) {
+    v = document.createElement('div'); v.id = 'portalPause';
+    v.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#0009;color:#fff;font:bold clamp(22px,6vw,38px) system-ui,sans-serif;text-align:center;padding:20px;text-shadow:0 2px 0 #000;touch-action:none';
+    document.body.appendChild(v);
+  }
+  v.textContent = /^fr/i.test(lang || '') ? '⏸ Pause · touche pour reprendre' : '⏸ Paused · tap to resume';
+  v.style.display = 'flex';
+  const go = e => {
+    if (Portal.busy || document.hidden) return;
+    e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault();
+    removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true);
+    v.style.display = 'none'; onResume && onResume();
+  };
+  addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
+};

@@ -192,7 +192,7 @@ function Arcade(cfg) {
   let last = performance.now();
   function loop(now) {
     const dt = Math.min(0.033, (now - last) / 1000); last = now; A.t += dt;
-    if (A.state === 'run') {
+    if (A.state === 'run' && !A.paused) {
       A.R.t += dt; if (A.R.inv > 0) A.R.inv -= dt;
       for (let i = 0; i < 2; i++) { if (A.state !== 'run') break; cfg.step(dt / 2); }
       A.hud();
@@ -208,6 +208,12 @@ function Arcade(cfg) {
 
   // ---------- Entrées ----------
   const inUI = e => e && e.target && e.target.closest && e.target.closest('button,.panel,a');
+  // Onglet caché ou iframe sans focus : pause (son coupé par portal.js)
+  Portal.onHide = () => {
+    if (A.state !== 'run' || A.paused) return;
+    A.paused = true; if (cfg.up) cfg.up(0, 0, {}); Portal.gameplayStop();
+    Portal.pauseOverlay(A.LANG, () => { A.paused = false; last = performance.now(); Portal.gameplayStart(); });
+  };
   addEventListener('pointerdown', e => { if (inUI(e)) return; Snd.init(); if (A.state === 'run' && cfg.down) cfg.down(e.clientX, e.clientY, e); });
   addEventListener('pointermove', e => { if (A.state === 'run' && cfg.move) cfg.move(e.clientX, e.clientY, e); });
   addEventListener('pointerup', e => { if (A.state === 'run' && cfg.up) cfg.up(e.clientX, e.clientY, e); });
