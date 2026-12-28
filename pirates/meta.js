@@ -3,7 +3,8 @@
 
 // ---------- Profil sauvegardé ----------
 const PROFILE_KEY = 'cp_profile';
-const profile = (() => {
+// Remplit un profil neuf avec ce qui a été sauvegardé
+function readProfile(txt) {
   const base = {
     coins: 0, gems: 0,
     owned: { ship: ['classic'], pig: ['pink'], map: ['caraibes'] },
@@ -13,20 +14,39 @@ const profile = (() => {
     purchases: [], up: {}, xp: 0, level: 1, daily: null, lastChest: null, streak: 0,
   };
   try {
-    const raw = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+    const raw = JSON.parse(txt || 'null');
     if (raw) {
+      const { owned, equip, stats } = base;
       Object.assign(base, raw);
-      base.owned = Object.assign({ ship: ['classic'], pig: ['pink'], map: ['caraibes'] }, raw.owned);
-      base.equip = Object.assign({ ship: 'classic', pig: 'pink', map: 'caraibes' }, raw.equip);
-      base.stats = Object.assign({ kills: 0, eaten: 0, chests: 0, bosses: 0, rums: 0, games: 0, saved: 0, vomits: 0 }, raw.stats);
+      base.owned = Object.assign(owned, raw.owned);
+      base.equip = Object.assign(equip, raw.equip);
+      base.stats = Object.assign(stats, raw.stats);
     }
   } catch (e) { /* profil neuf */ }
   base.up = base.up || {};
   // anciennes perles converties en doublons
   if (base.gems) { base.coins += base.gems * 40; base.gems = 0; }
   return base;
-})();
-function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) { /* rien */ } }
+}
+const profile = readProfile((() => { try { return localStorage.getItem(PROFILE_KEY); } catch (e) { return null; } })());
+function saveProfile() {
+  const txt = JSON.stringify(profile);
+  if (Ads.cloud) { try { Ads.cloud.setItem(PROFILE_KEY, txt); return; } catch (e) { Ads.cloud = null; } }
+  try { localStorage.setItem(PROFILE_KEY, txt); } catch (e) { /* rien */ }
+}
+// Sur CrazyGames, la sauvegarde passe par leur module Data (lié au compte du joueur), appelé quand le SDK est prêt.
+// Leur sauvegarde l'emporte ; s'il n'y en a pas encore, on y dépose le profil local.
+function useCloudSave(data) {
+  let txt;
+  try { txt = data.getItem(PROFILE_KEY); } catch (e) { return; } // module désactivé : on reste en local
+  Ads.cloud = data;
+  if (!txt) { saveProfile(); return; }
+  const p = readProfile(txt);
+  for (const k of Object.keys(profile)) delete profile[k];
+  Object.assign(profile, p);
+  if (typeof game !== 'undefined' && profile.tutoDone) game.tuto = null;
+  refreshWallet();
+}
 
 // ---------- Cosmétiques ----------
 // cost: [montant, 'coins' | 'gems']
