@@ -11,7 +11,7 @@ Le jeu est prêt pour CrazyGames : SDK v3 intégré, pubs récompensées, versio
   - *Doubler le coffre du jour* dans le menu, une fois par jour.
   - La récompense n'est donnée que si la pub va jusqu'au bout (`adFinished`). Le son est coupé pendant la pub.
 - **Pub entre deux parties** (midgame) quand on appuie sur Rejouer, mais jamais juste après une offre « continuer ». CrazyGames limite lui-même la fréquence à une toutes les 3 minutes.
-- **Version tout public** sur CrazyGames : pas de gore, pas de joints et pas de mode GAB (donc pas de Catapénis). Le code secret `DEJANTE` (taper 5 fois le titre) réactive tout. Sur GitHub Pages, rien ne change : le contenu déjanté reste activé par défaut.
+- **Version tout public** sur CrazyGames : pas de gore, pas de joints et pas de mode GAB (donc pas de Catapénis). Les codes secrets y sont désactivés, car un contenu caché pourrait faire refuser ou retirer le jeu. Sur GitHub Pages, rien ne change : le contenu déjanté reste activé par défaut.
 - **Première visite** sur CrazyGames : le joueur atterrit directement en jeu, comme demandé pour la Full Launch, avec un petit tutoriel (diriger, tirer, couler).
 - **Langue** : anglais par défaut, français si le navigateur est en français. Réglable dans les réglages.
 - `user-select: none`, son coupable dans les réglages, pas de service worker sur le portail.

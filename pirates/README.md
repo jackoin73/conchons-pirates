@@ -81,7 +81,7 @@ Touche 5 fois de suite le titre **COCHONS PIRATES** dans le menu (il tremble à 
 | `TOUTDEBLOQUE` | Débloque toute la boutique |
 | `MAXOUT` | Toutes les améliorations permanentes au maximum |
 | `KRAKEN` | La prochaine partie commence à la vague 10 (boss) |
-| `DEJANTE` | Active ou coupe le contenu déjanté (gore, joints, mode GAB). Seul moyen de l'activer sur CrazyGames |
+| `DEJANTE` | Active ou coupe le contenu déjanté (gore, joints, mode GAB). N'existe pas sur CrazyGames, Poki et GameDistribution |
 | `RAZ` | Remet le profil à zéro |
 
 ## Langues
@@ -96,7 +96,7 @@ Un petit tutoriel guide la première partie : diriger, tirer, couler les navires
 
 Le jeu est prêt pour CrazyGames, Poki, GameDistribution et itch.io. Les guides sont dans [docs/CRAZYGAMES.md](docs/CRAZYGAMES.md) et [docs/PORTAILS.md](docs/PORTAILS.md).
 
-- **Contenu déjanté** : le gore, les joints et le mode GAB (avec les Catapénis) sont regroupés derrière un seul réglage, « 🔞 Contenu déjanté ». Il est activé par défaut sur GitHub Pages. Sur CrazyGames, le jeu démarre en version tout public (PEGI 12) et ce réglage n'apparaît qu'après le code `DEJANTE`.
+- **Contenu déjanté** : le gore, les joints et le mode GAB (avec les Catapénis) sont regroupés derrière un seul réglage, « 🔞 Contenu déjanté ». Il est activé par défaut sur GitHub Pages. Sur CrazyGames, Poki et GameDistribution, le jeu est toujours en version tout public (PEGI 12) : ce contenu et les codes secrets sont désactivés, et `gab.js` n'est pas dans le zip. Sur itch.io, il faut le code `DEJANTE`.
 - **Pubs récompensées** (uniquement sur les portails à pub, toujours au choix) : continuer la partie après un naufrage (une fois par partie, ou en payant des doublons), doubler le butin de fin de partie, doubler le coffre du jour.
 - **Pub entre deux parties** quand on appuie sur Rejouer, au plus une toutes les 3 minutes.
 - `portal.js` gère les SDK de CrazyGames, Poki et GameDistribution. Sur GitHub Pages, aucun ne fait rien.

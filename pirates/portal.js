@@ -2,9 +2,11 @@
 // La plateforme est fixée par le build (window.CP_PLATFORM, voir tools/build.sh).
 // Sans build spécial (GitHub Pages), on charge le SDK CrazyGames, qui ne fait rien hors de CrazyGames.
 // Sur un portail, le jeu démarre en version tout public (PEGI 12) : pas de gore, pas de joints,
-// pas de mode GAB. Le « contenu déjanté » reste activable via le code secret DEJANTE.
+// pas de mode GAB. Sur les portails à pub (STRICT), ce contenu et les codes secrets n'existent pas du tout.
+// Sur itch.io, le « contenu déjanté » reste activable via le code secret DEJANTE.
 const PLATFORM = window.CP_PLATFORM || (/crazygames/i.test(location.hostname + ' ' + document.referrer) ? 'crazygames' : 'web');
 const PORTAL = PLATFORM !== 'web' || /[?&]portal=1/.test(location.search);
+const STRICT = ['crazygames', 'poki', 'gd'].includes(PLATFORM);
 // Lien de dons, affiché uniquement sur la version web (les portails interdisent les liens externes)
 const DONATE_URL = '';
 
@@ -76,4 +78,4 @@ const Ads = {
 if (window.CrazyGames || window.PokiSDK || window.gdsdk) Ads.init();
 else window.addEventListener('load', () => Ads.init());
 // contenu déjanté (gore, joints, mode GAB) : activé par défaut hors portail
-function isWild() { try { const v = localStorage.getItem('cp_wild'); return v === null ? !PORTAL : JSON.parse(v); } catch (e) { return !PORTAL; } }
+function isWild() { if (STRICT) return false; try { const v = localStorage.getItem('cp_wild'); return v === null ? !PORTAL : JSON.parse(v); } catch (e) { return !PORTAL; } }

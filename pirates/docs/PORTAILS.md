@@ -1,6 +1,6 @@
 # Gagner de l'argent avec Pirate Pigs : portails et dons
 
-Un seul code, un zip par plateforme : `sh tools/build.sh crazygames|poki|gd|itch`. Chaque zip charge le bon SDK de pub. Sur tous les portails, le jeu démarre en version tout public (le code `DEJANTE` réactive le reste) et en anglais, ou en français si le navigateur est en français.
+Un seul code, un zip par plateforme : `sh tools/build.sh crazygames|poki|gd|itch`. Chaque zip charge le bon SDK de pub. Sur CrazyGames, Poki et GameDistribution, le jeu est toujours en version tout public (sur itch.io, le code `DEJANTE` réactive le reste) et en anglais, ou en français si le navigateur est en français.
 
 Les zips sont dans le dossier du projet `portails/` (et `crazygames/` pour CrazyGames). Les images et vidéos de `crazygames/` servent aussi pour les autres portails.
 
