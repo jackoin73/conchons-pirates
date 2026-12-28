@@ -52,10 +52,6 @@ if (R.includes(A) && R.includes(B)) {
   wr('README.md', R.slice(0, a) + head + `${games.length} jeux.\n\n| Jeu | Dossier | Jouer | Genre |\n|---|---|---|---|\n${rows.join('\n')}\n` + R.slice(b));
 }
 
-<<<<<<< HEAD
-// 4. Recopier commun/*.js dans chaque jeu qui en a une copie (sauf les versions propres à un jeu, listées ici)
-const GARDER = ['pirates/portal.js', 'royale/public/portal.js'];
-=======
 // 3 bis. Accueil, balises de partage et sitemap.
 //   "adulte": true dans jeu.json (alcool, drogue) = rangé en bas de l'accueil, sans image, ni balises, ni sitemap, ni bouton de partage.
 //   "pub": false = affiché normalement, mais pas envoyé aux moteurs de recherche.
@@ -85,8 +81,8 @@ for (const g of games) {
 wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   [HOME, ...games.filter(g => !g.adulte && g.pub !== false && local(g)).map(g => g.url.web)].map(u => `<url><loc>${u}</loc></url>\n`).join('') + '</urlset>\n');
 
-// 4. Recopier commun/*.js dans chaque jeu qui en a une copie
->>>>>>> origin/main
+// 4. Recopier commun/*.js dans chaque jeu qui en a une copie (sauf les versions propres à un jeu, listées ici)
+const GARDER = ['pirates/portal.js', 'royale/public/portal.js'];
 for (const f of fs.readdirSync(path.join(ROOT, 'commun')).filter(f => f.endsWith('.js'))) {
   const src = rd('commun/' + f);
   for (const d of fs.readdirSync(ROOT)) for (const t of [`${d}/${f}`, `${d}/public/${f}`]) if (d !== 'commun' && !GARDER.includes(t) && fs.existsSync(path.join(ROOT, t))) wr(t, src);

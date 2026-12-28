@@ -15,8 +15,6 @@ const Portal = {
         this.kind = 'poki'; this.sdk = window.PokiSDK;
       }
     } catch (e) { this.kind = 'none'; }
-    // zip de portail mais SDK absent ou en panne : ni fausse pub, ni liens vers le site
-    if (this.kind === 'none' && window.PORTAL_ZIP) this.kind = 'off';
     this.ready = true;
   },
   loaded() {
@@ -61,8 +59,7 @@ const Portal = {
         mute(true);
         const p = type === 'rewarded' ? this.sdk.rewardedBreak() : this.sdk.commercialBreak();
         p.then(r => end(type === 'rewarded' ? !!r : true)).catch(() => end(false));
-      } else if (this.kind === 'off') end(type !== 'rewarded');
-      else if (type === 'rewarded') {
+      } else if (type === 'rewarded') {
         mute(true);
         const ov = document.getElementById('adov');
         ov.classList.remove('hide');
