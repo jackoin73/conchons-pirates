@@ -179,7 +179,7 @@ const SOFT_RX = [
   [/Mode bourré permanent/g, 'Tournis permanent'], [/l'ivresse monte/g, 'le tournis monte'], [/Ivresse/g, 'Tournis'],
   [/est un peu pompette/g, 'a un peu le tournis'], [/Capitaine Pompette/g, 'Capitaine Tournis'], [/complètement bourré/g, 'en plein tournis'],
   [/Alcoolique anonyme/g, 'Amateur de potions'], [/Foie de pirate/g, 'Estomac de pirate'], [/À LA VÔTRE !/g, 'ÇA PÉTILLE !'], [/CUL SEC !/g, 'ÇA PIQUE !'],
-  [/HIPS !|\*hic\*|HIC !/g, 'OUH LÀ !'], [/Mer de Sang/g, 'Mer Rouge'], [/tachées de sang/g, 'tachées de rouge'],
+  [/HIPS !|\*hic\*|HIC !/g, LANG === 'fr' ? 'OUH LÀ !' : 'WHOA!'], [/Mer de Sang/g, 'Mer Rouge'], [/tachées de sang/g, 'tachées de rouge'],
   [/Rums drunk/g, 'Potions'], [/Always drunk/g, 'Always dizzy'], [/get drunk/g, 'get dizzy'], [/completely drunk/g, 'completely dizzy'], [/\bDrunk\b/g, 'Dizzy'],
   [/\bRum\b/g, 'Potion'], [/\bRUM\b/g, 'POTION'], [/\brums\b/g, 'potions'], [/\brum\b/g, 'potion'], [/\btipsy\b/g, 'dizzy'], [/\bTipsy\b/g, 'Dizzy'],
   [/, weed,/g, ','], [/, herbe,/g, ','],
