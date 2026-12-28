@@ -16,6 +16,7 @@ addEventListener('resize', resize); resize();
 // ---------- Textes ----------
 const TXT = {
   fr: {
+    paused: '⏸ Pause · touche pour reprendre',
     sub: 'Mamie s’évade de la maison de retraite. Rien ne l’arrêtera.', play: 'FONCER !', up: '🔧 Améliorer', skins: '🦽 Fauteuils',
     rocket: '📺 Départ fusée', rocketSub: 'Commence à 500 m en turbo', rocketOn: '🚀 Départ fusée prêt !',
     stats: (b, m) => `Record : ${b} pts · Plus loin : ${m} m`, tap: 'Glisse le doigt pour esquiver', best: 'Record',
@@ -32,6 +33,7 @@ const TXT = {
     Sk: { basic: 'Fauteuil de l’EHPAD', pink: 'Rose bonbon', flames: 'Flammes de l’enfer', police: 'Police mamie', unicorn: 'Licorne', chopper: 'Chopper', gold: 'Trône en or' },
   },
   en: {
+    paused: '⏸ Paused · tap to resume',
     sub: 'Granny is escaping the retirement home. Nothing will stop her.', play: 'GO GO GO!', up: '🔧 Upgrades', skins: '🦽 Wheelchairs',
     rocket: '📺 Rocket start', rocketSub: 'Start at 500 m in turbo', rocketOn: '🚀 Rocket start ready!',
     stats: (b, m) => `Best: ${b} pts · Furthest: ${m} m`, tap: 'Slide your finger to dodge', best: 'Best',
@@ -433,6 +435,7 @@ function render() {
 let last = performance.now();
 function loop(now) {
   const dt = Math.max(0, Math.min(0.033, (now - last) / 1000)); last = now;
+  if (paused) { render(); requestAnimationFrame(loop); return; } // pause : rien n'avance
   if (G.state === 'run') {
     for (let i = 0; i < 2; i++) { if (G.state !== 'run') break; step(dt / 2); }
     hudUpdate(); Snd.pitch(50 + G.speed / 12);
@@ -518,13 +521,31 @@ function renderShop() {
   }
 }
 
+// ---------- Pause automatique : onglet caché ou iframe du portail qui perd le focus (Portal.onHide) ----------
+// La boucle n'avance plus la partie ; un toucher ou une touche reprend, sans saut (chrono remis à zéro).
+let paused = false, wasPlaying = false;
+const PAUSABLE = ['run', 'crash'];
+function pause() {
+  if (paused || !PAUSABLE.includes(G.state)) return;
+  paused = true; drag = null; for (const k in keys) keys[k] = false; if (G.state === 'run') Snd.engine(false); wasPlaying = Portal.playing; Portal.gameplayStop(); $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
+}
+function resume() {
+  if (!paused) return;
+  paused = false; last = performance.now(); $('#pauseOv').classList.add('hide'); if (wasPlaying) Portal.gameplayStart(); if (G.state === 'run') Snd.engine(true);
+}
+Portal.onHide = pause;
+$('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
+addEventListener('keydown', e => { if (!paused) return; e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) resume(); }, true);
+
 let runsSinceAd = 0;
 function start() {
+  if (Portal.busy) return; // jamais de partie derrière une pub
+  paused = false; $('#pauseOv').classList.add('hide');
   Snd.init(); newRun(); G.state = 'run'; show(null); hint(t().tap); setTimeout(() => hint(''), 2200);
   texts(); hudUpdate(); Portal.gameplayStart(); Snd.engine(true);
   if (G.rocket > 0) banner('🚀 ' + t().turbo);
 }
-function relaunch() { runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
+function relaunch() { if (Portal.busy) return; runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
 
 let lastEarn = 0;
 function gameOver() {
