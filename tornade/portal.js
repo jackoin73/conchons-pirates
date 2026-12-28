@@ -77,7 +77,18 @@ const Portal = {
 //    et le jeu est prévenu par Portal.onHide (pour se mettre en pause s'il le veut) ; il revient au retour.
 (() => {
   const block = e => { if (Portal.busy) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); } };
-  for (const ev of ['keydown', 'keyup', 'pointerdown', 'touchstart', 'mousedown']) addEventListener(ev, block, true);
+  for (const ev of ['keydown', 'keyup', 'pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click']) addEventListener(ev, block, { capture: true, passive: false });
+  // Tant que le SDK du portail n'est pas prêt (jusqu'à 4 s), les boutons sont inactifs et le bouton Jouer est masqué :
+  // sinon une partie lancée trop tôt partait sans gameplayStart, puis était remise à zéro à la fin du chargement.
+  let waiting = true;
+  const css = document.createElement('style'); css.textContent = 'html.portal-wait #playBtn{visibility:hidden}';
+  document.head.appendChild(css); document.documentElement.classList.add('portal-wait');
+  const done = () => { if (!waiting) return; waiting = false; document.documentElement.classList.remove('portal-wait'); };
+  const init0 = Portal.init;
+  Portal.init = async function (...a) { try { return await init0.apply(this, a); } finally { setTimeout(done, 0); } };
+  setTimeout(done, 6000); // filet de sécurité
+  const early = e => { if (waiting && e.target && e.target.closest && e.target.closest('button')) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); } };
+  for (const ev of ['pointerdown', 'click']) addEventListener(ev, early, { capture: true, passive: false });
   // On garde la liste des AudioContext créés par le jeu pour pouvoir les couper tous
   const ctxs = [];
   for (const k of ['AudioContext', 'webkitAudioContext']) {
