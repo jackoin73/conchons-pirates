@@ -19,12 +19,12 @@ esac
 STRICT=1
 if [ "$P" = itch ]; then STRICT=0; fi
 if [ $STRICT = 1 ]; then rm "$TMP/gab.js"; fi
-python3 - "$TMP/index.html" "$CG" "$TAG" "$STRICT" <<'PY'
+python3 - "$TMP/index.html" "$TAG" "$STRICT" <<'PY'
 import sys
-out, cg, tag, strict = sys.argv[1:]
+out, tag, strict = sys.argv[1:]
 s = open('index.html').read()
-assert cg in s
-s = s.replace(cg, tag)
+assert '<!--SDK-->' in s
+s = s.replace('<!--SDK-->', tag)
 if strict == '1':
     gab = '<script src="gab.js"></script>\n'
     assert gab in s

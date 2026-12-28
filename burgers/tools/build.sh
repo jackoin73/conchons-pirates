@@ -5,9 +5,9 @@ cd "$(dirname "$0")/.."
 OUT=${1:-dist}; mkdir -p "$OUT"
 for P in crazygames poki; do
   T=$(mktemp -d)
-  cp style.css burgers.css portal.js games.js game.js "$T/"
+  cp -r style.css burgers.css portal.js games.js game.js fonts "$T/"
   if [ $P = crazygames ]; then TAG='<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>'; else TAG='<script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>'; fi
   sed "s#<!--SDK-->#$TAG#" index.html > "$T/index.html"
-  rm -f "$OUT/tour-de-burgers-$P.zip"; (cd "$T" && zip -q -9 - index.html style.css burgers.css portal.js games.js game.js) > "$OUT/tour-de-burgers-$P.zip"
+  rm -f "$OUT/tour-de-burgers-$P.zip"; (cd "$T" && zip -q -9 -r - index.html style.css burgers.css portal.js games.js game.js fonts) > "$OUT/tour-de-burgers-$P.zip"
   rm -rf "$T"; echo "OK : $OUT/tour-de-burgers-$P.zip"
 done

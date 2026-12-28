@@ -1,6 +1,6 @@
 // ---------- Portails de jeux : CrazyGames, Poki, GameDistribution, itch.io ----------
 // La plateforme est fixée par le build (window.CP_PLATFORM, voir tools/build.sh).
-// Sans build spécial (GitHub Pages), on charge le SDK CrazyGames, qui ne fait rien hors de CrazyGames.
+// Sans build spécial (GitHub Pages), aucun SDK n'est chargé : pas de pub et aucune requête vers un autre site.
 // Sur un portail, le jeu démarre en version tout public (PEGI 12) : pas de gore, pas de joints,
 // pas de mode GAB. Sur les portails à pub (STRICT), ce contenu et les codes secrets n'existent pas du tout.
 // Sur itch.io, le « contenu déjanté » reste activable via le code secret DEJANTE.

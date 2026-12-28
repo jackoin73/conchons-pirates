@@ -40,6 +40,8 @@ const BASE = {
 
 // ---------- Style (injecté, pour que chaque jeu tienne en quelques fichiers) ----------
 const CSS = `
+@font-face{font-family:'Lilita One';font-display:swap;src:url(fonts/lilita-one.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700 900;font-display:swap;src:url(fonts/nunito.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;overflow:hidden;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:#2a1a10;touch-action:none}
 canvas{position:fixed;inset:0;display:block}
@@ -274,7 +276,6 @@ const FX = {
 function create(def) {
   const A = { def, rnd, clamp, lerp, pick, fmt, Snd, FX, emoji, pig, W: 0, H: 0, DPR: 1, state: 'menu', run: null, LANG: 'fr', time: 0 };
   const style = document.createElement('style'); style.textContent = CSS + (def.css || ''); document.head.append(style);
-  const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap'; document.head.append(fl);
   document.documentElement.style.setProperty('--a', def.colors?.a || '#ff6b9a');
   document.documentElement.style.setProperty('--b', def.colors?.b || '#ffcf3f');
   document.documentElement.style.setProperty('--bg', def.colors?.bg || '#7ec8f0');

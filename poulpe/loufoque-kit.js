@@ -8,6 +8,8 @@ const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, parent) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } if (parent) parent.append(e); return e; };
 
 const CSS = `
+@font-face{font-family:'Lilita One';font-display:swap;src:url(fonts/lilita-one.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700 900;font-display:swap;src:url(fonts/nunito.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;overflow:hidden;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:#2a1a10;touch-action:none}
 canvas{position:fixed;inset:0;display:block}
@@ -194,7 +196,6 @@ K.snd = Snd;
 // ---------- DOM ----------
 function build() {
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
-  if (!document.querySelector('link[href*="Lilita"]')) { const l = el('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap' }); document.head.prepend(l); }
   document.documentElement.style.setProperty('--bg', cfg.colors.bg); document.documentElement.style.setProperty('--ac', cfg.colors.ac); document.documentElement.style.setProperty('--ac2', cfg.colors.ac2 || '#ffcf3f');
   const b = document.body;
   cv = $('#cv') || el('canvas', { id: 'cv' }, b); cx = K.cx = cv.getContext('2d');

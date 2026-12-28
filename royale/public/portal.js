@@ -1,6 +1,7 @@
 // ---------- Portails : CrazyGames, Poki, GameDistribution ----------
 // Pubs (entre deux manches + récompensées), pseudo CrazyGames, liens d'invitation.
-// Le build d'un portail fixe window.CP_PLATFORM (voir tools/build-royale.sh). Sinon : version web.
+// Le build d'un portail fixe window.CP_PLATFORM et charge son SDK (voir tools/build.sh).
+// Sinon : version web, sans aucun SDK ni pub.
 const PLATFORM = window.CP_PLATFORM || (/crazygames/i.test(location.hostname + ' ' + document.referrer) ? 'crazygames' : 'web');
 const PORTAL = PLATFORM !== 'web';
 

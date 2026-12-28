@@ -7,6 +7,7 @@ const LANG = (() => {
 const STR = {
   fr: {
     tagline: '16 navires. Des cochons volants. Un seul survivant.', 'Ton pseudo de pirate': 'Ton pseudo de pirate',
+    privacy: 'Ton pseudo n\'est montré qu\'aux autres joueurs pendant la partie, puis oublié. Évite ton vrai nom.',
     play: '⚔️ JOUER', friends: '👥 Avec des copains', train: '🤖 Entraînement',
     friendHelp: "Crée une salle et envoie le lien, ou tape le code d'un copain.", create: '➕ Créer une salle', join: 'Rejoindre', CODE: 'CODE',
     wild: '🩸 Gore', help: 'Glisse à gauche pour naviguer, FEU tire des bordées sur les côtés, DASH pour éperonner. Ramasse les caisses pour monter de niveau. Reste hors de la tempête !',
@@ -21,6 +22,7 @@ const STR = {
   },
   en: {
     tagline: '16 ships. Flying pigs. One survivor.', 'Ton pseudo de pirate': 'Your pirate name',
+    privacy: "Your name is only shown to other players during the match, then forgotten. Don't use your real name.",
     play: '⚔️ PLAY', friends: '👥 With friends', train: '🤖 Practice',
     friendHelp: "Create a room and share the link, or type a friend's code.", create: '➕ Create a room', join: 'Join', CODE: 'CODE',
     wild: '🩸 Gore', help: 'Drag on the left to sail, FIRE shoots broadsides from your sides, DASH to ram. Grab crates to level up. Stay out of the storm!',

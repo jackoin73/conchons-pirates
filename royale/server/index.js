@@ -5,6 +5,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 const { Room, C } = require('../public/sim.js');
 
@@ -67,12 +68,19 @@ function closeIfEmpty(r) {
 
 // ---------- WebSocket ----------
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1024 });
+// Limite de connexions par adresse IP, sans garder l'adresse : la clé est une empreinte (HMAC tronqué)
+// salée au hasard à chaque démarrage. Rien n'est écrit sur disque ni dans les logs.
 const perIp = new Map();
+const IP_SALT = crypto.randomBytes(32);
+function ipKey(req) {
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  return crypto.createHmac('sha256', IP_SALT).update(ip).digest('hex').slice(0, 16);
+}
 
 wss.on('connection', (ws, req) => {
-  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-  if (wss.clients.size > MAX_CONN || (perIp.get(ip) || 0) >= MAX_PER_IP) { ws.close(1013, 'full'); return; }
-  perIp.set(ip, (perIp.get(ip) || 0) + 1);
+  const key = ipKey(req);
+  if (wss.clients.size > MAX_CONN || (perIp.get(key) || 0) >= MAX_PER_IP) { ws.close(1013, 'full'); return; }
+  perIp.set(key, (perIp.get(key) || 0) + 1);
 
   let room = null, id = 0, msgs = 0, name = '';
   const conn = { send: s => { if (ws.readyState === 1 && ws.bufferedAmount < 256 * 1024) ws.send(s); } };
@@ -102,7 +110,7 @@ wss.on('connection', (ws, req) => {
   const timer = setInterval(() => { msgs = 0; }, 1000);
   ws.on('close', () => {
     clearInterval(timer);
-    perIp.set(ip, perIp.get(ip) - 1); if (perIp.get(ip) <= 0) perIp.delete(ip);
+    perIp.set(key, perIp.get(key) - 1); if (perIp.get(key) <= 0) perIp.delete(key);
     if (room) { room.leave(id); closeIfEmpty(room); }
   });
   ws.on('error', () => {});
