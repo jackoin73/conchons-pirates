@@ -419,7 +419,7 @@ function texts() {
   $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#x2Btn').textContent = T.x2; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
   $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
-  $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'canon', Portal.kind, LANG));
+  $('#moreBtn').classList.toggle('hide', Portal.kind === 'off' || !renderPigGames($('#moreList'), 'canon', Portal.kind, LANG));
   $('#superBtn').textContent = T.sup; $('#adTxt').textContent = T.demo;
   $('#hBest').textContent = T.best + ' : ' + save.best + ' m';
   const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
@@ -501,6 +501,7 @@ function endRun() {
 }
 
 function press(e) {
+  if (Portal.busy) return;
   if (e && e.target && e.target.closest && e.target.closest('button,.panel')) return;
   Snd.init();
   if (G.state === 'aim') { G.state = 'power'; G.powT = 0; hint(t().power); $('#superBtn').classList.add('hide'); S('thud'); }
@@ -510,10 +511,11 @@ function press(e) {
 function release() { G.hold = false; }
 addEventListener('pointerdown', press);
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
-addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { if (!e.repeat) { if (G.state === 'result') relaunch(); else press(); } e.preventDefault(); } });
+addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { if (!e.repeat && !Portal.busy) { if (G.state === 'result') relaunch(); else press(); } e.preventDefault(); } });
 addEventListener('keyup', e => { if (e.code === 'Space' || e.code === 'Enter') release(); });
 addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (document.hidden) { G.hold = false; Snd.rocket(false); } });
+addEventListener('blur', () => { G.hold = false; Snd.rocket(false); });
 
 $('#playBtn').onclick = startAim;
 $('#moreBtn').onclick = () => show('#more');
