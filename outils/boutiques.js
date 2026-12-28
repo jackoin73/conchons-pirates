@@ -16,9 +16,10 @@ const tous = () => fs.readdirSync(ROOT).filter(d => fs.existsSync(path.join(ROOT
   .sort((a, b) => (a.ordre || 1e9) - (b.ordre || 1e9) || a.dir.localeCompare(b.dir));
 
 function copie(dir, dest, adaptateur, tete) {
-  fs.cpSync(path.join(ROOT, dir), dest, { recursive: true, filter: s => !['tools', 'README.md', 'jeu.json'].includes(path.relative(path.join(ROOT, dir), s)) });
+  fs.cpSync(path.join(ROOT, dir), dest, { recursive: true, filter: s => !['tools', 'README.md', 'jeu.json', 'apercu.jpg'].includes(path.relative(path.join(ROOT, dir), s)) });
   fs.copyFileSync(path.join(__dirname, 'boutiques', adaptateur), path.join(dest, 'boutique.js'));
   const f = path.join(dest, 'index.html'); let h = fs.readFileSync(f, 'utf8');
+  h = h.replace(/<(?:meta|link)[^>]*(?:apercu\.jpg|github\.io)[^>]*>\n?/g, '');   // aperçu de partage : seulement pour notre site
   const n = h.replace('<!--SDK-->', () => tete).replace('<script src="portal.js"></script>', '<script src="portal.js"></script>\n<script src="boutique.js"></script>');
   if (!n.includes('boutique.js') || h.indexOf('<!--SDK-->') < 0) throw new Error(dir + ' : index.html inattendu');
   fs.writeFileSync(f, n);
