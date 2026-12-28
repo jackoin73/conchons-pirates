@@ -13,9 +13,9 @@ const A = Arcade.create({
   colors: { a: '#ff9a3f', b: '#7ad36a', bg: '#2a4a2a' },
   revive: (A) => { G.time = 20; A.banner('+20 s'); },
   txt: {
-    fr: { sub: 'Pousse toutes les caisses sur la boue avant la fin du chrono. Attention, un cochon ne sait pas tirer !', swipe: 'Glisse le doigt pour marcher et pousser', lvl: 'Niveau',
+    fr: { sub: 'Pousse toutes les caisses sur la boue avant la fin du chrono. Attention, un cochon ne sait pas tirer !', swipe: 'Glisse le doigt ou utilise les flèches', lvl: 'Niveau',
       done: 'Livré !', fast: 'EXPRESS !', stuck: 'Caisse coincée ! Annule ↩️ ou recommence 🔄', info: l => `Niveaux réussis : ${l}` },
-    en: { sub: 'Push every crate onto the mud before time runs out. Careful, pigs can\'t pull!', swipe: 'Swipe to walk and push', lvl: 'Level',
+    en: { sub: 'Push every crate onto the mud before time runs out. Careful, pigs can\'t pull!', swipe: 'Swipe or use the arrow keys', lvl: 'Level',
       done: 'Delivered!', fast: 'EXPRESS!', stuck: 'Crate stuck! Undo ↩️ or restart 🔄', info: l => `Levels cleared: ${l}` },
   },
   ups: [
