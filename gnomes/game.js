@@ -856,10 +856,11 @@ function renderShop() {
 
 let runsSinceAd = 0;
 function start() {
+  if (Portal.busy) return; // jamais de partie derrière une pub
   Snd.init(); newRun(); G.state = 'run'; show(null); hint(t().move); setTimeout(() => hint(''), 2500);
   $('#boss').classList.add('hide'); texts(); invUpdate(); hudUpdate(); Portal.gameplayStart();
 }
-function relaunch() { runsSinceAd++; if (runsSinceAd >= 2) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
+function relaunch() { if (Portal.busy) return; runsSinceAd++; if (runsSinceAd >= 2) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
 
 function die() {
   if (G.state !== 'run') return;
@@ -906,8 +907,8 @@ addEventListener('keydown', e => {
   if (e.code.startsWith('Arrow')) e.preventDefault();
 });
 addEventListener('keyup', e => { input.keys[e.code] = false; });
-addEventListener('blur', () => { input.keys = {}; pause(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+// Onglet caché ou iframe du portail qui perd le focus : portal.js coupe le son et appelle Portal.onHide → pause
+Portal.onHide = () => { input.keys = {}; input.on = false; pause(); };
 addEventListener('contextmenu', e => e.preventDefault());
 
 $('#playBtn').onclick = start;
