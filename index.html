@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d5c">
-<title>Jeux de cochons</title>
-<meta name="description" content="Tous les jeux de cochons : Cochons Pirates, Cochon Canon, Cochon Rhum Runner, Cochon Royale.">
+<title>Jackoin : jeux gratuits et rigolos dans le navigateur</title>
+<meta name="description" content="Plus de 50 petits jeux gratuits et rigolos, à jouer tout de suite dans le navigateur, sur téléphone ou ordinateur. Sans téléchargement, sans inscription.">
+<link rel="canonical" href="https://jackoin73.github.io/conchons-pirates/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jackoin Studio">
+<meta property="og:title" content="Jackoin : jeux gratuits et rigolos"><meta property="og:description" content="Plus de 50 petits jeux gratuits et rigolos, à jouer tout de suite dans le navigateur, sur téléphone ou ordinateur. Sans téléchargement, sans inscription.">
+<meta property="og:url" content="https://jackoin73.github.io/conchons-pirates/"><meta property="og:image" content="https://jackoin73.github.io/conchons-pirates/canon/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="pirates/icon.svg" type="image/svg+xml">
 <script>
 // L'appli « Cochons Pirates » installée avant la réorganisation démarre ici : on l'envoie directement au jeu.
@@ -18,14 +23,17 @@ body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sa
 h1{margin:8px 0 4px;text-align:center;font-size:clamp(34px,8vw,64px);font-weight:900;letter-spacing:1px;
   color:#ffd23f;text-shadow:3px 3px 0 #a3324a,6px 6px 0 rgba(0,0,0,.35);transform:rotate(-2deg)}
 .sub{text-align:center;margin:0 0 28px;opacity:.85}
-#list{display:grid;gap:16px;max-width:900px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-a.game{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;text-decoration:none;color:#fff;
+.list{display:grid;gap:16px;max-width:900px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+a.game{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px;border-radius:18px;text-decoration:none;color:#fff;
   background:#ff7aa2;border:3px solid #fff;box-shadow:0 6px 0 #a3324a,0 10px 20px rgba(0,0,0,.35);transition:transform .1s}
 a.game:nth-child(4n+2){background:#f28b30;box-shadow:0 6px 0 #9a4a10,0 10px 20px rgba(0,0,0,.35)}
 a.game:nth-child(4n+3){background:#7d4bd6;box-shadow:0 6px 0 #42227d,0 10px 20px rgba(0,0,0,.35)}
 a.game:nth-child(4n+4){background:#2fae66;box-shadow:0 6px 0 #145c33,0 10px 20px rgba(0,0,0,.35)}
 a.game:active{transform:translateY(4px)}
-.ic{font-size:44px;line-height:1}
+.game img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;display:block}
+.ic{font-size:36px;line-height:1}
+.tx{flex:1;min-width:0}
+h2{text-align:center;margin:40px 0 14px;font-size:22px}
 .tx b{display:block;font-size:21px}
 .tx small{opacity:.92;font-size:14px}
 footer{text-align:center;margin-top:36px;font-size:13px;opacity:.6}
@@ -33,31 +41,73 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
-<h1>🐷 <span id="title">Jeux de cochons</span></h1>
-<p class="sub" id="sub">Choisis ton jeu, tout se joue dans le navigateur, même sur téléphone.</p>
-<div id="list"></div>
-<footer><a href="https://github.com/jackoin73/conchons-pirates">GitHub</a> · <a href="pirates/privacy.html" id="privacy">Confidentialité</a></footer>
-<script src="commun/games.js"></script>
+<h1>🐷 Jackoin</h1>
+<p class="sub" data-en="Free silly games. Pick one and play right away, on phone or computer.">Des jeux gratuits et rigolos. Choisis et joue tout de suite, sur téléphone ou ordinateur.</p>
+<div class="list"><!--JEUX-->
+<a class="game" href="pirates/"><img src="pirates/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🏴‍☠️</span><span class="tx"><b data-en="Pirate Pigs">Cochons Pirates</b><small data-en="Naval battles with flying pigs">Batailles navales à coups de cochons volants</small></span></a>
+<a class="game" href="canon/"><img src="canon/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">💥</span><span class="tx"><b data-en="Pig Cannon">Cochon Canon</b><small data-en="Launch the pig as far as you can">Tire le cochon le plus loin possible</small></span></a>
+<a class="game" href="https://cochon-royale.onrender.com/"><span class="ic">👑</span><span class="tx"><b data-en="Pig Royale">Cochon Royale</b><small data-en="16-ship online battle royale">Bataille royale en ligne à 16 navires</small></span></a>
+<a class="game" href="fourchette/"><img src="fourchette/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🍴</span><span class="tx"><b data-en="Crazy Fork">Fourchette Folle</b><small data-en="Stick forks in the spinning sausage">Plante tes fourchettes dans le saucisson qui tourne</small></span></a>
+<a class="game" href="prout/"><img src="prout/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">💨</span><span class="tx"><b data-en="Fart Express">Prout Express</b><small data-en="A pig that flies by farting">Un cochon qui vole en pétant</small></span></a>
+<a class="game" href="chat-cambrioleur/"><img src="chat-cambrioleur/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🐱</span><span class="tx"><b data-en="Cat Burglar">Chat Cambrioleur</b><small data-en="Jump from wall to wall up the building">Saute de mur en mur pour cambrioler l'immeuble</small></span></a>
+<a class="game" href="glouton-galactique/"><img src="glouton-galactique/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🪐</span><span class="tx"><b data-en="Galactic Glutton">Glouton Galactique</b><small data-en="Switch orbits to gobble up stars">Change d'orbite pour dévorer les étoiles</small></span></a>
+<a class="game" href="pingouin-panique/"><img src="pingouin-panique/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🐧</span><span class="tx"><b data-en="Penguin Panic">Pingouin Panique</b><small data-en="Dodge icicles, catch the fish">Esquive les glaçons, attrape les poissons</small></span></a>
+<a class="game" href="ninja-poulet/"><img src="ninja-poulet/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🐔</span><span class="tx"><b data-en="Ninja Chicken">Ninja Poulet</b><small data-en="Wall-jump up the tower, flee the fox horde">Saute de mur en mur, fuis la horde de renards</small></span></a>
+<a class="game" href="mamie/"><img src="mamie/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🦽</span><span class="tx"><b data-en="Turbo Granny">Mamie Turbo</b><small data-en="A rocket wheelchair granny dodges everything">Une mamie en fauteuil à réaction esquive tout</small></span></a>
+<a class="game" href="abysses/"><img src="abysses/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🐙</span><span class="tx"><b data-en="Abyss Merge">Fusion des Abysses</b><small data-en="Merge sea pigs all the way to the Kraken">Fusionne les cochons des mers jusqu’au Kraken</small></span></a>
+<a class="game" href="burgers/"><img src="burgers/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🍔</span><span class="tx"><b data-en="Burger Tower">Tour de Burgers</b><small data-en="Stack a giant burger to the moon">Empile un burger géant jusqu’à la lune</small></span></a>
+<a class="game" href="gnomes/"><img src="gnomes/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🧙</span><span class="tx"><b data-en="Gnome Invasion">Invasion de Gnomes</b><small data-en="Survive 5 minutes of garden gnome hordes">Survis 5 minutes à des hordes de nains de jardin</small></span></a>
+<a class="game" href="plongeon/"><img src="plongeon/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🤿</span><span class="tx"><b data-en="Pig Dive">Plongeon Cochon</b><small data-en="High-dive flips without a belly flop">Saltos du grand plongeoir, sans faire de plat</small></span></a>
+<a class="game" href="gardien/"><img src="gardien/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🥅</span><span class="tx"><b data-en="Pig Keeper">Gardien Cochon</b><small data-en="Save the crazy shots, but not the bombs">Arrête les tirs farfelus, mais pas les bombes</small></span></a>
+<a class="game" href="glissade/"><img src="glissade/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🧊</span><span class="tx"><b data-en="Pig on Ice">Cochon sur Glace</b><small data-en="Speed puzzle: slide the pig into the mud">Puzzle express : fais glisser le cochon dans la boue</small></span></a>
+<a class="game" href="kart/"><img src="kart/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🏎️</span><span class="tx"><b data-en="Pig Kart">Cochon Kart</b><small data-en="Wacky kart races, drifts and absurd power-ups">Courses de karts déjantées, dérapages et bonus absurdes</small></span></a>
+<a class="game" href="auges/"><img src="auges/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🌽</span><span class="tx"><b data-en="Hungry Pigs">Cochons Affamés</b><small data-en="Connect each pig to its trough, no crossing">Relie chaque cochon à son auge sans croiser</small></span></a>
+<a class="game" href="groins/"><img src="groins/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🃏</span><span class="tx"><b data-en="Snout Memory">Mémoire de Groins</b><small data-en="Match the pig pairs, fast!">Retrouve les paires de cochons, vite !</small></span></a>
+<a class="game" href="balance/"><img src="balance/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">⚖️</span><span class="tx"><b data-en="Pig Scales">Balance à Cochons</b><small data-en="Balance the scales with the right pigs">Équilibre la balance avec les bons cochons</small></span></a>
+<a class="game" href="tornade/"><img src="tornade/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🌪️</span><span class="tx"><b data-en="Cow Tornado">Tornade à Vaches</b><small data-en="Become a tornado and suck up the whole farm">Deviens une tornade et aspire toute la ferme</small></span></a>
+<a class="game" href="chat-spaghetti/"><img src="chat-spaghetti/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🍝</span><span class="tx"><b data-en="Spaghetti Cat">Chat Spaghetti</b><small data-en="Stretch your noodle neck from roof to roof">Étire ton cou de spaghetti de toit en toit</small></span></a>
+<a class="game" href="banane/"><img src="banane/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🍌</span><span class="tx"><b data-en="Cosmic Banana">Banane Cosmique</b><small data-en="An astronaut banana that flips gravity">Une banane astronaute qui inverse la gravité</small></span></a>
+<a class="game" href="dragon/"><img src="dragon/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🐉</span><span class="tx"><b data-en="Sneezy Dragon">Dragon Enrhumé</b><small data-en="Inhale… ACHOO! Roast the knights">Inspire… ATCHOUM ! Grille les chevaliers</small></span></a>
+<a class="game" href="pizza/"><img src="pizza/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🍕</span><span class="tx"><b data-en="Kamikaze Pizza">Pizza Kamikaze</b><small data-en="Slingshot pizzas through the windows">Lance les pizzas à la fronde dans les fenêtres</small></span></a>
+<a class="game" href="tri/"><img src="tri/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🐖</span><span class="tx"><b data-en="Pig Sort">Tri de Cochons</b><small data-en="Sort the pigs by color, fast!">Range les cochons par couleur, vite !</small></span></a>
+<a class="game" href="demenageur/"><img src="demenageur/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">📦</span><span class="tx"><b data-en="Piggy Movers">Cochon Déménageur</b><small data-en="Speed sokoban: push crates onto the mud">Sokoban express : pousse les caisses sur la boue</small></span></a>
+<a class="game" href="rebonds/"><img src="rebonds/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🎱</span><span class="tx"><b data-en="Bouncy Pigs">Cochons Rebonds</b><small data-en="Aim and smash blocks with a pig barrage">Vise et casse les blocs avec une rafale de cochons</small></span></a>
+<a class="game" href="boue/"><img src="boue/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🟫</span><span class="tx"><b data-en="Mud.io">Boue.io</b><small data-en="Draw loops and steal the other pigs’ land">Trace des boucles et vole le territoire des autres cochons</small></span></a>
+<a class="game" href="armee/"><img src="armee/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🪖</span><span class="tx"><b data-en="Pig Army">Armée de Cochons</b><small data-en="Pick the right gates and topple the Giant Butcher">Choisis les bonnes portes et renverse le Boucher Géant</small></span></a>
+<a class="game" href="peche/"><img src="peche/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🎣</span><span class="tx"><b data-en="Deep Fishing">Pêche Profonde</b><small data-en="Dive without touching anything, catch it all going up">Descends sans rien toucher, remonte en attrapant tout</small></span></a>
+<a class="game" href="duel/"><img src="duel/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🍅</span><span class="tx"><b data-en="Pig Duel">Duel de Cochons</b><small data-en="Artillery duel: aim, mind the wind, rotten tomatoes">Duel d'artillerie : vise, gare au vent, tomates pourries</small></span></a>
+<a class="game" href="spirale/"><img src="spirale/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🌀</span><span class="tx"><b data-en="Spiral Pig">Cochon Spirale</b><small data-en="Spin the tower, fall through gaps, avoid the red">Tourne la tour, tombe par les trous, évite le rouge</small></span></a>
+<a class="game" href="saucisse/"><img src="saucisse/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🌭</span><span class="tx"><b data-en="Sausage.io">Saucisse.io</b><small data-en="Grow on the grill and make the others crash">Grandis sur le grill et fais foncer les autres saucisses</small></span></a>
+<a class="game" href="pepe/"><img src="pepe/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">👴</span><span class="tx"><b data-en="Grandpa Trampoline">Pépé Trampoline</b><small data-en="Bounce the grandparents, drop none">Fais rebondir les papis sans en laisser tomber un</small></span></a>
+<a class="game" href="fromage/"><img src="fromage/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🧀</span><span class="tx"><b data-en="Crazy Cheese">Fromage Fou</b><small data-en="A giant cheese wheel rolls down the mountain">Une meule géante dévale la montagne</small></span></a>
+<a class="game" href="poulpe/"><img src="poulpe/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🐙</span><span class="tx"><b data-en="Octopus DJ">Poulpe DJ</b><small data-en="Drop the beat with your tentacles">Mixe en rythme avec tes tentacules</small></span></a>
+<a class="game" href="mouton/"><img src="mouton/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🐑</span><span class="tx"><b data-en="Sheep Bowling">Mouton Bowling</b><small data-en="Roll a balled-up sheep into the pins">Lance un mouton en boule sur les quilles</small></span></a>
+<a class="game" href="boulangerie/"><img src="boulangerie/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🥖</span><span class="tx"><b data-en="Bakery Ninja">Boulangerie Ninja</b><small data-en="Slice flying baguettes, not the smelly socks">Tranche les baguettes au vol, pas les chaussettes</small></span></a>
+<a class="game" href="gateau/"><img src="gateau/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🎂</span><span class="tx"><b data-en="Hands Off the Cake">Pas Touche au Gâteau</b><small data-en="Slap the cake thieves, never Grandma">Tape les mains qui volent le gâteau, pas celle de mamie</small></span></a>
+<a class="game" href="bulles/"><img src="bulles/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🫧</span><span class="tx"><b data-en="Piggy Bubbles">Bulles à Cochons</b><small data-en="Match 3 bubbles to pop them">Groupe 3 bulles pareilles pour les éclater</small></span></a>
+<a class="game" href="curling/"><img src="curling/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🥌</span><span class="tx"><b data-en="Cheese Curling">Curling Fromage</b><small data-en="Slide your cheese wheel to the target and sweep like crazy">Lance ta meule dans la cible et balaie comme un fou</small></span></a>
+<a class="game" href="porcherie/"><img src="porcherie/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🏚️</span><span class="tx"><b data-en="Pigsty Defense">Défense de la Porcherie</b><small data-en="Build towers, protect the pigs from wolves">Place des tours, protège les cochons des loups</small></span></a>
+<a class="game" href="golf/"><img src="golf/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">⛳</span><span class="tx"><b data-en="Farm Golf">Golf à la Ferme</b><small data-en="9-hole mini golf, mind the mud pond">Mini-golf en 9 trous, gare à la mare à boue</small></span></a>
+<a class="game" href="lancer-saucisse/"><img src="lancer-saucisse/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🌭</span><span class="tx"><b data-en="Sausage Throw">Lancer de Saucisse</b><small data-en="Javelin, but with a sausage">Le javelot, mais avec une saucisse</small></span></a>
+<a class="game" href="sumo/"><img src="sumo/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🍙</span><span class="tx"><b data-en="Sumo Pig">Sumo Cochon</b><small data-en="Push every animal out of the ring">Pousse tous les animaux hors du cercle</small></span></a>
+<a class="game" href="tranche/"><img src="tranche/apercu.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ic">🔪</span><span class="tx"><b data-en="Butcher Slice">Tranche Charcutier</b><small data-en="Slice everything that flies, except piglets">Tranche tout ce qui vole, sauf les porcelets</small></span></a>
+<!--/JEUX--></div>
+<h2 data-en="For adults only">Réservé aux adultes</h2>
+<div class="list"><!--ADULTES-->
+<a class="game" href="rhum-runner/"><span class="ic">🍾</span><span class="tx"><b data-en="Rum Pig Runner">Cochon Rhum Runner</b><small data-en="60 seconds of tipsy running">60 secondes de course complètement bourrée</small></span></a>
+<a class="game" href="soiree/"><span class="ic">🥴</span><span class="tx"><b data-en="Drunk Way Home">Retour de Soirée</b><small data-en="Stagger home without falling">Rentre chez toi bourré sans tomber</small></span></a>
+<a class="game" href="barman/"><span class="ic">🍺</span><span class="tx"><b data-en="Bartender Rush">Barman Express</b><small data-en="Pour beers and cocktails to the perfect line">Sers bières et cocktails pile au bon niveau</small></span></a>
+<a class="game" href="apero/"><span class="ic">🍻</span><span class="tx"><b data-en="Pig Party">Apéro Cochon</b><small data-en="Party drinking game on one phone">Jeu d’apéro à plusieurs sur un téléphone</small></span></a>
+<a class="game" href="descente/"><span class="ic">🍺</span><span class="tx"><b data-en="Chug Contest">Concours de Descente</b><small data-en="Tournament: chug faster without burping">Tournoi : bois ta chope plus vite sans roter</small></span></a>
+<a class="game" href="pong/"><span class="ic">🏓</span><span class="tx"><b data-en="Pig Pong">Pong des Cochons</b><small data-en="Flick the ball into the cups">Lance la balle dans les gobelets d’un coup de doigt</small></span></a>
+<a class="game" href="trip/"><span class="ic">🍄</span><span class="tx"><b data-en="Pig Trip">Trip de Cochon</b><small data-en="Float through a psychedelic tunnel, avoid the bad trip">Plane dans un tunnel psychédélique sans bad trip</small></span></a>
+<!--/ADULTES--></div>
+<footer>Jackoin Studio · <a href="https://github.com/jackoin73/conchons-pirates">GitHub</a> · <a href="pirates/privacy.html" data-en="Privacy">Confidentialité</a></footer>
 <script>
-// La liste vient de commun/games.js : ajouter un jeu là-bas le fait apparaître ici.
-const LANG = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
-if (LANG === 'en') {
-  document.documentElement.lang = 'en'; document.title = 'Pig games';
-  document.getElementById('title').textContent = 'Pig games';
-  document.getElementById('sub').textContent = 'Pick a game. Everything runs in the browser, phones included.';
-  document.getElementById('privacy').textContent = 'Privacy';
-}
-const HOME = 'https://jackoin73.github.io/conchons-pirates/';
-const list = document.getElementById('list');
-for (const g of PIG_GAMES) {
-  let url = g.url.web; if (!url) continue;
-  if (url.startsWith(HOME)) url = url.slice(HOME.length) || './';   // lien relatif : marche aussi en local
-  const a = document.createElement('a'); a.className = 'game'; a.href = url;
-  const i = document.createElement('span'); i.className = 'ic'; i.textContent = g.icon;
-  const tx = document.createElement('div'); tx.className = 'tx';
-  const b = document.createElement('b'); b.textContent = g.name[LANG];
-  const s = document.createElement('small'); s.textContent = g.desc[LANG];
-  tx.append(b, s); a.append(i, tx); list.append(a);
+// La liste est écrite ici par outils/genere.js, à partir des jeu.json. Le français est dans la page, l'anglais dans data-en.
+if (!(navigator.language || 'fr').toLowerCase().startsWith('fr')) {
+  document.documentElement.lang = 'en'; document.title = 'Jackoin: free silly browser games';
+  for (const e of document.querySelectorAll('[data-en]')) e.textContent = e.dataset.en;
 }
 </script>
 </body>

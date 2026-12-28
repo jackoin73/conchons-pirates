@@ -33,6 +33,8 @@ Sinon, à la main :
 4. **Les zips** : `tools/build.sh <dossier-de-sortie>` dans le dossier du jeu. `sh outils/build-tout.sh` le trouve tout seul.
 5. **Les docs** : un `README.md` dans le dossier du jeu (règles, monétisation, fiche pour les portails).
 
+   Pour la pub (tout est automatique) : `"adulte": true` pour un jeu sur l'alcool ou la drogue (rangé en bas de l'accueil, jamais mis en avant), `"pub": false` pour ne pas l'envoyer aux moteurs de recherche. `node outils/apercus.js` fabrique `apercu.jpg`, l'image de l'accueil et des liens partagés. Les balises de partage (ligne `<!--WEB-->` de `index.html`) et `sitemap.xml` sont écrits par `outils/genere.js`, et le bouton « Défier un ami » vient de `commun/games.js`. Le `tools/build.sh` du jeu doit retirer la ligne `<!--WEB-->` des zips.
+
 Pour tester en local avec la liste à jour : `sh outils/synchro.sh` (sans commiter les fichiers qu'il modifie hors de ton dossier).
 
 Un jeu avec un serveur (comme `royale/`) suit le même principe : le jeu dans `<dossier>/public/`, le serveur dans `<dossier>/server/`, et son hébergement décrit dans son dossier.

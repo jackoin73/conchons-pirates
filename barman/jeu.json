@@ -10,5 +10,6 @@
     "en": "Pour beers and cocktails to the perfect line"
   },
   "genre": "service de bar arcade : remplir pile au bon niveau (adultes, voir son README pour les portails)",
-  "ordre": 270
+  "ordre": 270,
+  "adulte": true
 }

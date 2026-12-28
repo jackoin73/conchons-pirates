@@ -1,7 +1,7 @@
-# 🐷 Les jeux de cochons
+# 🐷 Jackoin : les jeux de cochons
 
 Une série de jeux web arcade pour téléphone, tous avec des cochons, réunis dans ce dépôt.
-Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
+Par Jackoin Studio. Page d'accueil (liste des jeux) : https://jackoin73.github.io/conchons-pirates/
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
 54 jeux.
