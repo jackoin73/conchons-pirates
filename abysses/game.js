@@ -546,11 +546,12 @@ function renderShop() {
 
 let gamesSinceAd = 0;
 function start() {
+  if (Portal.busy) return; // jamais de partie derrière une pub
   Snd.init(); newGame(); G.state = 'play'; show(null); texts(); hudScore = -1; hudUpdate();
   if (!save.tuto) hint(t().tap);
   Portal.gameplayStart();
 }
-function relaunch() { gamesSinceAd++; if (gamesSinceAd >= 3) { gamesSinceAd = 0; Portal.midgame(start); } else start(); }
+function relaunch() { if (Portal.busy) return; gamesSinceAd++; if (gamesSinceAd >= 3) { gamesSinceAd = 0; Portal.midgame(start); } else start(); }
 
 let lastEarn = 0;
 function gameOver() {
@@ -592,12 +593,15 @@ const keys = {};
 addEventListener('keydown', e => {
   keys[e.code] = true;
   if (['Space', 'Enter', 'ArrowDown', 'KeyS'].includes(e.code)) { if (!e.repeat) { if (G.state === 'result') relaunch(); else if (G.state === 'play') drop(); } e.preventDefault(); }
-  if (e.code === 'Escape' && G.state === 'play') pause();
+  if (e.code === 'Escape' || e.code === 'KeyP') { if (G.state === 'play') pause(); else if (G.state === 'pause' && !$('#pause').classList.contains('hide')) resumeGame(); }
 });
 addEventListener('keyup', e => { keys[e.code] = false; });
 setInterval(() => { if (G.state !== 'play') return; const d = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.KeyQ ? 1 : 0); if (d) G.aim = Math.max(0, Math.min(TW, G.aim + d * 6)); }, 16);
 addEventListener('contextmenu', e => e.preventDefault());
-function pause() { if (G.state !== 'play') return; G.state = 'pause'; Portal.gameplayStop(); show('#pause'); }
+function pause() { if (G.state !== 'play') return; G.state = 'pause'; holding = false; for (const k in keys) keys[k] = false; Portal.gameplayStop(); show('#pause'); }
+function resumeGame() { G.state = 'play'; show(null); Portal.gameplayStart(); }
+// Onglet caché ou iframe du portail qui perd le focus : portal.js coupe le son et appelle Portal.onHide → pause
+Portal.onHide = pause;
 
 function usePower(k) {
   if (G.state !== 'play') return;
@@ -618,7 +622,7 @@ $('#pBomb').onclick = () => usePower('bomb');
 $('#pShake').onclick = () => usePower('shake');
 $('#pPearl').onclick = () => usePower('pearl');
 $('#pauseBtn').onclick = pause;
-$('#pResume').onclick = () => { G.state = 'play'; show(null); Portal.gameplayStart(); };
+$('#pResume').onclick = resumeGame;
 $('#pQuit').onclick = () => { G.state = 'play'; finish(); };
 
 $('#playBtn').onclick = start;

@@ -206,14 +206,19 @@ const Kit = (() => {
     });
     addEventListener('keyup', e => { if (K.state === 'play' && G.key) G.key(e.code, false); });
     addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('visibilitychange', () => { if (document.hidden && G.blur) G.blur(); });
+    // Onglet caché ou iframe sans focus : pause (son coupé par portal.js)
+    Portal.onHide = () => {
+      if (K.state !== 'play' || K.paused) return;
+      K.paused = true; if (G.blur) G.blur(); Portal.gameplayStop();
+      Portal.pauseOverlay(LANG, () => { K.paused = false; last = 0; Portal.gameplayStart(); });
+    };
     addEventListener('resize', resize);
   }
 
   let last = 0;
   function loop(now) {
     const dt = Math.min(0.033, (now - last) / 1000 || 0); last = now; K.t += dt;
-    if (K.state === 'play') G.update(dt);
+    if (K.state === 'play' && !K.paused) G.update(dt);
     const cx = K.cx; cx.setTransform(K.DPR, 0, 0, K.DPR, 0, 0);
     G.draw(cx, K.W, K.H, dt);
     requestAnimationFrame(loop);

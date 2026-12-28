@@ -16,6 +16,7 @@ addEventListener('resize', resize); resize();
 // ---------- Textes ----------
 const TXT = {
   fr: {
+    paused: '⏸ Pause · touche pour reprendre',
     sub: 'Touche pour lâcher. Empile jusqu’à la lune !', play: 'EMPILER !', up: '🔧 Cuisine', hats: '👨‍🍳 Toques',
     stats: (b, r) => `Record : ${b} étages · Burgers : ${r}`, tap: 'Touche pour lâcher l’ingrédient', best: 'Record',
     upTitle: 'Cuisine', hatTitle: 'Toques', back: 'Retour', go: 'Empiler !', max: 'MAX', wear: 'Porter', worn: 'Portée',
@@ -40,6 +41,7 @@ const TXT = {
       ['🐦', 'Un pigeon', 'Rrrou. Rrrou. Burger.'], ['🤴', 'Le Roi Ketchup', 'Mon royaume pour un étage de plus !'], ['🧙', 'Le sorcier', 'Il me faut une chaussette pour ma potion.'], ['🐷', 'Tonton Cochon', 'Pas de bacon, par pitié.']],
   },
   en: {
+    paused: '⏸ Paused · tap to resume',
     sub: 'Tap to drop. Stack all the way to the moon!', play: 'STACK!', up: '🔧 Kitchen', hats: '👨‍🍳 Hats',
     stats: (b, r) => `Best: ${b} floors · Burgers: ${r}`, tap: 'Tap to drop the ingredient', best: 'Best',
     upTitle: 'Kitchen', hatTitle: 'Hats', back: 'Back', go: 'Stack!', max: 'MAX', wear: 'Wear', worn: 'Worn',
@@ -445,6 +447,7 @@ function render() {
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.033, (now - last) / 1000); last = now;
+  if (paused) { render(); requestAnimationFrame(loop); return; } // pause : rien n'avance
   if (G.state === 'run' || G.state === 'falling') step(dt); else G.t += dt;
   physics(dt);
   render();
@@ -528,13 +531,31 @@ function renderShop() {
   }
 }
 
+// ---------- Pause automatique : onglet caché ou iframe du portail qui perd le focus (Portal.onHide) ----------
+// La boucle n'avance plus la partie ; un toucher ou une touche reprend, sans saut (chrono remis à zéro).
+let paused = false, wasPlaying = false;
+const PAUSABLE = ['run', 'falling'];
+function pause() {
+  if (paused || !PAUSABLE.includes(G.state)) return;
+  paused = true; wasPlaying = Portal.playing; Portal.gameplayStop(); $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
+}
+function resume() {
+  if (!paused) return;
+  paused = false; last = performance.now(); $('#pauseOv').classList.add('hide'); if (wasPlaying) Portal.gameplayStart();
+}
+Portal.onHide = pause;
+$('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
+addEventListener('keydown', e => { if (!paused) return; e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) resume(); }, true);
+
 let runsSinceAd = 0;
 function start() {
+  if (Portal.busy) return; // jamais de partie derrière une pub
+  paused = false; $('#pauseOv').classList.add('hide');
   Snd.init(); if (!save.ord) newOrder(); newRun(); G.state = 'run'; show(null); $('#order').classList.remove('done');
   if (save.runs < 3) { hint(t().tap); setTimeout(() => hint(''), 2400); }
   texts(); hudUpdate(); Portal.gameplayStart();
 }
-function relaunch() { runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
+function relaunch() { if (Portal.busy) return; runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
 
 let lastEarn = 0;
 function gameOver() {
