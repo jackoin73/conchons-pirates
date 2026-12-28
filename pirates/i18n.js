@@ -170,8 +170,36 @@ const EN_RX = [
   [/^(.+) 🪙 JACKPOT$/, '$1 🪙 JACKPOT'], [/^(\d+) \/ (\d+)$/, '$1 / $2'],
 ];
 
-const _tCache = new Map();
+// Portails à pub (PEGI 12) : boire de l'alcool relève plutôt du PEGI 16, donc le rhum y devient une potion qui donne le tournis.
+// Les règles s'appliquent au texte final, en français et en anglais. Notre site et itch.io gardent le rhum.
+const SOFT = ['crazygames', 'poki', 'gd'].includes(window.CP_PLATFORM);
+const SOFT_RX = [
+  [/🍾/gu, '🧪'], [/🍺/gu, '🌀'], [/🥴/gu, '😵'],
+  [/Rhums bus/g, 'Potions bues'], [/Rhum\b/g, 'Potion'], [/RHUM\b/g, 'POTION'], [/Cave à rhum/g, 'Cave à potions'], [/rhums\b/g, 'potions'], [/rhum\b/g, 'potion'],
+  [/Mode bourré permanent/g, 'Tournis permanent'], [/l'ivresse monte/g, 'le tournis monte'], [/Ivresse/g, 'Tournis'],
+  [/est un peu pompette/g, 'a un peu le tournis'], [/Capitaine Pompette/g, 'Capitaine Tournis'], [/complètement bourré/g, 'en plein tournis'],
+  [/Alcoolique anonyme/g, 'Amateur de potions'], [/Foie de pirate/g, 'Estomac de pirate'], [/À LA VÔTRE !/g, 'ÇA PÉTILLE !'], [/CUL SEC !/g, 'ÇA PIQUE !'],
+  [/HIPS !|\*hic\*|HIC !/g, 'OUH LÀ !'], [/Mer de Sang/g, 'Mer Rouge'], [/tachées de sang/g, 'tachées de rouge'],
+  [/Rums drunk/g, 'Potions'], [/Always drunk/g, 'Always dizzy'], [/get drunk/g, 'get dizzy'], [/completely drunk/g, 'completely dizzy'], [/\bDrunk\b/g, 'Dizzy'],
+  [/\bRum\b/g, 'Potion'], [/\bRUM\b/g, 'POTION'], [/\brums\b/g, 'potions'], [/\brum\b/g, 'potion'], [/\btipsy\b/g, 'dizzy'], [/\bTipsy\b/g, 'Dizzy'],
+  [/, weed,/g, ','], [/, herbe,/g, ','],
+  [/Pirate's Liver/g, "Pirate's Stomach"], [/CHEERS!/g, 'FIZZY!'], [/BOTTOMS UP!/g, 'SPICY!'], [/HIC HIC!|HIC!/g, 'WHOA!'], [/Sea of Blood/g, 'Red Sea'], [/[Bb]lood-stained/g, 'Red-stained'],
+];
+const _softCache = new Map();
 function T(s) {
+  const t = translate(s);
+  if (!SOFT || typeof t !== 'string' || !t) return t;
+  let o = _softCache.get(t);
+  if (o === undefined) {
+    o = t; for (const [rx, rep] of SOFT_RX) o = o.replace(rx, rep);
+    if (_softCache.size > 3000) _softCache.clear();
+    _softCache.set(t, o);
+  }
+  return o;
+}
+
+const _tCache = new Map();
+function translate(s) {
   if (LANG === 'fr' || typeof s !== 'string' || !s) return s;
   const hit = EN[s]; if (hit !== undefined) return hit;
   if (!/[A-Za-zÀ-ÿ]{2}/.test(s)) return s;
@@ -188,7 +216,7 @@ function T(s) {
 // Traduction automatique de tout ce qui s'affiche
 (function installI18n() {
   document.documentElement.lang = LANG;
-  if (LANG === 'fr') return;
+  if (LANG === 'fr' && !SOFT) return;
   const ATTRS = ['placeholder', 'aria-label', 'title'];
   const fixNode = n => {
     if (n.nodeType === 3) { const v = n.data, t = T(v); if (t !== v) n.data = t; return; }
@@ -198,7 +226,7 @@ function T(s) {
   };
   const start = () => {
     fixNode(document.body);
-    document.title = 'Pirate Pigs';
+    if (LANG !== 'fr') document.title = 'Pirate Pigs';
     new MutationObserver(ms => {
       for (const m of ms) {
         if (m.type === 'characterData') fixNode(m.target);

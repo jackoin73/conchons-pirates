@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const out = process.argv[2];
 (async () => {
-  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+  const b = await chromium.launch();
   for (const [name, w, h] of [['cover-landscape-1920x1080', 1920, 1080], ['cover-portrait-800x1200', 800, 1200], ['cover-square-800x800', 800, 800]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: 'en-US' });
     await ctx.route('**/crazygames-sdk-v3.js', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
@@ -20,7 +20,15 @@ const out = process.argv[2];
     });
     await p.evaluate(() => { const g = window.__game; for (const s of g.ships) if (s.team === 1) { s.T = Object.assign({}, s.T, { speed: 0 }); s.hp = s.maxHp = 99999; } });
     await p.waitForTimeout(2300);
-    await p.evaluate(() => { input.fire = false; window.__game.state = 'pause'; });
+    // une bordée de cochons bien visible, et aucun texte autre que le titre (règle de CrazyGames)
+    await p.evaluate(() => {
+      input.fire = false; const g = window.__game, P = g.player;
+      g.state = 'pause'; g.texts = []; g.swimmers = []; g.bombs = [];
+      const src = g.pigs[0]; if (!src) throw new Error('aucun cochon en vol');
+      const u = Math.min(W, H) / ZOOM;
+      g.pigs = [[0.26, -0.10, 34], [0.34, 0.08, 46], [0.22, 0.22, 40], [-0.24, 0.10, 44], [-0.32, -0.06, 36], [-0.2, 0.27, 50]].map(([x, y, z], i) =>
+        Object.assign({}, src, { x: P.x + x * u, y: P.y + y * u, z, vx: (x > 0 ? 1 : -1) * 300, vy: 60, wing: i, r: src.r }));
+    });
     await p.addStyleTag({ content: `#hud, .overlay, #toast, #announce, #pause { display: none !important; }
       #coverTitle { position: fixed; left: 0; right: 0; top: 4%; text-align: center; font-family: "Arial Black", "Trebuchet MS", sans-serif; font-weight: 900;
         font-size: ${Math.round(Math.min(w, h) * 0.16)}px; line-height: 0.95; color: #ffd166; -webkit-text-stroke: ${Math.round(Math.min(w, h) * 0.012)}px #1a1a1a;
