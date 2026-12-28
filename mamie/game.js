@@ -17,6 +17,7 @@ addEventListener('resize', resize); resize();
 const TXT = {
   fr: {
     paused: '⏸ Pause · touche pour reprendre',
+    title: ['Mamie', 'Turbo'],
     sub: 'Mamie s’évade de la maison de retraite. Rien ne l’arrêtera.', play: 'FONCER !', up: '🔧 Améliorer', skins: '🦽 Fauteuils',
     rocket: '📺 Départ fusée', rocketSub: 'Commence à 500 m en turbo', rocketOn: '🚀 Départ fusée prêt !',
     stats: (b, m) => `Record : ${b} pts · Plus loin : ${m} m`, tap: 'Glisse le doigt pour esquiver', best: 'Record',
@@ -34,6 +35,7 @@ const TXT = {
   },
   en: {
     paused: '⏸ Paused · tap to resume',
+    title: ['Turbo', 'Granny'],
     sub: 'Granny is escaping the retirement home. Nothing will stop her.', play: 'GO GO GO!', up: '🔧 Upgrades', skins: '🦽 Wheelchairs',
     rocket: '📺 Rocket start', rocketSub: 'Start at 500 m in turbo', rocketOn: '🚀 Rocket start ready!',
     stats: (b, m) => `Best: ${b} pts · Furthest: ${m} m`, tap: 'Slide your finger to dodge', best: 'Best',
@@ -473,7 +475,8 @@ const giftAmt = () => 60 + Math.round(save.best / 100);
 function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); return; } h.textContent = s; h.classList.remove('hide'); }
 
 function texts() {
-  const T = t(); document.documentElement.lang = LANG;
+  const T = t(); document.documentElement.lang = LANG; document.title = T.title.join(' ');
+  { const h = $('#menu h1'); h.textContent = T.title[0]; const sp = document.createElement('span'); sp.textContent = T.title[1]; h.append(sp); }
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#skinBtn').textContent = T.skins;
   $('#mStats').textContent = T.stats(save.best, save.far); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   const rb = $('#rocketBtn'); rb.textContent = rocketReady ? T.rocketOn : T.rocket; rb.disabled = rocketReady;
