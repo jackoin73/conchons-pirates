@@ -51,10 +51,11 @@ if (R.includes(A) && R.includes(B)) {
   wr('README.md', R.slice(0, a) + head + `${games.length} jeux.\n\n| Jeu | Dossier | Jouer | Genre |\n|---|---|---|---|\n${rows.join('\n')}\n` + R.slice(b));
 }
 
-// 4. Recopier commun/*.js dans chaque jeu qui en a une copie
+// 4. Recopier commun/*.js dans chaque jeu qui en a une copie (sauf les versions propres à un jeu, listées ici)
+const GARDER = ['pirates/portal.js', 'royale/public/portal.js'];
 for (const f of fs.readdirSync(path.join(ROOT, 'commun')).filter(f => f.endsWith('.js'))) {
   const src = rd('commun/' + f);
-  for (const d of fs.readdirSync(ROOT)) for (const t of [`${d}/${f}`, `${d}/public/${f}`]) if (d !== 'commun' && fs.existsSync(path.join(ROOT, t))) wr(t, src);
+  for (const d of fs.readdirSync(ROOT)) for (const t of [`${d}/${f}`, `${d}/public/${f}`]) if (d !== 'commun' && !GARDER.includes(t) && fs.existsSync(path.join(ROOT, t))) wr(t, src);
 }
 
 // 5. Polices : commun/fonts/ dans chaque jeu qui les utilise (jamais Google Fonts, qui reçoit l'IP des joueurs),

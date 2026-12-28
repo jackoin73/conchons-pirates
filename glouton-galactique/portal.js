@@ -70,3 +70,33 @@ const Portal = {
   rewarded(cb) { this._ad('rewarded', cb); },
   midgame(next) { this._ad('midgame', () => next()); },
 };
+
+// ---------- Règles des portails, communes à tous les jeux ----------
+// 1. Pendant une pub, le clavier et les touchers ne vont pas au jeu (sinon Entrée relance une partie derrière la pub).
+// 2. Quand l'onglet est caché ou que l'iframe du portail perd le focus, tout le son du jeu se coupe,
+//    et le jeu est prévenu par Portal.onHide (pour se mettre en pause s'il le veut) ; il revient au retour.
+(() => {
+  const block = e => { if (Portal.busy) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); } };
+  for (const ev of ['keydown', 'keyup', 'pointerdown', 'touchstart', 'mousedown']) addEventListener(ev, block, true);
+  // On garde la liste des AudioContext créés par le jeu pour pouvoir les couper tous
+  const ctxs = [];
+  for (const k of ['AudioContext', 'webkitAudioContext']) {
+    const C = window[k]; if (!C || C.__portal) continue;
+    const W = function (...a) { const c = new C(...a); ctxs.push(c); return c; };
+    W.prototype = C.prototype; W.__portal = true; window[k] = W;
+  }
+  let away = false;
+  const hide = () => {
+    if (away) return; away = true;
+    for (const c of ctxs) try { if (c.state === 'running') { c.suspend(); c.__portalOff = true; } } catch (e) {}
+    try { Portal.onHide && Portal.onHide(); } catch (e) {}
+  };
+  const show = () => {
+    if (!away || document.hidden) return; away = false;
+    if (!Portal.busy) for (const c of ctxs) try { if (c.__portalOff) { c.__portalOff = false; c.resume(); } } catch (e) {}
+    try { Portal.onShow && Portal.onShow(); } catch (e) {}
+  };
+  document.addEventListener('visibilitychange', () => document.hidden ? hide() : show());
+  addEventListener('blur', hide); addEventListener('focus', show);
+  addEventListener('pagehide', hide);
+})();
