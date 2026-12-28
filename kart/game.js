@@ -13,6 +13,7 @@ addEventListener('resize', resize); resize();
 // ---------- Textes ----------
 const TXT = {
   fr: {
+    title: 'Cochon Kart', titleHtml: 'Cochon<span>Kart</span>', paused: '⏸ Pause · touche pour reprendre',
     sub: 'Tiens un virage pour déraper, lâche pour le turbo !', play: 'COURIR !', up: '🔧 Améliorer', karts: '🛒 Karts',
     stats: (c, w) => `Trophées : ${c} · Victoires : ${w}`, tracks: 'Circuits', back: 'Retour', go: 'Courir !', max: 'MAX', wear: 'Choisir', worn: 'Choisi',
     lap: 'Tour', last: 'DERNIER TOUR !', place: ['1er', '2e', '3e', '4e', '5e', '6e'], res: ['VICTOIRE !', 'Bien joué !', 'Sur le podium !', 'Pas mal…', 'Aïe…', 'Lanterne rouge !'],
@@ -31,6 +32,7 @@ const TXT = {
     bots: ['Jambonneau', 'Saucisson', 'Truffe', 'Lardon', 'Rillette'], you: 'Toi',
   },
   en: {
+    title: 'Pig Kart', titleHtml: 'Pig<span>Kart</span>', paused: '⏸ Paused · tap to resume',
     sub: 'Hold a turn to drift, let go for a turbo!', play: 'RACE!', up: '🔧 Upgrades', karts: '🛒 Karts',
     stats: (c, w) => `Trophies: ${c} · Wins: ${w}`, tracks: 'Tracks', back: 'Back', go: 'Race!', max: 'MAX', wear: 'Pick', worn: 'Picked',
     lap: 'Lap', last: 'FINAL LAP!', place: ['1st', '2nd', '3rd', '4th', '5th', '6th'], res: ['VICTORY!', 'Well done!', 'On the podium!', 'Not bad…', 'Ouch…', 'Dead last!'],
@@ -440,7 +442,7 @@ function world() {
   const def = TR.def, me = G.me;
   cx.fillStyle = def.ground; cx.fillRect(-60, -60, W + 120, H + 120);
   cx.save();
-  cx.translate(W / 2, H * (W < H ? 0.66 : 0.72)); cx.rotate(-G.camA - Math.PI / 2); cx.scale(K, K); cx.translate(-G.camX, -G.camY);
+  cx.translate(W / 2, H * (W < H ? 0.66 : 0.58)); // paysage : le kart reste au-dessus du bouton bonus cx.rotate(-G.camA - Math.PI / 2); cx.scale(K, K); cx.translate(-G.camX, -G.camY);
   // sol animé (vagues / lave)
   if (def.deadly) {
     cx.strokeStyle = def.lava ? '#ffcf3f66' : '#ffffff33'; cx.lineWidth = 4;
@@ -507,7 +509,7 @@ function mini() {
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.033, (now - last) / 1000); last = now;
-  if (G.state === 'race') { for (let i = 0; i < 2; i++) step(dt / 2); hud(); if (G.me.done) { G.endT += dt; if (G.endT > 2 && G.state === 'race') results(); } }
+  if (G.state === 'race') { if (!paused) { for (let i = 0; i < 2; i++) step(dt / 2); hud(); if (G.me.done) { G.endT += dt; if (G.endT > 2 && G.state === 'race') results(); } } }
   else if (TR) { G.t += dt; for (const k of G.karts) { k.done = true; stepKart(k, dt); } }
   for (const q of G.parts) { q.life -= dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.95; q.vy *= 0.95; }
   G.parts = G.parts.filter(q => q.life > 0); if (G.parts.length > 500) G.parts.splice(0, G.parts.length - 500);
@@ -537,8 +539,28 @@ addEventListener('pointerdown', e => {
 });
 addEventListener('pointermove', e => { if (touches.has(e.pointerId)) touches.set(e.pointerId, e.clientX); });
 for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => touches.delete(e.pointerId));
-addEventListener('blur', () => { touches.clear(); keys.l = keys.r = false; });
+addEventListener('blur', () => { touches.clear(); keys.l = keys.r = false; pause(); });
+// Pause automatique (onglet caché, iframe du portail qui perd le focus) : la course s'arrête et le son se coupe
+let paused = false;
+function pause() {
+  if (document.hidden && Snd.ac) Snd.ac.suspend();
+  if (G.state !== 'race' || paused) return;
+  paused = true; touches.clear(); keys.l = keys.r = false; if (Snd.ac) Snd.ac.suspend();
+  $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
+}
+function resume() {
+  if (!paused) return;
+  paused = false; last = performance.now(); $('#pauseOv').classList.add('hide');
+  if (Snd.ac && !Portal.busy) Snd.ac.resume();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pause();
+  else if (!paused && Snd.ac && !Portal.busy) Snd.ac.resume();
+});
+$('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
 addEventListener('keydown', e => {
+  if (Portal.busy) { e.preventDefault(); return; } // pas de relance de course derrière une pub
+  if (paused) { resume(); e.preventDefault(); return; }
   const c = e.code;
   if (['ArrowLeft', 'KeyA', 'KeyQ'].includes(c)) keys.l = true;
   else if (['ArrowRight', 'KeyD'].includes(c)) keys.r = true;
@@ -571,6 +593,7 @@ function hud() {
 
 function texts() {
   const T = t(); document.documentElement.lang = LANG;
+  document.title = T.title; $('#menu h1').innerHTML = T.titleHtml;
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#kartBtn').textContent = T.karts;
   $('#mStats').textContent = T.stats(trophies(), save.wins); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home; $('#rNext').textContent = T.next;
