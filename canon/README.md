@@ -58,4 +58,7 @@ Poki sélectionne ses jeux. Inscris-toi sur [developers.poki.com](https://develo
 Depuis ce dossier, avec un serveur local sur le port 8099 (`npx http-server -p 8099`) :
 
 - `sh tools/build.sh <dossier>` : zips CrazyGames et Poki ;
-- `node tools/covers.js <dossier>` : les 3 couvertures.
+- `node tools/covers.js <dossier>` : les 3 couvertures ;
+- `node tools/video.js <dossier>` : les 2 vidéos de 18 s sans son (paysage et portrait) demandées par CrazyGames.
+
+Les polices (`fonts/`, licence OFL) sont servies avec le jeu : rien n'est chargé chez Google.
