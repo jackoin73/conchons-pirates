@@ -134,7 +134,7 @@ function onMsg(data) {
     G.loot.clear(); for (const l of m.loot) G.loot.set(l[0], { id: l[0], k: l[1], x: l[2], y: l[3], b: Math.random() * 6 });
     G.proj.clear(); G.snaps = [];
     $('over').classList.add('hidden');
-    Portal.room(G.code, true);
+    Portal.room(G.code, !!G.code && !G.offline);
     if (!G.playing) banner(T('joinNext'), 3000);
     else if (G.phase === 'play') Portal.gameplayStart(); // arrivée dans une manche déjà lancée
   } else if (m.t === 'dead') {
