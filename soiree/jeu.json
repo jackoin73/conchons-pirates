@@ -10,5 +10,6 @@
     "en": "Stagger home without falling"
   },
   "genre": "équilibre arcade : rentrer bourré à 4 h du matin (adultes, voir son README pour les portails)",
-  "ordre": 110
+  "ordre": 110,
+  "adulte": true
 }

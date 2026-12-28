@@ -24,6 +24,7 @@ import sys
 out, tag, strict = sys.argv[1:]
 s = open('index.html').read()
 assert '<!--SDK-->' in s
+s = ''.join(l for l in s.splitlines(True) if not l.startswith('<!--WEB-->'))  # balises de partage : version web seulement
 s = s.replace('<!--SDK-->', tag)
 if strict == '1':
     gab = '<script src="gab.js"></script>\n'
