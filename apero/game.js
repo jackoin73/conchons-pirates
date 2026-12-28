@@ -8,6 +8,7 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.r
 // ---------- Textes ----------
 const TXT = {
   fr: {
+    paused: '⏸ Pause · touche pour reprendre',
     sub: 'Le jeu d’apéro sur un seul téléphone. Ajoute les joueurs et fais tourner !', ph: 'Prénom du joueur', go: 'C’EST PARTI !', need: 'Il faut au moins 2 joueurs',
     modeA: '🍺 Avec alcool', modeB: '🥤 Sans alcool', next: 'Suivant', home: 'Quitter la partie ?', more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons', back: 'Retour', demo: 'Publicité (démo)',
     modo: 'Pour adultes. L’abus d’alcool est dangereux pour la santé : bois avec modération, alterne avec de l’eau, et personne ne prend le volant. Personne n’est obligé de boire : une gorgée peut toujours se remplacer par un gage.',
@@ -25,6 +26,7 @@ const TXT = {
     cats: ['Marques de bière', 'Cocktails', 'Fromages', 'Mots qui riment avec « cochon »', 'Excuses pour rentrer tard', 'Choses qu’on trouve dans un bar', 'Chanteurs français', 'Insultes de pirate', 'Animaux de la ferme', 'Plats qui font roter', 'Prénoms en M', 'Choses qui collent'],
   },
   en: {
+    paused: '⏸ Paused · tap to resume',
     sub: 'The party game on one phone. Add players and pass it around!', ph: 'Player name', go: 'LET’S GO!', need: 'You need at least 2 players',
     modeA: '🍺 With alcohol', modeB: '🥤 Alcohol-free', next: 'Next', home: 'Quit the game?', more: '🐷 More pig games', moreT: 'Pig games', back: 'Back', demo: 'Advertisement (demo)',
     modo: 'For adults. Drink responsibly: alternate with water, and nobody drives. Nobody has to drink: a sip can always be swapped for a dare.',
@@ -150,14 +152,35 @@ $('#moreBack').onclick = () => { $('#more').classList.add('hide'); $('#home').cl
 
 // ---------- Partie ----------
 let deck = [], count = 0, rule = null, cur = null, timers = [];
-const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
-const later = (f, ms) => timers.push(setTimeout(f, ms));
+// Minuteries de la carte en cours (mèche de la bombe, duel, roue) : elles s'arrêtent pendant la pause
+let paused = false, pausedAt = 0, pausedTotal = 0, frozen = [];
+const clock = () => (paused ? pausedAt : performance.now()) - pausedTotal;
+const arm = x => { x.id = setTimeout(() => { timers = timers.filter(y => y !== x); x.f(); }, Math.max(0, x.at - clock())); };
+const clearTimers = () => { timers.forEach(x => clearTimeout(x.id)); timers = []; };
+const later = (f, ms) => { const x = { f, at: clock() + ms }; timers.push(x); if (!paused) arm(x); };
+// Pause automatique : onglet caché ou iframe du portail qui perd le focus (Portal.onHide), seulement si un mini-jeu tourne
+function pause() {
+  if (paused || !timers.length || $('#card').classList.contains('hide')) return;
+  paused = true; pausedAt = performance.now(); timers.forEach(x => clearTimeout(x.id));
+  frozen = document.getAnimations ? document.getAnimations().filter(a => a.playState === 'running') : []; frozen.forEach(a => a.pause()); // la roue s'arrête aussi
+  $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
+}
+function resume() {
+  if (!paused) return;
+  pausedTotal += performance.now() - pausedAt; paused = false; $('#pauseOv').classList.add('hide');
+  frozen.forEach(a => { try { a.play(); } catch (e) {} }); frozen = []; timers.forEach(arm);
+}
+Portal.onHide = pause;
+$('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
+addEventListener('keydown', e => { if (!paused) return; e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) resume(); }, true);
 function build() { deck = shuffle(CARDS.map((c, i) => i)); }
 function fill(s, A, B) {
   const T = t();
   return s.replace(/\{A\}/g, A).replace(/\{B\}/g, B).replace(/\{([123])\}/g, (m, n) => '<b>' + T.sip(+n, save.soft) + '</b>');
 }
 function nextCard() {
+  if (Portal.busy) return; // pas de carte tirée derrière une pub
+  if (paused) resume();
   clearTimers(); count++;
   if (count > 1 && count % 30 === 0) { Portal.gameplayStop(); Portal.midgame(() => { Portal.gameplayStart(); draw(); }); return; }
   draw();
@@ -197,9 +220,9 @@ function bombe(Z) {
     b.remove(); const bo = document.createElement('div'); bo.id = 'bomb'; bo.textContent = '💣';
     const pass = document.createElement('button'); pass.className = 'half'; pass.textContent = T.bombePass; pass.onclick = () => { oink(); vib(30); };
     Z.append(bo, pass);
-    const end = Date.now() + (12 + Math.random() * 28) * 1000;
+    const end = clock() + (12 + Math.random() * 28) * 1000;
     const tick = () => {
-      const left = end - Date.now();
+      const left = end - clock();
       if (left <= 0) { bo.textContent = '💥'; bo.className = 'boom'; pass.remove(); $('#cText').innerHTML = fill(T.boom); snd('sawtooth', 200, 40, 0.8, 0.35); vib([200, 80, 300]); $('#cNext').classList.remove('hide'); return; }
       snd('square', 1200, 1100, 0.03, 0.08); later(tick, Math.max(120, Math.min(700, left / 18)));
     };
@@ -243,7 +266,7 @@ $('#goBtn').onclick = () => {
 };
 $('#cNext').onclick = nextCard;
 $('#cSkip').onclick = nextCard;
-$('#cHome').onclick = () => { clearTimers(); cur = null; Portal.gameplayStop(); $('#card').classList.add('hide'); $('#home').classList.remove('hide'); renderHome(); };
+$('#cHome').onclick = () => { if (paused) resume(); clearTimers(); cur = null; Portal.gameplayStop(); $('#card').classList.add('hide'); $('#home').classList.remove('hide'); renderHome(); };
 
 (async () => {
   await Portal.init();
