@@ -11,7 +11,7 @@ sed -e "s#__TITRE__#$2#" -e "s#__DESC__#$3#" outils/modele-arcade/index.html > "
 cp outils/modele-arcade/tools/build.sh "$D/tools/"
 cp commun/cochon-arcade.js commun/games.js "$D/"
 cp -r commun/fonts "$D/"
-cp canon/portal.js "$D/"
+cp commun/portal.js "$D/"
 cat > "$D/jeu.json" <<JSON
 {
   "id": "$D",
