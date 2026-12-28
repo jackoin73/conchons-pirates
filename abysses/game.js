@@ -35,6 +35,7 @@ const ptsFor = k => (k + 1) * (k + 2) * 5; // points d'une fusion qui crée le p
 // ---------- Textes ----------
 const TXT = {
   fr: {
+    title: ['Fusion', 'des Abysses'],
     sub: 'Deux pareils fusionnent. Atteins le Kraken-cochon !', play: 'PLONGER !', shop: '🧰 Bazar', themes: '🎨 Aquariums',
     stats: (b, g, k) => `Record : ${b} pts · Parties : ${g} · Krakens : ${k}`, best: 'Record', tap: 'Glisse puis lâche !',
     shopT: 'Bazar des abysses', themeT: 'Aquariums', back: 'Retour', go: 'Plonger !', use: 'Choisir', used: 'Choisi',
@@ -51,6 +52,7 @@ const TXT = {
     adPw: '📺 Pub = 1 gratuit', armed: { bomb: 'Mine prête : lâche-la !', pearl: 'Perle prête : lâche-la !' }, gotPw: 'Pouvoir offert !', firstBonus: b => `+${b} 🦪 découverte`,
   },
   en: {
+    title: ['Abyss', 'Merge'],
     sub: 'Two alike merge. Reach the Kraken-pig!', play: 'DIVE!', shop: '🧰 Shop', themes: '🎨 Tanks',
     stats: (b, g, k) => `Best: ${b} pts · Games: ${g} · Krakens: ${k}`, best: 'Best', tap: 'Slide and release!',
     shopT: 'Abyss shop', themeT: 'Tanks', back: 'Back', go: 'Dive!', use: 'Use', used: 'In use',
@@ -501,7 +503,8 @@ function powersUI() {
   }
 }
 function texts() {
-  const T = t(); document.documentElement.lang = LANG;
+  const T = t(); document.documentElement.lang = LANG; document.title = T.title.join(' ');
+  { const h = $('#menu h1'); h.textContent = T.title[0]; const sp = document.createElement('span'); sp.textContent = T.title[1]; h.append(sp); }
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#shopBtn').textContent = T.shop; $('#themeBtn').textContent = T.themes;
   $('#mStats').textContent = T.stats(save.best, save.games, save.krakens); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rShop').textContent = T.shop; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;

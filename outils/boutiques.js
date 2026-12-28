@@ -2,6 +2,7 @@
 //   node outils/boutiques.js itch [dossier]                    pack à vendre + démo jouable sur la page itch.io
 //   node outils/boutiques.js licence <jeu> [dossier]         version sans pub, sans lien ni nom de site, pour un acheteur de licence
 //   node outils/boutiques.js gm <jeu> <gameId> [dossier]       un jeu pour GameMonetize (gameId = donné par leur site)
+//   node outils/boutiques.js gamepix <jeu> [dossier]         un jeu pour GamePix (aucun numéro à demander avant)
 // Les jeux ne sont pas modifiés : tout est fait dans une copie temporaire.
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
@@ -80,4 +81,11 @@ if (cible === 'itch') {
   const T = tmp();
   copie(jeu, T, 'gamemonetize.js', '<script>window.GM_GAME_ID=' + JSON.stringify(id) + ';</script>'); liens(T, []);
   zip(T, path.join(out, jeu + '-gamemonetize.zip')); fs.rmSync(T, { recursive: true });
-} else { console.error('usage : node outils/boutiques.js itch|licence|gm …'); process.exit(1); }
+} else if (cible === 'gamepix') {
+  const [jeu, sortie] = args;
+  if (!jeu) { console.error('usage : node outils/boutiques.js gamepix <jeu> [dossier]'); process.exit(1); }
+  const out = path.resolve(sortie || path.join(ROOT, 'dist/gamepix')); fs.mkdirSync(out, { recursive: true });
+  const T = tmp();
+  copie(jeu, T, 'gamepix.js', "<script>window.GamePixConfig={lifecycle:'manual'};</script>\n<script src=\"https://integration.gamepix.com/sdk/v3/gamepix.sdk.js\"></script>"); liens(T, []);
+  zip(T, path.join(out, jeu + '-gamepix.zip')); fs.rmSync(T, { recursive: true });
+} else { console.error('usage : node outils/boutiques.js itch|licence|gm|gamepix …'); process.exit(1); }

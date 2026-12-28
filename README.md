@@ -102,7 +102,7 @@ Voir [AJOUTER-UN-JEU.md](AJOUTER-UN-JEU.md).
 
 - Un jeu : depuis son dossier, `sh tools/build.sh ...` (voir son README).
 - Tous les jeux d'un coup : `sh outils/build-tout.sh` (ajouter `SERVER=wss://cochon-royale.onrender.com/ws` devant pour que Cochon Royale se connecte au serveur). Les zips arrivent dans `dist/<jeu>/`, qui n'est pas versionné.
-- Autres boutiques (pack itch.io, GameMonetize, version licence) : `node outils/boutiques.js`, voir [outils/boutiques/README.md](outils/boutiques/README.md).
+- Autres boutiques (pack itch.io, GameMonetize, GamePix, version licence) : `node outils/boutiques.js`, voir [outils/boutiques/README.md](outils/boutiques/README.md).
 
 ## Hébergement
 
