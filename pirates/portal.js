@@ -11,7 +11,7 @@ const STRICT = ['crazygames', 'poki', 'gd'].includes(PLATFORM);
 const DONATE_URL = '';
 
 const Ads = {
-  kind: 'none', sdk: null, env: 'none', ready: false, busy: false, gdReward: false,
+  kind: 'none', sdk: null, env: 'none', ready: false, busy: false, gdReward: false, cloud: null,
   async init() {
     try {
       if (window.PokiSDK) {
@@ -33,6 +33,7 @@ const Ads = {
         await S.init();
         this.kind = 'crazygames'; this.sdk = S; this.env = S.environment;
         this.ready = this.env === 'crazygames' || this.env === 'local';
+        if (this.ready && S.data) useCloudSave(S.data);
       }
     } catch (e) { this.ready = false; }
     if (typeof refreshAdButtons === 'function') refreshAdButtons();
