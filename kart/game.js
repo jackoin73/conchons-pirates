@@ -442,7 +442,7 @@ function world() {
   const def = TR.def, me = G.me;
   cx.fillStyle = def.ground; cx.fillRect(-60, -60, W + 120, H + 120);
   cx.save();
-  cx.translate(W / 2, H * (W < H ? 0.66 : 0.58)); // paysage : le kart reste au-dessus du bouton bonus cx.rotate(-G.camA - Math.PI / 2); cx.scale(K, K); cx.translate(-G.camX, -G.camY);
+  cx.translate(W / 2, H * (W < H ? 0.66 : 0.58)); cx.rotate(-G.camA - Math.PI / 2); cx.scale(K, K); cx.translate(-G.camX, -G.camY); // paysage : le kart reste au-dessus du bouton bonus
   // sol animé (vagues / lave)
   if (def.deadly) {
     cx.strokeStyle = def.lava ? '#ffcf3f66' : '#ffffff33'; cx.lineWidth = 4;
