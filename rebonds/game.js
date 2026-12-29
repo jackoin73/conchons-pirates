@@ -11,9 +11,9 @@ const A = Arcade.create({
   revive: (A) => { G.blocks = G.blocks.filter(b => b.r < ROWS - 4); G.items = G.items.filter(b => b.r < ROWS - 4); G.phase = 'aim'; A.hint(''); },
   txt: {
     fr: { sub: 'Vise, lâche la rafale de cochons, casse tout !', tap: 'Glisse pour viser, lâche pour tirer', fast: 'Maintiens pour accélérer', turn: 'Tour', balls: 'cochons',
-      info: (s) => `Tour atteint : ${s}`, bomb: 'BOUM !', combo: 'Combo' },
+      info: (s) => `Tour atteint : ${s}`, bomb: 'BOUM !', combo: 'Combo', perfect: '✨ PARFAIT ✨' },
     en: { sub: 'Aim, release the pig barrage, smash everything!', tap: 'Drag to aim, release to shoot', fast: 'Hold to speed up', turn: 'Turn', balls: 'pigs',
-      info: (s) => `Reached turn: ${s}`, bomb: 'BOOM!', combo: 'Combo' },
+      info: (s) => `Reached turn: ${s}`, bomb: 'BOOM!', combo: 'Combo', perfect: '✨ PERFECT ✨' },
   },
   ups: [
     { k: 'balls', ic: '🐷', base: 80, max: 5, name: { fr: 'Portée de porcelets', en: 'Piglet litter' }, desc: { fr: '+1 cochon au départ', en: '+1 pig at start' } },
@@ -163,7 +163,7 @@ function update(A, dt) {
   if (G.queue === 0 && G.balls.length && G.balls.every(b => b.home)) {
     G.balls = []; G.lx = G.nextLx ?? G.lx; A.hint('');
     if (G.combo >= 25) { A.banner(A.t().combo + ' x' + G.combo); Portal.happy(); }
-    if (!G.blocks.length) { A.run.coins += 5; A.banner('✨ PARFAIT ✨'); A.Snd.win(); }
+    if (!G.blocks.length) { A.run.coins += 5; A.banner(A.t().perfect); A.Snd.win(); }
     newRow(A);
     if (G.phase === 'fly') G.phase = 'aim';
   }

@@ -59,12 +59,16 @@ function next(A) {
   G.peek = Math.max(0.6, 2.2 - G.lvl * 0.12) + A.lv('peek') * 0.4; G.cards.forEach(c => c.up = 1);
   if (G.lvl > 1) A.banner(A.t().lvl + ' ' + G.lvl, null, 800);
 }
+// nombre de colonnes choisi selon le format de l'écran : celui qui donne les plus grandes cartes
 function geo() {
-  const top = 80, bot = A.H - 30, gap = 8, w = Math.min(96, (A.W - 20 - gap * (G.cols - 1)) / G.cols, ((bot - top - gap * (G.rows - 1)) / G.rows) / 1.25);
-  const h = w * 1.25, ox = (A.W - (w * G.cols + gap * (G.cols - 1))) / 2, oy = top + (bot - top - (h * G.rows + gap * (G.rows - 1))) / 2;
-  return { w, h, gap, ox, oy };
+  const top = 80, bot = A.H - 30, gap = 8, tot = G.cards.length;
+  const fit = (cols) => { const rows = Math.ceil(tot / cols); return Math.min(96, (A.W - 20 - gap * (cols - 1)) / cols, ((bot - top - gap * (rows - 1)) / rows) / 1.25); };
+  let cols = 3; for (let c = 2; c <= Math.min(tot, 10); c++) if (fit(c) > fit(cols) + 0.5) cols = c;
+  const rows = Math.ceil(tot / cols), w = fit(cols);
+  const h = w * 1.25, ox = (A.W - (w * cols + gap * (cols - 1))) / 2, oy = top + (bot - top - (h * rows + gap * (rows - 1))) / 2;
+  return { w, h, gap, ox, oy, cols };
 }
-function cardPos(i) { const q = geo(), c = i % G.cols, r = i / G.cols | 0; return [q.ox + c * (q.w + q.gap) + q.w / 2, q.oy + r * (q.h + q.gap) + q.h / 2]; }
+function cardPos(i) { const q = geo(), c = i % q.cols, r = i / q.cols | 0; return [q.ox + c * (q.w + q.gap) + q.w / 2, q.oy + r * (q.h + q.gap) + q.h / 2]; }
 function tap(A, x, y) {
   if (G.win || G.peek > 0 || G.lock > 0) return;
   const q = geo();
@@ -88,11 +92,11 @@ function resolve(A) {
     G.combo++; const g = 1 + A.lv('gold') * 0.2, coins = Math.round((1 + Math.min(4, G.combo - 1)) * g);
     A.run.coins += coins; G.open = []; A.Snd.oink(); A.Snd.coin();
     G.lock = 0.35;
-    setTimeout(() => { if (!G) return; ca.gone = cb.gone = true; for (const i of [a, b]) { const [x, y] = cardPos(i); A.FX.burst(x, y, [PIGS[ca.id][0], '#fff', '#ffe14f'], 12, 260, 0.6, 5); } check(A); }, 350);
+    A.after(() => { if (!G || A.state !== 'play') return; ca.gone = cb.gone = true; for (const i of [a, b]) { const [x, y] = cardPos(i); A.FX.burst(x, y, [PIGS[ca.id][0], '#fff', '#ffe14f'], 12, 260, 0.6, 5); } check(A); }, 350);
     const [x, y] = cardPos(b); A.FX.text(x, y - 30, (G.combo > 1 ? A.t().combo(G.combo) + ' ' : '') + '+' + coins + ' 🪙', '#ffe14f', 18);
   } else {
     G.combo = 0; G.lock = 0.75; ca.wob = cb.wob = 0.3; A.Snd.tone('sawtooth', 220, 150, 0.15, 0.12);
-    setTimeout(() => { if (!G) return; ca.up = cb.up = 0; G.open = []; if (G.prank && Math.random() < 0.5) prank(A); }, 750);
+    A.after(() => { if (!G || A.state !== 'play') return; ca.up = cb.up = 0; G.open = []; if (G.prank && Math.random() < 0.5) prank(A); }, 750);
   }
   G.seen.add(a); G.seen.add(b);
 }

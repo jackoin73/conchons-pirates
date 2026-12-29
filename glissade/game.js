@@ -200,7 +200,8 @@ function draw(A, cx) {
   if (G.bump) { const k = G.bump.t / 0.15; px += G.bump.dx * s * 0.12 * k; py += G.bump.dy * s * 0.12 * k; face = 'hurt'; }
   if (G.dead) { r *= Math.max(0.05, G.dead.t / 0.6); ang = A.time * 12; face = 'hurt'; }
   if (G.win) { r *= 1 + Math.sin((0.8 - G.win) * 12) * 0.12; py += s * 0.08; }
-  if (A.state === 'play' || A.state === 'menu') A.pig(cx, px, py, r, { col: sk.col, hat: sk.hat, ang, face, blink: (A.time % 3.2) < 0.12 });
+  // aussi en pause et sur l'écran « continuer », sinon le cochon disparaît
+  if (['play', 'menu', 'pause', 'revive'].includes(A.state)) A.pig(cx, px, py, r, { col: sk.col, hat: sk.hat, ang, face, blink: (A.time % 3.2) < 0.12 });
   // indice
   if (G.hintDir) {
     const [dx, dy] = DIRS[G.hintDir], k = (Math.sin(A.time * 8) + 1) * 0.5;

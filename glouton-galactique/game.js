@@ -32,7 +32,7 @@ const GAME = {
   gift: sv => 50 + Math.round(sv.best / 2),
   resize(w, h) { W = w; H = h; k = Math.min(w / 400, h / 480); cxp = w / 2; cyp = h / 2 + (h > w ? 20 : 10); },
   init(kit) { K = kit; for (let i = 0; i < 120; i++) S.stars.push([Math.random(), Math.random(), Math.random()]); },
-  texts(T) { $('#hBest').textContent = T.best + ' : ' + K.save.best; },
+  texts(T) { $('#hBest').textContent = T.best + (K.lang() === 'fr' ? ' : ' : ': ') + K.save.best; },
   start(sv) {
     Object.assign(S, { a: -Math.PI / 2, orb: 1, r: ORB[1], w: 1.15, t: 0, objs: [], parts: [], score: 0, gems: 0, combo: 0, maxCombo: 0, shields: sv.lv.shield, inv: 0, big: 0, lvl: 0, spawnA: -Math.PI / 2 + 1.2 });
     spawn(); hint(K.tx().hint); setTimeout(() => hint(''), 2200); hud();

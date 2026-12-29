@@ -90,9 +90,9 @@ G.title = () => K.pick(K.lang === 'fr' ? ['Boulangerie fermée !', 'Le pain est 
 G.draw = c => {
   const v = K.vis, s = sk();
   c.fillStyle = '#f4d8a8'; c.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
-  // carrelage et étagères de boulangerie
+  // carrelage et étagères de boulangerie (indice ramené dans 0..3 : x est négatif à gauche en paysage)
   for (let y = 0; y < 760; y += 40) for (let x = Math.floor(v.x0 / 40) * 40; x < v.x1; x += 40) if (((x + y) / 40) % 2 === 0) { c.fillStyle = '#ecd09a'; c.fillRect(x, y, 40, 40); }
-  c.fillStyle = '#a86a3a'; for (const y of [140, 300]) { c.fillRect(v.x0, y, v.x1 - v.x0, 10); for (let x = v.x0 + 20; x < v.x1; x += 55) K.emoji(c, ['🥖', '🍞', '🥐', '🥨'][(x / 55 | 0) % 4], x, y - 16, 26); }
+  c.fillStyle = '#a86a3a'; for (const y of [140, 300]) { c.fillRect(v.x0, y, v.x1 - v.x0, 10); for (let x = v.x0 + 20; x < v.x1; x += 55) K.emoji(c, ['🥖', '🍞', '🥐', '🥨'][((x / 55 | 0) % 4 + 4) % 4], x, y - 16, 26); }
   K.text(c, K.lang === 'fr' ? 'BOULANGERIE' : 'BAKERY', 200, 60, 34, '#ff8a3a');
   c.fillStyle = '#c8862a'; c.fillRect(v.x0, 690, v.x1 - v.x0, v.y1); K.emoji(c, '🧑‍🍳', 200, 680, 60);
   if (G.frenzy > 0) { c.globalAlpha = 0.25 + 0.15 * Math.sin(K.time * 10); c.fillStyle = '#ffcf3f'; c.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0); c.globalAlpha = 1; }
