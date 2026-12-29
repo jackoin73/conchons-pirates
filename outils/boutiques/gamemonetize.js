@@ -6,9 +6,9 @@
   let started = null, ended = null;               // pub entre deux parties en cours
   const mute = m => { try { Portal.onMute && Portal.onMute(m); } catch (e) {} };
   const api = () => (typeof sdk !== 'undefined' && sdk ? sdk : null);
-  Portal.init = function () {
-    this.kind = 'gm'; this.ready = true;
-    return new Promise(res => {
+  const pret = Portal.init;                      // portal.js : libère le bouton Jouer à la fin du chargement
+  Portal.init = async function () {
+    await new Promise(res => {
       const t = setTimeout(res, 4000);
       window.SDK_OPTIONS = {
         gameId: window.GM_GAME_ID,
@@ -23,6 +23,7 @@
       s.onerror = () => { clearTimeout(t); res(); };
       document.head.append(s);
     });
+    await pret.call(this); this.kind = 'gm';
   };
   Portal._ad = function (type, done) {
     if (this.busy) { done(false); return; }

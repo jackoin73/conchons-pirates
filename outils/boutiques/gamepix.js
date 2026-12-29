@@ -7,8 +7,9 @@
   let started = null, launched = false;          // pub entre deux parties en cours ; début de la 1re partie signalé
   const essaie = f => { try { return f(); } catch (e) {} };
   const mute = m => essaie(() => Portal.onMute && Portal.onMute(m));
+  const pret = Portal.init;                      // portal.js : libère le bouton Jouer à la fin du chargement
   Portal.init = async function () {
-    this.kind = 'gamepix'; this.ready = true;
+    await pret.call(this); this.kind = 'gamepix';
     if (!S) return;
     essaie(() => S.lifecycle.loading(50));
     essaie(() => S.events.on('pause', () => { mute(true); if (Portal.busy) started && started(); else essaie(() => Portal.onHide && Portal.onHide()); }));
