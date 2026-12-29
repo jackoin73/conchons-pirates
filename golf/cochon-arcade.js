@@ -97,6 +97,7 @@ button.item{width:100%;text-align:left;box-shadow:0 4px 0 #e8c89a}
 .gamelink{text-decoration:none;color:inherit}
 @media (prefers-reduced-motion:reduce){.big,#hint,.rec{animation:none}}
 @media (max-height:520px){.panel{padding:10px 14px;gap:6px}h1{font-size:36px}.bigdist{font-size:40px}.big{min-height:52px;font-size:24px}}
+@media (max-height:430px) and (orientation:landscape){.panel{zoom:.7;max-height:calc(96vh / .7)}.how{display:none}}
 `;
 
 const HTML = `
@@ -434,7 +435,7 @@ function create(def) {
     $('#rTitle').textContent = title || T.res[ratio >= 1 ? 3 : ratio > 0.7 ? 2 : ratio > 0.35 ? 1 : 0];
     $('#rScore').textContent = def.fmtScore ? def.fmtScore(sc) : fmt(sc);
     $('#rRec').textContent = T.rec; $('#rRec').classList.toggle('hide', !rec);
-    $('#rInfo').textContent = def.info ? def.info(A) : `${T.best} : ${def.fmtScore ? def.fmtScore(A.save.best) : fmt(A.save.best)}`;
+    $('#rInfo').textContent = def.info ? def.info(A) : `${T.best}${A.LANG === 'fr' ? ' :' : ':'} ${def.fmtScore ? def.fmtScore(A.save.best) : fmt(A.save.best)}`;
     $('#rCoins').textContent = fmt(r.coins);
     $('#x2Btn').classList.toggle('hide', r.coins < 5); $('#x2Btn').disabled = false; $('#x2Btn').textContent = T.x2;
     $('#hud').classList.add('hide'); texts(); show('#result');

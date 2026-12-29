@@ -14,7 +14,7 @@ const FACES = ['🐷', '🐮', '🐔', '🐸', '🐻', '🦊', '🐵', '🐺', '
 const G = { seats: [], pour: null, glass: null, combo: 0, served: 0, perfects: 0, spills: 0, spawn: 1, tipsy: 0, rush: 0, msgs: [], drunk: 0 };
 
 const A = Arcade({
-  id: 'barman', key: 'bm_save', title: ['Barman', 'Express'], tiers: [2000, 8000, 20000], coinDiv: 40, giftDiv: 100,
+  id: 'barman', key: 'bm_save', title: ['Barman', 'Express'], titleEn: ['Bartender', 'Rush'], tiers: [2000, 8000, 20000], coinDiv: 40, giftDiv: 100,
   ups: [['hearts', '❤️', 120, 3], ['patience', '⏳', 90, 5], ['slow', '🚰', 110, 4], ['tips', '💰', 130, 5]],
   hearts: () => 3 + A.lv('hearts'),
   T: {

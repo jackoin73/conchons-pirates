@@ -8,7 +8,7 @@ const G = { x: 0.5, y: 0.75, tx: 0.5, ty: 0.75, trip: 0, nirvana: 0, inv: 0, inv
 let held = false, keys = { l: 0, r: 0, u: 0, d: 0 };
 
 const A = Arcade({
-  id: 'trip', key: 'tp_save', title: ['Trip', 'de Cochon'], tiers: [1500, 5000, 15000], coinDiv: 50,
+  id: 'trip', key: 'tp_save', title: ['Trip', 'de Cochon'], titleEn: ['Pig', 'Trip'], tiers: [1500, 5000, 15000], coinDiv: 50,
   ups: [['hearts', '❤️', 120, 3], ['calm', '🧘', 100, 5], ['magnet', '🧲', 100, 5], ['water', '💧', 120, 4]],
   hearts: () => 3 + A.lv('hearts'),
   T: {

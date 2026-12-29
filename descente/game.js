@@ -17,7 +17,7 @@ const DR = [ // boisson : icône, couleur, volume (plus c'est gros, plus c'est l
 const G = { round: 0, phase: 'ready', pt: 0, me: 1, op: 1, m: 0, stun: 0, ostun: 0, opp: null, dr: null, taps: 0, burps: 0, wins: 0, best: 0, pop: 0, gulp: 0, ogulp: 0 };
 
 const A = Arcade({
-  id: 'descente', key: 'de_save', title: ['Concours', 'de Descente'], tiers: [3000, 10000, 25000], coinDiv: 60,
+  id: 'descente', key: 'de_save', title: ['Concours', 'de Descente'], titleEn: ['Chug', 'Contest'], tiers: [3000, 10000, 25000], coinDiv: 60,
   ups: [['hearts', '❤️', 120, 3], ['gosier', '🍺', 110, 5], ['estomac', '🫃', 100, 5], ['zone', '🎯', 130, 4]],
   hearts: () => 3 + A.lv('hearts'),
   T: {

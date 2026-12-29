@@ -141,7 +141,7 @@ const Kit = (() => {
   let pend = null;
   function over(score, coins, info) {
     if (K.state !== 'play') return;
-    pend = { score, coins, info };
+    pend = { score, coins, info }; $("#hint").classList.add("hide"); // la consigne ne reste pas sur le panneau « Deuxième chance »
     Portal.gameplayStop();
     if (G.revive && !revived) { K.state = 'revive'; show('#revive'); $('#vAd').disabled = false; return; }
     finish();

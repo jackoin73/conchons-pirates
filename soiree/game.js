@@ -14,7 +14,7 @@ let left = false, right = false, ptr = 0, ctrl = 1;
 const dir = () => (right ? 1 : 0) - (left ? 1 : 0) || ptr;
 
 const A = Arcade({
-  id: 'soiree', key: 'so_save', title: ['Retour', 'de Soirée'], tiers: [800, 2500, 6000], coinDiv: 40,
+  id: 'soiree', key: 'so_save', title: ['Retour', 'de Soirée'], titleEn: ['Drunk Way', 'Home'], tiers: [800, 2500, 6000], coinDiv: 40,
   ups: [['hearts', '❤️', 120, 3], ['stable', '🦵', 90, 5], ['magnet', '🧲', 100, 5], ['kebab', '🥙', 140, 4]],
   hearts: () => 3 + A.lv('hearts'),
   T: {

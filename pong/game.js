@@ -8,7 +8,7 @@ const CR = 0.062, SP = 0.135;
 const G = { rack: 0, cups: [], balls: 0, ball: null, drag: null, aim: null, combo: 0, sunk: 0, thrown: 0, drunk: 0, wind: 0, msg: null, kx: 0, kp: 0, charging: false };
 
 const A = Arcade({
-  id: 'pong', key: 'po_save', title: ['Pong', 'des Cochons'], tiers: [3000, 10000, 25000], coinDiv: 80,
+  id: 'pong', key: 'po_save', title: ['Pong', 'des Cochons'], titleEn: ['Pig', 'Pong'], tiers: [3000, 10000, 25000], coinDiv: 80,
   ups: [['hearts', '❤️', 120, 3], ['balls', '🏓', 110, 5], ['steady', '🎯', 100, 5], ['big', '🥤', 140, 3]],
   hearts: () => 3 + A.lv('hearts'),
   T: {
@@ -32,6 +32,7 @@ const A = Arcade({
   idle() { if (!G.cups.length) { G.rack = 0; newRack(); } },
   down(x, y) { if (!G.ball) G.drag = { x0: x, y0: y, x, y, t: performance.now() }; },
   move(x, y) { if (G.drag) { G.drag.x = x; G.drag.y = y; } },
+  cancel() { G.drag = null; G.charging = false; }, // geste interrompu : pas de lancer
   up(x, y) { if (G.drag) { G.drag.x = x; G.drag.y = y; throwBall(G.drag); G.drag = null; } },
   key2(c, dn) {
     if (c === 'ArrowLeft' || c === 'ArrowRight') { if (dn) G.kx = Math.max(-1, Math.min(1, G.kx + (c === 'ArrowLeft' ? -0.08 : 0.08))); return; }
