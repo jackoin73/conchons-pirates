@@ -17,11 +17,13 @@ const G = {};
 function addOld(x) { G.olds.push({ x: x ?? R(60, 340), y: -40, vx: R(-40, 40), vy: 0, rot: 0, vr: R(-3, 3), e: K.pick(OLD), r: 22, wait: 0 }); }
 G.reset = () => {
   Object.assign(G, { tx: 200, olds: [], items: [], bounces: 0, perfect: 0, streak: 0, lives: 3, nextAt: 10, squash: 0, itemT: 3, splats: [] });
+  keys = {}; // sinon une touche restée enfoncée fait glisser le trampoline au début de la partie suivante
   addOld(200);
 };
 G.down = x => { G.tx = K.clamp(x, TW / 2, 400 - TW / 2); };
 G.move = x => { if (K.ptr.down) G.tx = K.clamp(x, TW / 2, 400 - TW / 2); };
 let keys = {};
+addEventListener('blur', () => { keys = {}; }); // perte de focus : on relâche tout
 G.key = (c, d) => { if (c === 'ArrowLeft' || c === 'KeyA' || c === 'KeyQ') keys.l = d; else if (c === 'ArrowRight' || c === 'KeyD') keys.r = d; else return false; return true; };
 G.update = dt => {
   if (keys.l) G.tx -= 520 * dt; if (keys.r) G.tx += 520 * dt; G.tx = K.clamp(G.tx, TW / 2, 400 - TW / 2);

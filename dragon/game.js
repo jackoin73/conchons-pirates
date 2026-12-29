@@ -38,7 +38,7 @@ function release(x, y) {
   const p = Math.min(1, c);
   G.balls.push({ x: MX, y: MY - 30, tx, ty, r: (30 + p * 70) * (mega ? 1.8 : 1), power: mega ? 2 : p, t: 0 });
   K.snd.hiss(0.3, 0.6, 2500, 0, 'highpass'); K.snd.tone('sawtooth', 600, 150, 0.25, 0.25);
-  K.banner('ATCHOUM' + (p > 0.8 ? ' !!!' : ' !')); K.shake(4 + p * 8); G.head = 1;
+  K.banner((K.lang === 'fr' ? 'ATCHOUM ' : 'ACHOO') + (p > 0.8 ? '!!!' : '!')); K.shake(4 + p * 8); G.head = 1;
   for (let i = 0; i < 8; i++) G.drips.push({ x: MX + R(-10, 10), y: MY - 20, vx: R(-120, 120), vy: R(-300, -100), life: 1 }); // morve
   G.charge = 0;
 }

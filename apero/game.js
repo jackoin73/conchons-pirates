@@ -8,9 +8,10 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.r
 // ---------- Textes ----------
 const TXT = {
   fr: {
+    title: ['Apéro', 'Cochon'],
     paused: '⏸ Pause · touche pour reprendre',
     sub: 'Le jeu d’apéro sur un seul téléphone. Ajoute les joueurs et fais tourner !', ph: 'Prénom du joueur', go: 'C’EST PARTI !', need: 'Il faut au moins 2 joueurs',
-    modeA: '🍺 Avec alcool', modeB: '🥤 Sans alcool', next: 'Suivant', home: 'Quitter la partie ?', more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons', back: 'Retour', demo: 'Publicité (démo)',
+    modeA: '🍺 Avec alcool', modeB: '🥤 Sans alcool', next: 'Suivant', home: 'Quitter la partie ? Touche encore ✕', more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons', back: 'Retour', demo: 'Publicité (démo)',
     modo: 'Pour adultes. L’abus d’alcool est dangereux pour la santé : bois avec modération, alterne avec de l’eau, et personne ne prend le volant. Personne n’est obligé de boire : une gorgée peut toujours se remplacer par un gage.',
     sip: (n, soft) => `${n} gorgée${n > 1 ? 's' : ''}${soft ? ' de soda' : ''}`,
     T: { jamais: 'Je n’ai jamais', qui: 'Qui pourrait…', action: 'Action', regle: 'Nouvelle règle', duel: 'Duel', tous: 'Tout le monde', eau: 'Pause eau', bombe: 'Bombe cochon', reflexe: 'Duel de réflexes', roue: 'Roue du cochon' },
@@ -26,9 +27,10 @@ const TXT = {
     cats: ['Marques de bière', 'Cocktails', 'Fromages', 'Mots qui riment avec « cochon »', 'Excuses pour rentrer tard', 'Choses qu’on trouve dans un bar', 'Chanteurs français', 'Insultes de pirate', 'Animaux de la ferme', 'Plats qui font roter', 'Prénoms en M', 'Choses qui collent'],
   },
   en: {
+    title: ['Pig', 'Party'],
     paused: '⏸ Paused · tap to resume',
     sub: 'The party game on one phone. Add players and pass it around!', ph: 'Player name', go: 'LET’S GO!', need: 'You need at least 2 players',
-    modeA: '🍺 With alcohol', modeB: '🥤 Alcohol-free', next: 'Next', home: 'Quit the game?', more: '🐷 More pig games', moreT: 'Pig games', back: 'Back', demo: 'Advertisement (demo)',
+    modeA: '🍺 With alcohol', modeB: '🥤 Alcohol-free', next: 'Next', home: 'Quit the game? Tap ✕ again', more: '🐷 More pig games', moreT: 'Pig games', back: 'Back', demo: 'Advertisement (demo)',
     modo: 'For adults. Drink responsibly: alternate with water, and nobody drives. Nobody has to drink: a sip can always be swapped for a dare.',
     sip: (n, soft) => `${n} sip${n > 1 ? 's' : ''}${soft ? ' of soda' : ''}`,
     T: { jamais: 'Never have I ever', qui: 'Who’s most likely to…', action: 'Dare', regle: 'New rule', duel: 'Duel', tous: 'Everybody', eau: 'Water break', bombe: 'Pig bomb', reflexe: 'Reflex duel', roue: 'Pig wheel' },
@@ -124,7 +126,8 @@ Portal.onMute = m => { if (ac) m ? ac.suspend() : ac.resume(); };
 // ---------- Accueil ----------
 function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2400); }
 function renderHome() {
-  const T = t(); document.documentElement.lang = LANG;
+  const T = t(); document.documentElement.lang = LANG; document.title = T.title.join(' ');
+  { const h = $('#home h1'); h.textContent = T.title[0]; const sp = document.createElement('span'); sp.textContent = T.title[1]; h.append(sp); }
   $('#hSub').textContent = T.sub; $('#name').placeholder = T.ph; $('#goBtn').textContent = T.go; $('#modo').textContent = T.modo;
   $('#modeA').textContent = T.modeA; $('#modeB').textContent = T.modeB; $('#modeA').classList.toggle('on', !save.soft); $('#modeB').classList.toggle('on', save.soft);
   $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
@@ -266,7 +269,16 @@ $('#goBtn').onclick = () => {
 };
 $('#cNext').onclick = nextCard;
 $('#cSkip').onclick = nextCard;
-$('#cHome').onclick = () => { if (paused) resume(); clearTimers(); cur = null; Portal.gameplayStop(); $('#card').classList.add('hide'); $('#home').classList.remove('hide'); renderHome(); };
+// ✕ : il faut appuyer deux fois en moins de 2 s pour quitter (évite de perdre la partie par erreur)
+let quitAsk = 0;
+$('#cHome').onclick = () => {
+  const b = $('#cHome');
+  if (!quitAsk || performance.now() - quitAsk > 2000) {
+    quitAsk = performance.now(); toast(t().home); b.classList.add('ask');
+    clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('ask'); $('#toast').classList.add('hide'); }, 2000); return;
+  }
+  quitAsk = 0; clearTimeout(b.t); b.classList.remove('ask'); $('#toast').classList.add('hide');
+  if (paused) resume(); clearTimers(); cur = null; Portal.gameplayStop(); $('#card').classList.add('hide'); $('#home').classList.remove('hide'); renderHome(); };
 
 (async () => {
   await Portal.init();

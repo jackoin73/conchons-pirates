@@ -14,7 +14,7 @@ const FACES = ['🐷', '🐮', '🐔', '🐸', '🐻', '🦊', '🐵', '🐺', '
 const G = { seats: [], pour: null, glass: null, combo: 0, served: 0, perfects: 0, spills: 0, spawn: 1, tipsy: 0, rush: 0, msgs: [], drunk: 0 };
 
 const A = Arcade({
-  id: 'barman', key: 'bm_save', title: ['Barman', 'Express'], tiers: [2000, 8000, 20000], coinDiv: 40, giftDiv: 100,
+  id: 'barman', key: 'bm_save', title: ['Barman', 'Express'], titleEn: ['Bartender', 'Rush'], tiers: [2000, 8000, 20000], coinDiv: 40, giftDiv: 100,
   ups: [['hearts', '❤️', 120, 3], ['patience', '⏳', 90, 5], ['slow', '🚰', 110, 4], ['tips', '💰', 130, 5]],
   hearts: () => 3 + A.lv('hearts'),
   T: {
@@ -22,13 +22,13 @@ const A = Arcade({
       over: 'Le bar ferme !', res: ['Viré dès le 1er soir…', 'Bon barman !', 'Mixologue de génie !', 'Légende du comptoir !'], unit: ' 💰',
       U: { hearts: ['Videur sympa', 'Un cœur de plus au départ'], patience: ['Happy hour', 'Les clients attendent plus longtemps'], slow: ['Tireuse précise', 'Le verre se remplit plus lentement'], tips: ['Sourire charmeur', 'Plus de pourboires'] },
       perfect: 'PARFAIT !', ok: 'Ça ira', low: 'Radin !', spill: 'Ça déborde !', nobody: 'Personne n’a commandé ça…', angry: 'Le client se casse !',
-      rush: 'TOURNÉE GÉNÉRALE !', rushSub: 'Pourboires x2', tipsy: 'Le patron trinque !', tipsySub: 'x2… mais ça tangue',
+      sign: '🍻 LE COCHON QUI TOUSSE 🍻', rush: 'TOURNÉE GÉNÉRALE !', rushSub: 'Pourboires x2', tipsy: 'Le patron trinque !', tipsySub: 'x2… mais ça tangue',
       info: () => `Servis : ${G.served} · Parfaits : ${G.perfects} · Renversés : ${G.spills}` },
     en: { sub: 'The bar is packed! Hold a tap, release in the green zone and serve before they get angry.', tap: 'Hold a tap, release in the green zone',
       over: 'Closing time!', res: ['Fired on night one…', 'Good bartender!', 'Mixology genius!', 'Bar legend!'], unit: ' 💰',
       U: { hearts: ['Friendly bouncer', 'One more heart at start'], patience: ['Happy hour', 'Customers wait longer'], slow: ['Precise tap', 'Glass fills more slowly'], tips: ['Charming smile', 'Bigger tips'] },
       perfect: 'PERFECT!', ok: 'Good enough', low: 'Cheapskate!', spill: 'Overflow!', nobody: 'Nobody ordered that…', angry: 'Customer walks out!',
-      rush: 'ROUND ON THE HOUSE!', rushSub: 'Tips x2', tipsy: 'The boss drinks too!', tipsySub: 'x2… but it’s wobbly',
+      sign: '🍻 THE COUGHING PIG 🍻', rush: 'ROUND ON THE HOUSE!', rushSub: 'Tips x2', tipsy: 'The boss drinks too!', tipsySub: 'x2… but it’s wobbly',
       info: () => `Served: ${G.served} · Perfect: ${G.perfects} · Spilled: ${G.spills}` },
   },
   gauge: () => ({ v: G.tipsy > 0 ? 1 : Math.min(8, G.combo) / 8, label: G.tipsy > 0 ? '🥴 x2' : 'Combo ' + G.combo, max: G.tipsy > 0 }),
@@ -45,10 +45,14 @@ const A = Arcade({
 
 function nSeats() { return A.W > A.H ? 5 : 3; }
 function layout() { const n = nSeats(); if (G.seats.length !== n) { const old = G.seats; G.seats = []; for (let i = 0; i < n; i++) G.seats.push(old[i] || { c: null, wait: rnd(0.2, 1.5) * i }); } }
-const btnRect = i => { const W = A.W, H = A.H, w = Math.min(110, W / 4.4), gap = (W - w * 4) / 5; return { x: gap + i * (w + gap), y: H - w * 1.05 - 14, w, h: w * 1.05 }; };
+// En paysage, robinets un peu plus petits pour laisser de la place au comptoir
+const btnRect = i => { const W = A.W, H = A.H, w = Math.min(110, W / 4.4, W > H ? H * 0.22 : 1e9), gap = (W - w * 4) / 5; return { x: gap + i * (w + gap), y: H - w * 1.05 - 14, w, h: w * 1.05 }; };
 function btnAt(x, y) { for (let i = 0; i < 4; i++) { const r = btnRect(i); if (x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h) return KEYS[i]; } return null; }
-const seatX = i => A.W * (i + 0.5) / G.seats.length, seatY = () => A.H * (A.W > A.H ? 0.36 : 0.38);
-const glassPos = () => ({ x: A.W / 2, y: btnRect(0).y - Math.min(120, A.H * 0.15) });
+// En paysage : clients plus bas pour que les cœurs du HUD (en haut à gauche) ne cachent pas la 1re commande,
+// et verre posé sous le comptoir, juste au-dessus des robinets, pour ne plus recouvrir le client du milieu.
+const LAND = () => A.W > A.H;
+const seatX = i => A.W * (i + 0.5) / G.seats.length, seatY = () => LAND() ? Math.max(A.H * 0.36, 112 + 86 * A.K) : A.H * 0.38;
+const glassPos = () => ({ x: A.W / 2, y: btnRect(0).y - (LAND() ? 8 : Math.min(120, A.H * 0.15)) });
 
 function startPour(k) { if (G.pour || G.glass) return; G.pour = { k, lv: 0, sp: D[k].speed * (1 - A.lv('slow') * 0.07) * (1 + Math.min(0.5, A.R.t / 240)) }; A.Snd.hiss(0.2, 0.15, 1200); }
 function endPour() {
@@ -128,7 +132,7 @@ function scene() {
   // mur et étagères
   const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5a2a1a'); g.addColorStop(1, '#2a1610'); cx.fillStyle = g; cx.fillRect(-40, -40, W + 80, H + 80);
   cx.fillStyle = '#3a1c10'; for (let y = 100; y < H * 0.25; y += 52) { cx.fillRect(0, y, W, 8); for (let x = 14; x < W; x += 34) { cx.fillStyle = ['#3a7a3a', '#9a1a3a', '#c87a2a', '#3a5a9a'][(x / 34 + y) % 4 | 0]; cx.fillRect(x, y - 30, 12, 30); cx.fillRect(x + 3, y - 40, 6, 10); } cx.fillStyle = '#3a1c10'; }
-  const sy = seatY() - 112 * K; if (sy > 118) { cx.fillStyle = '#2a1610'; cx.fillRect(W / 2 - 150 * K, sy - 22 * K, 300 * K, 32 * K); cx.font = `${19 * K}px 'Lilita One', cursive`; cx.textAlign = 'center'; cx.fillStyle = G.rush > 0 ? `hsl(${A.t * 300 % 360},90%,60%)` : '#ff6b9a'; cx.fillText('🍻 LE COCHON QUI TOUSSE 🍻', W / 2, sy); }
+  const sy = seatY() - 112 * K; if (sy > 118) { cx.fillStyle = '#2a1610'; cx.fillRect(W / 2 - 150 * K, sy - 22 * K, 300 * K, 32 * K); cx.font = `${19 * K}px 'Lilita One', cursive`; cx.textAlign = 'center'; cx.fillStyle = G.rush > 0 ? `hsl(${A.t * 300 % 360},90%,60%)` : '#ff6b9a'; cx.fillText(A.T().sign, W / 2, sy); }
   // clients
   for (let i = 0; i < G.seats.length; i++) {
     const s = G.seats[i], x = seatX(i), y = seatY();

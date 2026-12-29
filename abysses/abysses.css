@@ -13,3 +13,6 @@ button.mini{pointer-events:auto;min-height:44px;min-width:44px;padding:0;font-si
 .item.locked{opacity:.75}
 .swatch{width:40px;height:40px;border-radius:10px;border:2px solid #4a2a14;flex:none}
 #pauseBtn{font-family:'Lilita One',cursive;font-weight:400;font-size:20px;letter-spacing:1px}
+/* Paysage : pouvoirs en colonne à droite de l'aquarium */
+body.land #powers{left:auto;right:max(14px,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:12px}
+body.land #hint{font-size:24px}

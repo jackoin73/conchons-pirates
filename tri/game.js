@@ -94,15 +94,17 @@ function next(A) {
   if (G.lvl > 1) A.banner(A.t().lvl + ' ' + G.lvl, null, 800);
 }
 function layout() {
-  const n = G.tubes.length, rows = n > 5 ? 2 : 1, cols = Math.ceil(n / rows);
-  const top0 = 96, bot = A.H - 110, rowH = (bot - top0) / rows;
-  const w = Math.min(84, (A.W - 20) / cols - 10, rowH / (CAP + 1.6) / 0.9);
-  const sl = w * 0.9, h = sl * CAP + w * 0.35, gap = (A.W - cols * w) / (cols + 1);
+  // paysage : une seule rangée, boutons sur les côtés (sinon les cochons deviennent minuscules)
+  const land = isLand(), side = land ? 84 : 0, UW = A.W - side * 2;
+  const n = G.tubes.length, rows = !land && n > 5 ? 2 : 1, cols = Math.ceil(n / rows);
+  const top0 = land ? 70 : 96, bot = land ? A.H - 26 : A.H - 110, rowH = (bot - top0) / rows;
+  const w = Math.min(84, (UW - 20) / cols - 10, rowH / (CAP + 1.6) / 0.9);
+  const sl = w * 0.9, h = sl * CAP + w * 0.35;
   const out = [];
   for (let i = 0; i < n; i++) {
     const r = rows === 2 ? (i < cols ? 0 : 1) : 0, c = r ? i - cols : i, inRow = r ? n - cols : Math.min(n, cols);
-    const g2 = (A.W - inRow * w) / (inRow + 1);
-    const x = g2 + c * (w + g2), y = top0 + r * rowH + (rowH - h) / 2 + sl * 0.8;
+    const g2 = (UW - inRow * w) / (inRow + 1);
+    const x = side + g2 + c * (w + g2), y = top0 + r * rowH + (rowH - h) / 2 + sl * 0.8;
     out.push({ x, y, w, h, sl });
   }
   return out;
@@ -145,7 +147,11 @@ function win(A) {
 function undo(A) { if (G.win || !G.hist.length) return; G.tubes = G.hist.pop(); G.fly = []; G.sel = -1; recount(); A.hint(''); A.Snd.tap(); }
 function restart(A) { if (G.win || !G.hist.length) return; G.hist.push(G.tubes.map(t => t.slice())); G.tubes = G.start.map(t => t.slice()); G.fly = []; G.sel = -1; recount(); A.hint(''); A.Snd.pop(); }
 function recount() { G.done = new Set(); G.tubes.forEach((t, i) => { if (t.length === CAP && runLen(t) === CAP) G.done.add(i); }); }
-function btns() { const y = A.H - 56; return [{ k: 'undo', x: A.W / 2 - 70, y }, { k: 'reset', x: A.W / 2 + 70, y }]; }
+const isLand = () => A.W > A.H * 1.2;
+function btns() {
+  if (isLand()) { const y = A.H / 2 + 30; return [{ k: 'undo', x: 46, y }, { k: 'reset', x: A.W - 46, y }]; }
+  const y = A.H - 56; return [{ k: 'undo', x: A.W / 2 - 70, y }, { k: 'reset', x: A.W / 2 + 70, y }];
+}
 
 function update(A, dt) {
   for (const f of G.fly) f.t += dt; G.fly = G.fly.filter(f => f.t < f.d);

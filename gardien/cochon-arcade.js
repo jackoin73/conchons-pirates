@@ -97,6 +97,7 @@ button.item{width:100%;text-align:left;box-shadow:0 4px 0 #e8c89a}
 .gamelink{text-decoration:none;color:inherit}
 @media (prefers-reduced-motion:reduce){.big,#hint,.rec{animation:none}}
 @media (max-height:520px){.panel{padding:10px 14px;gap:6px}h1{font-size:36px}.bigdist{font-size:40px}.big{min-height:52px;font-size:24px}}
+@media (max-height:430px) and (orientation:landscape){.panel{zoom:.7;max-height:calc(96vh / .7)}.how{display:none}}
 `;
 
 const HTML = `
@@ -406,9 +407,12 @@ function create(def) {
 
   // déroulement d'une partie
   let sinceAd = 0;
+  // minuteur en temps de jeu : ne s'écoule que pendant la partie (pas en pause, ni pendant une pub ou un choix)
+  const timers = [];
+  A.after = (fn, ms) => { timers.push({ t: (ms || 0) / 1000, fn }); }; // même ordre que setTimeout
   function start() {
     Snd.init(); FX.clear(); A.hint(''); $('#banner').classList.add('hide');
-    A.run = { score: 0, coins: 0, revived: false, t: 0 };
+    A.run = { score: 0, coins: 0, revived: false, t: 0 }; timers.length = 0;
     A.state = 'play'; show(null); $('#hud').classList.remove('hide'); A.mid(null);
     def.start(A); hud(); Portal.gameplayStart();
   }
@@ -431,7 +435,7 @@ function create(def) {
     $('#rTitle').textContent = title || T.res[ratio >= 1 ? 3 : ratio > 0.7 ? 2 : ratio > 0.35 ? 1 : 0];
     $('#rScore').textContent = def.fmtScore ? def.fmtScore(sc) : fmt(sc);
     $('#rRec').textContent = T.rec; $('#rRec').classList.toggle('hide', !rec);
-    $('#rInfo').textContent = def.info ? def.info(A) : `${T.best} : ${def.fmtScore ? def.fmtScore(A.save.best) : fmt(A.save.best)}`;
+    $('#rInfo').textContent = def.info ? def.info(A) : `${T.best}${A.LANG === 'fr' ? ' :' : ':'} ${def.fmtScore ? def.fmtScore(A.save.best) : fmt(A.save.best)}`;
     $('#rCoins').textContent = fmt(r.coins);
     $('#x2Btn').classList.toggle('hide', r.coins < 5); $('#x2Btn').disabled = false; $('#x2Btn').textContent = T.x2;
     $('#hud').classList.add('hide'); texts(); show('#result');
@@ -441,12 +445,12 @@ function create(def) {
   A.pause = pause;
   // choix de bonus en pleine partie (ex. montée de niveau)
   A.choose = (opts, cb) => {
-    A.state = 'choose'; const L = $('#cList'); L.innerHTML = '';
+    A.state = 'choose'; Portal.gameplayStop(); const L = $('#cList'); L.innerHTML = '';
     for (const o of opts) {
       const b = document.createElement('button'); b.className = 'item';
       const i = document.createElement('span'); i.className = 'ic'; i.textContent = o.ic;
       const tx = document.createElement('div'); tx.className = 'tx'; const bb = document.createElement('b'); bb.textContent = o.name; const s = document.createElement('small'); s.textContent = o.desc || ''; tx.append(bb, s);
-      b.append(i, tx); b.onclick = () => { Snd.up(); show(null); A.state = 'play'; A.ptr.down = false; A.joy.on = false; A.joy.dx = A.joy.dy = 0; cb(o); };
+      b.append(i, tx); b.onclick = () => { if (Portal.busy || A.state !== 'choose') return; Snd.up(); show(null); A.state = 'play'; Portal.gameplayStart(); A.ptr.down = false; A.joy.on = false; A.joy.dx = A.joy.dy = 0; cb(o); };
       L.append(b);
     }
     show('#choose');
@@ -464,7 +468,10 @@ function create(def) {
   let last = 0, hudT = 0;
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; A.time += dt;
-    if (A.state === 'play') { A.run.t += dt; def.update(A, dt); }
+    if (A.state === 'play') {
+      A.run.t += dt; def.update(A, dt);
+      for (let i = 0; i < timers.length; i++) { const k = timers[i]; if ((k.t -= dt) <= 0 && A.state === 'play') { timers.splice(i--, 1); k.fn(); } }
+    }
     else if (def.idle && A.state === 'menu') def.idle(A, dt);
     if (A.state === 'play' || A.state === 'menu' || A.state === 'result') FX.update(dt);
     cx.setTransform(A.DPR, 0, 0, A.DPR, 0, 0);

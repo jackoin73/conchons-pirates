@@ -126,11 +126,11 @@ function update(A, dt) {
 function win(A) {
   G.phase = 'win'; G.won++; A.run.score = G.won;
   const c = Math.round((G.n + 10 + G.level * 5) * (1 + A.lv('gold') * 0.2)); A.run.coins += c;
-  A.banner(A.t().win, '+' + c + ' 🪙'); A.Snd.win(); A.Portal?.happy?.();
+  A.banner(A.t().win, '+' + c + ' 🪙'); A.Snd.win(); Portal.happy();
   const p = proj(0, 3, G.boss.z); A.FX.emo(p.x, p.y, '🥩', 10, 400, 1.2, 26); A.FX.emo(p.x, p.y, '🎉', 6, 300, 1.2, 26);
-  setTimeout(() => { if (A.state === 'play' && G) { G.level++; startLevel(A, 3 + A.lv('start') * 3); } }, 1800);
+  A.after(() => { if (A.state === 'play' && G) { G.level++; startLevel(A, 3 + A.lv('start') * 3); } }, 1800);
 }
-function lose(A) { G.phase = 'dead'; G.n = 0; A.FX.shake = 12; A.Snd.lose(); setTimeout(() => A.die(), 700); }
+function lose(A) { G.phase = 'dead'; G.n = 0; A.FX.shake = 12; A.Snd.lose(); A.after(() => A.die(), 700); }
 
 function draw(A, cx) {
   const W = A.W, H = A.H, hz = H * 0.3;

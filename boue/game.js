@@ -4,10 +4,10 @@
 const { rnd, clamp, pick } = Arcade;
 const N = 48, C = 20; // cases, taille d'une case (unités du monde)
 const BOTS = [
-  { name: 'Groin-Groin', col: '#8a5a3a', terr: '#c9a27a' },
-  { name: 'Truffe', col: '#b05aff', terr: '#d6b0ff' },
-  { name: 'Gros Lard', col: '#3fa9ff', terr: '#a8d8ff' },
-  { name: 'Miss Jambon', col: '#ffcf3f', terr: '#ffe8a0' },
+  { name: { fr: 'Groin-Groin', en: 'Oinky Doink' }, col: '#8a5a3a', terr: '#c9a27a' },
+  { name: { fr: 'Truffe', en: 'Sir Snoutsalot' }, col: '#b05aff', terr: '#d6b0ff' },
+  { name: { fr: 'Gros Lard', en: 'Big Bacon' }, col: '#3fa9ff', terr: '#a8d8ff' },
+  { name: { fr: 'Miss Jambon', en: 'Miss Piggy Bank' }, col: '#ffcf3f', terr: '#ffe8a0' },
 ];
 let G = null; window.__G = () => G;
 const A = Arcade.create({
@@ -40,7 +40,7 @@ const A = Arcade.create({
     G = { own: new Int8Array(N * N), trail: new Int8Array(N * N), ents: [], time: 120 + A.lv('time') * 15, kills: 0, best: 0, msgT: 0 };
     const sk = A.skin();
     G.ents.push({ id: 1, me: true, name: A.t().you, col: sk.col, terr: sk.terr, hat: sk.hat, sp: 120 * (1 + A.lv('speed') * 0.06) });
-    BOTS.forEach((b, i) => G.ents.push({ id: i + 2, name: b.name, col: b.col, terr: b.terr, sp: rnd(105, 120) }));
+    BOTS.forEach((b, i) => G.ents.push({ id: i + 2, name: b.name[A.LANG] || b.name.fr, col: b.col, terr: b.terr, sp: rnd(105, 120) }));
     respawn(G.ents[0]); G.ents.slice(1).forEach(e => respawn(e));
     A.hint(A.t().tap); setTimeout(() => A.hint(''), 2500);
   },
@@ -80,7 +80,7 @@ function capture(e) {
   while (q.length) { const c = q.pop(), x = c % N, y = c / N | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= N || Y >= N) continue; const k = idx(X, Y); if (!seen[k] && G.own[k] !== id) { seen[k] = 1; q.push(k); } } }
   let gained = 0;
   for (let i = 0; i < N * N; i++) if (!seen[i] && G.own[i] !== id) { G.own[i] = id; gained++; if (G.trail[i] && G.trail[i] !== id) { const v = G.ents.find(o => o.id === G.trail[i]); if (v) kill(v, e); } }
-  if (e.me) { const p = pct(1); A.run.score = Math.floor(p); A.Snd.up(); A.FX.text(A.W / 2, A.H / 2 - 60, '+' + (gained + e.trailN) + ' 🟫', '#fff', 26);  if (p >= 50 && !G.won) { G.won = true; A.banner(A.t().win); A.Portal?.happy?.(); } }
+  if (e.me) { const p = pct(1); A.run.score = Math.floor(p); A.Snd.up(); A.FX.text(A.W / 2, A.H / 2 - 60, '+' + (gained + e.trailN) + ' 🟫', '#fff', 26);  if (p >= 50 && !G.won) { G.won = true; A.banner(A.t().win); Portal.happy(); } }
   e.trailN = 0;
 }
 
@@ -88,7 +88,7 @@ function kill(v, by) {
   if (v.dead) return;
   clearTrail(v.id);
   burst(v);
-  if (v.me) { A.Snd.lose(); A.FX.shake = 14; A.banner(by && !by.me ? A.t().killed(by.name) : A.t().own); v.dead = 1; setTimeout(() => A.die(), 700); return; }
+  if (v.me) { A.Snd.lose(); A.FX.shake = 14; A.banner(by && !by.me ? A.t().killed(by.name) : A.t().own); v.dead = 1; A.after(() => A.die(), 700); return; }
   for (let i = 0; i < N * N; i++) if (G.own[i] === v.id) G.own[i] = 0;
   v.dead = 2.5;
   if (by && by.me) { G.kills++; A.run.coins += 10; A.Snd.boom(); A.banner(A.t().kill(v.name), '+10 🪙'); }

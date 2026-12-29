@@ -88,7 +88,7 @@ function update(A, dt) {
         const x = rnd(A.W * 0.25, A.W * 0.75), y = A.H * 0.3;
         A.FX.emo(x, y, f.k.ch, 1, 250, 0.9, f.k.s * 0.9); A.FX.text(x, y - 30, v ? '+' + v + ' 🪙' : '🤢', v ? '#ffe14f' : '#aaa', 22);
         v ? A.Snd.coin() : A.Snd.tap();
-      } else { G.phase = 'done'; setTimeout(() => A.state === 'play' && A.finish(), 900); }
+      } else { G.phase = 'done'; A.after(() => A.state === 'play' && A.finish(), 900); }
     }
   }
 }

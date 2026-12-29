@@ -8,7 +8,7 @@ const G = { x: 0.5, y: 0.75, tx: 0.5, ty: 0.75, trip: 0, nirvana: 0, inv: 0, inv
 let held = false, keys = { l: 0, r: 0, u: 0, d: 0 };
 
 const A = Arcade({
-  id: 'trip', key: 'tp_save', title: ['Trip', 'de Cochon'], tiers: [1500, 5000, 15000], coinDiv: 50,
+  id: 'trip', key: 'tp_save', title: ['Trip', 'de Cochon'], titleEn: ['Pig', 'Trip'], tiers: [1500, 5000, 15000], coinDiv: 50,
   ups: [['hearts', '❤️', 120, 3], ['calm', '🧘', 100, 5], ['magnet', '🧲', 100, 5], ['water', '💧', 120, 4]],
   hearts: () => 3 + A.lv('hearts'),
   T: {
@@ -27,7 +27,7 @@ const A = Arcade({
   mid: () => G.inv > 0 ? '🔄 ' + Math.ceil(G.inv) : '',
   info: () => A.T().info(),
   newRun() { Object.assign(G, { x: 0.5, y: 0.75, tx: 0.5, ty: 0.75, trip: 0, nirvana: 0, inv: 0, invWarn: 0, nextInv: 14, objs: [], spawn: 0.5, shrooms: 0, bads: 0, waters: 0, maxTrip: 0 }); held = false; },
-  revive() { G.objs = G.objs.filter(o => o.ty !== 'bad'); G.inv = 0; },
+  revive() { G.objs = G.objs.filter(o => o.ty !== 'bad'); endInv(); },
   step, draw,
   idle(dt) { G.z += dt * 0.6; G.x = 0.5 + Math.sin(A.t * 0.7) * 0.2; G.y = 0.7 + Math.sin(A.t * 1.1) * 0.05; G.trip = 2; },
   down(x, y) { held = true; aim(x, y); },
@@ -38,6 +38,9 @@ const A = Arcade({
     if (!m) return false; keys[m] = dn ? 1 : 0;
   },
 });
+// Fin des contrôles inversés (naturelle, eau ou « Continuer ») : on re-inverse la cible
+// pour qu'elle corresponde de nouveau au doigt, sinon le cochon saute d'un coup.
+function endInv() { if (G.inv > 0) { G.inv = 0; G.tx = 1 - G.tx; } }
 function aim(x, y) { let fx = x / A.W, fy = y / A.H; if (G.inv > 0) fx = 1 - fx; G.tx = Math.max(0.06, Math.min(0.94, fx)); G.ty = Math.max(0.3, Math.min(0.9, fy - 0.08)); }
 
 function spawn() {
@@ -61,7 +64,7 @@ function step(dt) {
   A.R.score += dt * 10 * mult;
   if (G.nirvana > 0) { G.nirvana -= dt; if (G.nirvana <= 0) { G.trip = 1; A.R.inv = 1.2; } }
   // contrôles inversés à partir du trip x3
-  if (G.inv > 0) { G.inv -= dt; if (G.inv <= 0) { A.banner(T.invEnd); G.tx = 1 - G.tx; } }
+  if (G.inv > 0) { G.inv -= dt; if (G.inv <= 0) { A.banner(T.invEnd); G.inv = 0; G.tx = 1 - G.tx; } }
   else if (G.trip >= 2 && G.nirvana <= 0) {
     G.nextInv -= dt;
     if (G.nextInv <= 0) { G.inv = Math.max(2, 5 - A.lv('calm') * 0.6); G.nextInv = rnd(10, 18); G.tx = 1 - G.tx; A.banner(T.inv, '🔄'); A.Snd.bad(); }
@@ -83,7 +86,7 @@ function step(dt) {
       else if (G.trip >= 4) { G.nirvana = 6; G.trip = 5; A.Snd.fanfare(); A.banner(T.nirvana, T.nirvanaSub); Portal.happy(); }
       else { G.trip++; A.banner(T.tripUp(1 + G.trip)); }
       G.maxTrip = Math.max(G.maxTrip, G.nirvana > 0 ? 10 : 1 + G.trip);
-    } else if (o.ty === 'water') { o.dead = true; G.waters++; A.Snd.glug(); G.trip = Math.max(0, G.trip - 1); G.inv = 0; A.R.hearts = Math.min(A.R.hearts + 1, 3 + A.lv('hearts')); A.banner(T.water); }
+    } else if (o.ty === 'water') { o.dead = true; G.waters++; A.Snd.glug(); G.trip = Math.max(0, G.trip - 1); endInv(); A.R.hearts = Math.min(A.R.hearts + 1, 3 + A.lv('hearts')); A.banner(T.water); }
     else if (o.ty === 'bad') {
       if (G.nirvana > 0) { o.dead = true; A.R.score += 50; A.Snd.hit(); A.fx(sx, sy, 20, '#fff', 320, 0.6, 5); }
       else if (A.R.inv <= 0) { o.dead = true; A.fx(sx, sy, 22, '#e8303a', 320, 0.7, 5); G.trip = Math.max(0, G.trip - 2); A.banner(T.bad, o.ic); A.hurt(); }

@@ -8,7 +8,10 @@ let W = 0, H = 0, DPR = 1, S = 1, MY = 0;
 const RW = 360; // largeur de la route (unités du monde)
 function resize() {
   DPR = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-  S = Math.min(W * 0.8, 470) / RW; MY = H * 0.74;
+  // En paysage, Mamie descend un peu et l'échelle dépend aussi de la hauteur :
+  // on garde au moins ~480 unités de route visibles devant elle (≈ 1 s à la vitesse de départ).
+  MY = H * (W > H ? 0.8 : 0.74);
+  S = Math.min(W * 0.8, 470, MY * RW / 480) / RW;
   cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
 }
 addEventListener('resize', resize); resize();
@@ -483,11 +486,12 @@ function texts() {
   if (!rocketReady) { const s = document.createElement('small'); s.textContent = T.rocketSub; rb.append(s); }
   rb.classList.toggle('hide', save.runs < 2);
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + ' : ' + save.best;
+  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + (LANG === 'fr' ? ' : ' : ': ') + save.best;
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
   $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
   $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'mamie', Portal.kind, LANG));
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
+  // Le bouton reste visible tant que le doublement du cadeau est possible (même après une pub ratée)
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); $('#giftBtn').textContent = g ? T.gift(giftAmt()) : T.giftAd;
   const can = UPS.some(([k]) => save.lv[k] < maxLv(k) && save.coins >= cost(k, save.lv[k]));
   for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
 }
@@ -632,12 +636,11 @@ $('#x2Btn').onclick = () => {
 $('#giftBtn').onclick = function claim() {
   const b = $('#giftBtn');
   if (save.gift !== today()) {
-    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🍬');
-    b.classList.remove('hide'); b.textContent = t().giftAd; b.dataset.g = g; return;
+    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); b.dataset.g = g; texts(); toast('+' + g + ' 🍬'); return;
   }
   if (!b.dataset.g) return;
   b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok) { save.coins += +b.dataset.g; b.dataset.g = ''; store(); toast('+' + giftAmt() + ' 🍬'); } else toast(t().noad); texts(); });
+  Portal.rewarded(ok => { b.disabled = false; if (ok) { const g = +b.dataset.g; save.coins += g; b.dataset.g = ''; store(); toast('+' + g + ' 🍬'); } else toast(t().noad); texts(); });
 };
 
 (async () => {

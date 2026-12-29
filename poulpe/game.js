@@ -53,7 +53,14 @@ function hitLane(l) {
   G.tent[l] = 1;
   let best = null, bd = 0.2;
   for (const n of G.notes) if (!n.done && n.lane === l) { const d = Math.abs(n.t - G.time); if (d < bd) { bd = d; best = n; } }
-  if (!best) { K.snd.tone('square', 200, 180, 0.05, 0.05); return; }
+  if (!best) { // tap dans le vide : un peu de vie en moins et le combo casse (sinon taper sans arrêt ne coûte rien)
+    K.snd.tone('square', 200, 180, 0.05, 0.05);
+    if (G.time > 0.5 && !K.paused) {
+      G.combo = 0; G.hp -= 4; G.judge = { t: K.lang === 'fr' ? 'RATÉ' : 'MISS', c: '#ff5a5a', life: 0.35 };
+      if (G.hp <= 0) { G.hp = 0; K.over(); }
+    }
+    return;
+  }
   best.done = true; G.flash[l] = 1;
   const bar = Math.floor(G.songBeat / 8) % 4;
   K.snd.tone('square', midi(ROOT[bar] * 4, SCALE[(l * 2 + (G.combo % 3)) % SCALE.length]), midi(ROOT[bar] * 4, SCALE[(l * 2 + (G.combo % 3)) % SCALE.length]), 0.12, 0.12);

@@ -30,7 +30,7 @@ const GAME = {
   gift: sv => 50 + Math.round(sv.best / 4),
   resize(w, h) { W = w; H = h; k = Math.min(w / FW, h / FH); ox = (w - FW * k) / 2; oy = (h - FH * k) / 2; },
   init(kit) { K = kit; for (let i = 0; i < 60; i++) S.flakes.push([Math.random(), Math.random(), rnd(0.3, 1)]); },
-  texts(T) { $('#hBest').textContent = T.best + ' : ' + K.save.best; },
+  texts(T) { $('#hBest').textContent = T.best + (K.lang() === 'fr' ? ' : ' : ': ') + K.save.best; },
   start(sv) {
     Object.assign(S, { x: FW / 2, tx: FW / 2, dir: 0, t: 0, objs: [], parts: [], score: 0, fish: 0, hearts: 3 + sv.lv.hearts, inv: 0, umb: 0, spawnT: 1, combo: 0, maxCombo: 0 });
     hint(K.tx().hint); setTimeout(() => hint(''), 2400); hud();

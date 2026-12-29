@@ -83,7 +83,7 @@ function Arcade(cfg) {
 <div id="hud" class="hide"><div class="pill"><b id="hScore">0</b><small id="hBest"></small></div><div id="hMid" class="pill mid"></div><div class="pill coins">🪙 <b id="hCoins">0</b></div></div>
 <div id="hud2" class="hide"><div id="hearts"></div><div id="gauge"><i></i><span id="hGauge"></span></div></div>
 <div id="hint" class="hide"></div><div id="banner" class="hide"></div>
-<section id="menu" class="panel"><h1>${cfg.title[0]}<span>${cfg.title[1]}</span></h1><p id="mSub" class="sub"></p><p id="mStats" class="stats"></p>
+<section id="menu" class="panel"><h1 id="mTitle">${cfg.title[0]}<span>${cfg.title[1]}</span></h1><p id="mSub" class="sub"></p><p id="mStats" class="stats"></p>
 <button id="playBtn" class="big"></button><button id="upBtn" class="mid"></button><button id="giftBtn" class="gift hide"></button><button id="moreBtn" class="mid hide"></button>
 <div class="row small"><button id="langBtn">EN</button><button id="sndBtn">🔊</button></div><p id="modo" class="modo"></p></section>
 <section id="shop" class="panel hide"><h2 id="shopTitle"></h2><p class="wallet">🪙 <b id="sCoins">0</b></p><div id="shopList" class="list"></div>
@@ -110,14 +110,19 @@ function Arcade(cfg) {
 
   function texts() {
     const T = A.T(); document.documentElement.lang = A.LANG;
+    // titre traduit : cfg.titleEn = ['Pig', 'Pong'] (facultatif)
+    const tt = A.LANG === 'en' && cfg.titleEn ? cfg.titleEn : cfg.title;
+    $('#mTitle').textContent = tt[0] + ' '; const sp = document.createElement('span'); sp.textContent = tt[1]; $('#mTitle').append(sp);
+    document.title = tt.join(' ');
     $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#modo').textContent = T.modo;
     $('#mStats').textContent = T.stats(save.best, save.runs); $('#langBtn').textContent = A.LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
     $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-    $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + ' : ' + save.best;
+    $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + (A.LANG === 'fr' ? ' : ' : ': ') + save.best;
     $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
     $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
     $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), cfg.id, Portal.kind, A.LANG));
-    const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
+    const g = save.gift !== today(), gb = $('#giftBtn'); // après le cadeau, l'offre « doubler » reste jusqu'à ce qu'elle soit prise
+    gb.classList.toggle('hide', !g && !gb.dataset.g); gb.textContent = g ? T.gift(giftAmt()) : T.giftAd;
     const can = cfg.ups.some(u => save.lv[u[0]] < u[3] && save.coins >= cost(u, save.lv[u[0]]));
     for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
   }
@@ -209,20 +214,28 @@ function Arcade(cfg) {
   // ---------- Entrées ----------
   const inUI = e => e && e.target && e.target.closest && e.target.closest('button,.panel,a');
   // Onglet caché ou iframe sans focus : pause (son coupé par portal.js)
+  // geste interrompu (pause, appel…) : on annule sans déclencher d'action, et on relâche les touches tenues
+  const held = new Set();
+  function cancel() {
+    if (cfg.cancel) cfg.cancel(); else if (cfg.up) cfg.up(0, 0, {});
+    if (cfg.key2) for (const c of held) cfg.key2(c, false, false);
+    held.clear();
+  }
   Portal.onHide = () => {
     if (A.state !== 'run' || A.paused) return;
-    A.paused = true; if (cfg.up) cfg.up(0, 0, {}); Portal.gameplayStop();
+    A.paused = true; cancel(); Portal.gameplayStop();
     Portal.pauseOverlay(A.LANG, () => { A.paused = false; last = performance.now(); Portal.gameplayStart(); });
   };
   addEventListener('pointerdown', e => { if (inUI(e)) return; Snd.init(); if (A.state === 'run' && cfg.down) cfg.down(e.clientX, e.clientY, e); });
   addEventListener('pointermove', e => { if (A.state === 'run' && cfg.move) cfg.move(e.clientX, e.clientY, e); });
   addEventListener('pointerup', e => { if (A.state === 'run' && cfg.up) cfg.up(e.clientX, e.clientY, e); });
-  addEventListener('pointercancel', e => { if (A.state === 'run' && cfg.up) cfg.up(e.clientX, e.clientY, e); });
+  addEventListener('pointercancel', () => { if (A.state === 'run') cancel(); });
   addEventListener('keydown', e => {
+    if (A.state === 'run' && !Portal.busy) held.add(e.code);
     if (A.state === 'result' && ['Space', 'Enter'].includes(e.code) && !e.repeat) { relaunch(); e.preventDefault(); return; }
     if (A.state === 'run' && cfg.key2) { if (cfg.key2(e.code, true, e.repeat) !== false) e.preventDefault(); }
   });
-  addEventListener('keyup', e => { if (A.state === 'run' && cfg.key2) cfg.key2(e.code, false, false); });
+  addEventListener('keyup', e => { held.delete(e.code); if (A.state === 'run' && cfg.key2) cfg.key2(e.code, false, false); });
   addEventListener('contextmenu', e => e.preventDefault());
 
   $('#playBtn').onclick = start;

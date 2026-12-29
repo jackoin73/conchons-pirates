@@ -64,6 +64,7 @@ h2{font-family:'Lilita One',cursive;font-weight:400;font-size:32px;color:var(--a
 .gamelink{text-decoration:none;color:inherit}
 @media (prefers-reduced-motion:reduce){.big,#hint,.rec{animation:none}}
 @media (max-height:520px){.panel{padding:10px 14px;gap:6px}h1{font-size:36px}.bigdist{font-size:40px}.big{min-height:52px;font-size:24px}}
+@media (max-height:430px) and (orientation:landscape){.panel{zoom:.7;max-height:calc(96vh / .7)}.how{display:none}}
 `;
 
 const COMMON = {

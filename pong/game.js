@@ -8,7 +8,7 @@ const CR = 0.062, SP = 0.135;
 const G = { rack: 0, cups: [], balls: 0, ball: null, drag: null, aim: null, combo: 0, sunk: 0, thrown: 0, drunk: 0, wind: 0, msg: null, kx: 0, kp: 0, charging: false };
 
 const A = Arcade({
-  id: 'pong', key: 'po_save', title: ['Pong', 'des Cochons'], tiers: [3000, 10000, 25000], coinDiv: 80,
+  id: 'pong', key: 'po_save', title: ['Pong', 'des Cochons'], titleEn: ['Pig', 'Pong'], tiers: [3000, 10000, 25000], coinDiv: 80,
   ups: [['hearts', '❤️', 120, 3], ['balls', '🏓', 110, 5], ['steady', '🎯', 100, 5], ['big', '🥤', 140, 3]],
   hearts: () => 3 + A.lv('hearts'),
   T: {
@@ -32,6 +32,7 @@ const A = Arcade({
   idle() { if (!G.cups.length) { G.rack = 0; newRack(); } },
   down(x, y) { if (!G.ball) G.drag = { x0: x, y0: y, x, y, t: performance.now() }; },
   move(x, y) { if (G.drag) { G.drag.x = x; G.drag.y = y; } },
+  cancel() { G.drag = null; G.charging = false; }, // geste interrompu : pas de lancer
   up(x, y) { if (G.drag) { G.drag.x = x; G.drag.y = y; throwBall(G.drag); G.drag = null; } },
   key2(c, dn) {
     if (c === 'ArrowLeft' || c === 'ArrowRight') { if (dn) G.kx = Math.max(-1, Math.min(1, G.kx + (c === 'ArrowLeft' ? -0.08 : 0.08))); return; }
@@ -42,6 +43,7 @@ const A = Arcade({
 });
 function newRack(retry) {
   if (!retry) G.rack++;
+  G.drunk = (G.rack - 1) * 0.5; // l'ivresse repart à chaque manche (sinon la manche 1 devenait impossible à finir)
   const r = A.lv('big') * 0.008;
   G.cups = []; for (const [z, n] of ROWS) for (let i = 0; i < n; i++) G.cups.push({ x0: (i - (n - 1) / 2) * SP, x: 0, z, r: CR + r, dead: false });
   G.balls = Math.max(7, 15 - G.rack) + A.lv('balls'); G.ball = null;
@@ -55,7 +57,7 @@ function landing(d) {
 }
 function throwBall(d) {
   const L = landing(d); if (!L.ok || G.balls <= 0) return;
-  const wob = (0.004 + G.drunk * 0.006) * (1 - A.lv('steady') * 0.12);
+  const wob = (0.004 + G.drunk * 0.002) * (1 - A.lv('steady') * 0.12);
   const tx = L.x + rnd(-1, 1) * wob * 4 + Math.sin(A.t * 2.3) * wob * 2, tz = L.z + rnd(-1, 1) * wob * 2;
   G.ball = { t: 0, x0: 0, z0: 0.02, tx, tz, h: 0.35 + Math.max(0, tz - 0.6) * 0.3, phase: 1 };
   G.balls--; G.thrown++; A.Snd.tone('triangle', 500, 700, 0.06, 0.12);
