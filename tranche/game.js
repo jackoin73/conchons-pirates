@@ -72,7 +72,7 @@ function cut(A, a, b) {
   for (const it of G.items) {
     if (it.cut || !segHit(a, b, it, it.r + extra)) continue;
     it.cut = true; const ang = Math.atan2(b.y - a.y, b.x - a.x);
-    if (it.k === 'bomb') { A.Snd.boom(); A.FX.shake = 18; A.FX.burst(it.x, it.y, ['#ffd34f', '#ff7a2a', '#333'], 40, 500, 1, 7); A.banner(A.t().bomb); G.lives = 0; A.mid('', null); setTimeout(() => A.die(), 700); G.over = true; return; }
+    if (it.k === 'bomb') { A.Snd.boom(); A.FX.shake = 18; A.FX.burst(it.x, it.y, ['#ffd34f', '#ff7a2a', '#333'], 40, 500, 1, 7); A.banner(A.t().bomb); G.lives = 0; A.mid('', null); A.after(() => A.die(), 700); G.over = true; return; }
     if (it.k === 'pig') { A.Snd.oink(); A.FX.emo(it.x, it.y, '💢', 3, 200, 0.8, 22); A.banner(A.t().pig); loseLife(A); continue; }
     halves(it, ang); A.Snd.splat(); A.Snd.tone('sawtooth', 900, 300, 0.06, 0.05);
     A.FX.burst(it.x, it.y, [it.c, '#ffffff'], 14, 260, 0.6, 5, 500);
@@ -83,7 +83,7 @@ function cut(A, a, b) {
   }
 }
 function endSwipe(A) {
-  if (G.combo >= 3) { const b = G.combo; A.run.score += b; A.run.coins += Math.floor(b / 2); A.banner(A.t().combo(b), '+' + b); A.Snd.up(); if (b >= 5) A.Portal?.happy?.(); }
+  if (G.combo >= 3) { const b = G.combo; A.run.score += b; A.run.coins += Math.floor(b / 2); A.banner(A.t().combo(b), '+' + b); A.Snd.up(); if (b >= 5) Portal.happy(); }
   G.bestCombo = Math.max(G.bestCombo, G.combo || 0); G.combo = 0;
 }
 function halves(it, ang) {
@@ -91,7 +91,7 @@ function halves(it, ang) {
 }
 function loseLife(A) {
   G.lives--; A.FX.shake = 8; A.Snd.hit(); A.mid(G.lives > 0 ? '❤️'.repeat(G.lives) : '💔', null);
-  if (G.lives <= 0 && !G.over) { G.over = true; setTimeout(() => A.die(), 500); }
+  if (G.lives <= 0 && !G.over) { G.over = true; A.after(() => A.die(), 500); }
 }
 
 function update(A, dt) {

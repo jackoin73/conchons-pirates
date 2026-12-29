@@ -95,7 +95,7 @@ function update(A, dt) {
   const { cx, cy, R, fy } = geo();
   G.time += dt; if (G.cur) G.cur.ready -= dt;
   if (G.clearT > 0) { G.clearT -= dt; for (const d of G.debris) { d.vy += 1400 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.r += d.vr * dt; } if (G.clearT <= 0) { G.debris = []; nextStage(A); } return; }
-  if (G.fail) { const f = G.fail; f.vy += 2200 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.r += f.vr * dt; f.t -= dt; if (f.t <= 0) { G.fail = null; if (G.lives > 0) { G.cur = newFork(); A.hint(''); } else A.die(); } return; }
+  if (G.fail) { const f = G.fail; f.vy += 2200 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.r += f.vr * dt; f.t -= dt; if (f.t <= 0) { G.fail = null; if (G.lives > 0) { G.cur = newFork(); A.hint(''); A.mid(G.left, A.t().stage + ' ' + G.stage); } else A.die(); } return; }
   G.ang += G.spd(G.time) * dt;
   for (const f of G.flying) {
     f.y += f.vy * dt;
@@ -104,7 +104,7 @@ function update(A, dt) {
       const a = Math.PI / 2 - G.ang; // angle dans le repère de la cible
       if (G.stuck.some(s => angd(s, a) < 0.16)) {
         // raté : la fourchette rebondit
-        G.lives--; G.fail = { x: cx, y: cy + R + 20, vx: rnd(-300, 300), vy: -200, r: Math.PI, vr: rnd(-20, 20), t: 0.9 };
+        G.lives--; G.left++; /* la fourchette ratée est rendue, sinon plus rien à lancer après une relance */ G.fail = { x: cx, y: cy + R + 20, vx: rnd(-300, 300), vy: -200, r: Math.PI, vr: rnd(-20, 20), t: 0.9 };
         G.flying = []; A.Snd.hit(); A.FX.shake = 12; A.FX.burst(cx, cy + R, ['#fff', '#d8dde6'], 14, 300);
         if (navigator.vibrate) try { navigator.vibrate(120); } catch (e) {}
         A.hint(G.lives > 0 ? '💔 ' + A.t().lives + ' : ' + G.lives : '');
@@ -129,7 +129,7 @@ function clearStage(A) {
   const s = G.stage, bonus = Math.round((G.boss ? 25 : 5 + s) * (1 + A.lv('gold') * 0.2));
   A.run.coins += bonus; A.run.score += G.boss ? 20 : 5;
   G.clearT = 1.1; A.Snd.boom(); A.Snd.win(); A.FX.shake = 14;
-  if (G.boss) A.Portal?.happy?.();
+  if (G.boss) Portal.happy();
   A.banner(A.t().clear, '+' + bonus + ' 🪙');
   G.debris = [];
   for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; G.debris.push({ x: cx, y: cy, vx: Math.cos(a) * rnd(200, 420), vy: Math.sin(a) * rnd(200, 420) - 300, r: a, vr: rnd(-6, 6), a0: a }); }

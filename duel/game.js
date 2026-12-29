@@ -102,7 +102,7 @@ function update(A, dt) {
   const s = toS(p.x, p.y);
   if (hit) {
     let dmg = p.mine ? Math.round((22 + rnd(0, 6)) * (1 + A.lv('power') * 0.15)) : Math.round(14 + G.stage * 2.5 + rnd(0, 6));
-    if (hit === 2) { dmg *= 2; A.banner(A.t().head); if (p.mine) { A.run.coins += 3; A.Portal?.happy?.(); } }
+    if (hit === 2) { dmg *= 2; A.banner(A.t().head); if (p.mine) { A.run.coins += 3; Portal.happy(); } }
     A.Snd.splat(); A.Snd.hit(); A.FX.shake = hit === 2 ? 14 : 8; A.FX.burst(s.x, s.y, ['#ff4f4f', '#ffd34f', '#fff', '#8ad06a'], 26, 320, 0.8, 6);
     A.FX.text(s.x, s.y - 40, '-' + dmg, '#ff6b6b', 34);
     if (p.mine) G.foe.hp -= dmg; else G.hp -= dmg;
@@ -120,10 +120,10 @@ function endShot(A) {
     G.beaten++; A.run.score = G.beaten; const c = Math.round((10 + G.stage * 5) * (1 + A.lv('gold') * 0.2)); A.run.coins += c;
     A.banner(A.t().ko, '+' + c + ' 🪙'); A.Snd.win(); const s = toS(FOE.x, FOE.y); A.FX.emo(s.x, s.y, G.foe.ch, 1, 500, 1.4, G.foe.s * k()); A.FX.emo(s.x, s.y, '⭐', 6, 300, 1, 24);
     G.turn = 'ko'; G.hp = Math.min(G.max, G.hp + G.max * 0.35);
-    setTimeout(() => { if (A.state === 'play' && G) { G.stage++; nextFoe(A); A.banner(A.t().next, A.nm(G.foe.name)); } }, 1600);
+    A.after(() => { if (A.state === 'play' && G) { G.stage++; nextFoe(A); A.banner(A.t().next, A.nm(G.foe.name)); } }, 1600);
     return;
   }
-  if (G.hp <= 0) { G.hp = 0; G.turn = 'dead'; A.Snd.lose(); setTimeout(() => A.die(), 700); return; }
+  if (G.hp <= 0) { G.hp = 0; G.turn = 'dead'; A.Snd.lose(); A.after(() => A.die(), 700); return; }
   G.wind = clamp(G.wind + rnd(-0.3, 0.3), -1, 1);
   if (mine) { G.turn = 'foeWait'; G.wait = 0.9; A.hint(''); }
   else G.turn = 'me';

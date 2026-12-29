@@ -39,8 +39,10 @@ const A = Arcade.create({
 });
 
 function geo() {
-  const W = A.W, H = A.H, bw = Math.min(W - 12, 460);
-  const r = bw / (COLS * 2) , left = (W - bw) / 2, top = 76, rh = r * Math.sqrt(3);
+  const W = A.W, H = A.H, top = 76;
+  // la taille des bulles dépend aussi de la hauteur : à l'horizontale, la ligne de défaite doit rester au-dessus du tireur
+  const r = Math.min(Math.min(W - 12, 460) / (COLS * 2), (H - top) / (MAXR * Math.sqrt(3) + 7));
+  const bw = r * COLS * 2, left = (W - bw) / 2, rh = r * Math.sqrt(3);
   return { r, left, top, rh, bw, sx: W / 2, sy: H - Math.max(70, r * 4), floor: top + r + MAXR * rh };
 }
 const ncols = row => ((row + G.shift) % 2) ? COLS - 1 : COLS;
@@ -132,10 +134,10 @@ function resolve(A, r, c) {
   // tableau vide ?
   if (!G.grid.some(row => row && row.some(x => x))) {
     G.cleared++; const c = Math.round((10 + G.level * 3) * (1 + A.lv('gold') * 0.2)); A.run.coins += c; A.run.score += 100;
-    A.banner(A.t().clear, '+' + c + ' 🪙'); A.Snd.win(); A.Portal?.happy?.(); G.phase = 'clear';
-    setTimeout(() => { if (A.state === 'play' && G) nextBoard(A); }, 1300); return;
+    A.banner(A.t().clear, '+' + c + ' 🪙'); A.Snd.win(); Portal.happy(); G.phase = 'clear';
+    A.after(() => { if (A.state === 'play' && G) nextBoard(A); }, 1300); return;
   }
-  if (G.grid.some((row, ri) => ri >= MAXR && row && row.some(x => x))) { G.phase = 'dead'; A.Snd.lose(); A.FX.shake = 12; setTimeout(() => A.die(), 600); return; }
+  if (G.grid.some((row, ri) => ri >= MAXR && row && row.some(x => x))) { G.phase = 'dead'; A.Snd.lose(); A.FX.shake = 12; A.after(() => A.die(), 600); return; }
   G.phase = 'aim';
 }
 function addRow(A) {

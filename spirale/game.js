@@ -73,7 +73,7 @@ function update(A, dt) {
       if (G.combo >= smashN) { smash(A, p); continue; }
       if (s === 2) {
         if (G.shield > 0) { G.shield--; A.banner(A.t().shield); A.Snd.hit(); }
-        else { G.dead = true; A.Snd.splat(); A.Snd.lose(); A.FX.shake = 12; A.FX.burst(A.W / 2, scr(G.y), ['#ff4f6a', '#ffa3c0'], 24, 300, 0.8, 6); setTimeout(() => A.die(), 600); return; }
+        else { G.dead = true; A.Snd.splat(); A.Snd.lose(); A.FX.shake = 12; A.FX.burst(A.W / 2, scr(G.y), ['#ff4f6a', '#ffa3c0'], 24, 300, 0.8, 6); A.after(() => A.die(), 600); return; }
       }
       G.y = top; G.vy = -BOUNCE; G.combo = 0; G.squash = 1; A.Snd.tone('sine', 220, 160, 0.08, 0.25);
       A.FX.burst(A.W / 2, scr(G.y) + br, G.pal[1], 5, 120, 0.4, 4);
@@ -89,8 +89,8 @@ function smash(A, p) {
 }
 function levelUp(A) {
   G.done = true; const c = Math.round((10 + G.level * 4) * (1 + A.lv('gold') * 0.2)); A.run.coins += c; A.run.score += 10;
-  A.banner(A.t().clear, '+' + c + ' 🪙'); A.Snd.win(); A.Portal?.happy?.(); A.FX.emo(A.W / 2, A.H * 0.5, '🎉', 8, 400, 1.2, 28);
-  setTimeout(() => { if (A.state === 'play' && G) { G.level++; newLevel(A); } }, 1400);
+  A.banner(A.t().clear, '+' + c + ' 🪙'); A.Snd.win(); Portal.happy(); A.FX.emo(A.W / 2, A.H * 0.5, '🎉', 8, 400, 1.2, 28);
+  A.after(() => { if (A.state === 'play' && G) { G.level++; newLevel(A); } }, 1400);
 }
 const ring = () => Math.min(A.W * 0.4, A.H * 0.22, 200);
 const scr = y => y - G.camY;

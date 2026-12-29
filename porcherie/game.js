@@ -108,7 +108,7 @@ function update(A, dt) {
   G.t += dt; const g = geo(), L = pathLen();
   // vagues
   if (!G.queue.length && !G.foes.length) {
-    if (G.wave > G.held) { G.held = G.wave; A.run.score = G.held; G.acorns += 20 + G.wave * 3; if (G.wave % 5 === 0) A.Portal?.happy?.(); }
+    if (G.wave > G.held) { G.held = G.wave; A.run.score = G.held; G.acorns += 20 + G.wave * 3; if (G.wave % 5 === 0) Portal.happy(); }
     G.waveT -= dt; A.hint(G.waveT < 3 && G.wave ? A.t().next : '');
     if (G.waveT <= 0) { G.waveT = 5; A.hint(''); startWave(A); }
   }
@@ -146,7 +146,7 @@ function update(A, dt) {
   G.shots = G.shots.filter(s => !s.done);
   G.foes = G.foes.filter(f => !f.dead);
   A.mid('🌰 ' + G.acorns, '🐷 ' + Math.max(0, G.lives) + ' · ' + A.t().wave + ' ' + G.wave);
-  if (G.lives <= 0 && !G.lost) { G.lost = true; A.Snd.lose(); setTimeout(() => A.die(), 500); }
+  if (G.lives <= 0 && !G.lost) { G.lost = true; A.Snd.lose(); A.after(() => A.die(), 500); }
 }
 function hurt(A, f, dmg) {
   if (f.dead) return; f.hp -= dmg; f.hit = 0.1;

@@ -135,7 +135,7 @@ function settle(A) {
     else A.Snd.coin();
   } else { A.FX.text(st.x, Math.max(40, st.y - 30), T.out, '#fff', 24); A.Snd.lose(); }
   G.cur = null; G.phase = 'wait';
-  setTimeout(() => {
+  A.after(() => {
     if (!G || A.state !== 'play') return;
     if (G.left <= 0) { G.phase = 'end'; bonusEnd(A); A.die(); } else nextStone(A);
   }, 700);

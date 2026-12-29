@@ -80,7 +80,7 @@ function capture(e) {
   while (q.length) { const c = q.pop(), x = c % N, y = c / N | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= N || Y >= N) continue; const k = idx(X, Y); if (!seen[k] && G.own[k] !== id) { seen[k] = 1; q.push(k); } } }
   let gained = 0;
   for (let i = 0; i < N * N; i++) if (!seen[i] && G.own[i] !== id) { G.own[i] = id; gained++; if (G.trail[i] && G.trail[i] !== id) { const v = G.ents.find(o => o.id === G.trail[i]); if (v) kill(v, e); } }
-  if (e.me) { const p = pct(1); A.run.score = Math.floor(p); A.Snd.up(); A.FX.text(A.W / 2, A.H / 2 - 60, '+' + (gained + e.trailN) + ' 🟫', '#fff', 26);  if (p >= 50 && !G.won) { G.won = true; A.banner(A.t().win); A.Portal?.happy?.(); } }
+  if (e.me) { const p = pct(1); A.run.score = Math.floor(p); A.Snd.up(); A.FX.text(A.W / 2, A.H / 2 - 60, '+' + (gained + e.trailN) + ' 🟫', '#fff', 26);  if (p >= 50 && !G.won) { G.won = true; A.banner(A.t().win); Portal.happy(); } }
   e.trailN = 0;
 }
 
@@ -88,7 +88,7 @@ function kill(v, by) {
   if (v.dead) return;
   clearTrail(v.id);
   burst(v);
-  if (v.me) { A.Snd.lose(); A.FX.shake = 14; A.banner(by && !by.me ? A.t().killed(by.name) : A.t().own); v.dead = 1; setTimeout(() => A.die(), 700); return; }
+  if (v.me) { A.Snd.lose(); A.FX.shake = 14; A.banner(by && !by.me ? A.t().killed(by.name) : A.t().own); v.dead = 1; A.after(() => A.die(), 700); return; }
   for (let i = 0; i < N * N; i++) if (G.own[i] === v.id) G.own[i] = 0;
   v.dead = 2.5;
   if (by && by.me) { G.kills++; A.run.coins += 10; A.Snd.boom(); A.banner(A.t().kill(v.name), '+10 🪙'); }

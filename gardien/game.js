@@ -142,7 +142,7 @@ function lose(A, txt) {
   G.lives--; G.combo = 0; G.flash = 0.4; A.FX.shake = 14; A.Snd.lose();
   if (navigator.vibrate) try { navigator.vibrate(150); } catch (e) {}
   A.banner(txt, '❤️ ' + Math.max(0, G.lives));
-  if (G.lives <= 0) setTimeout(() => A.die(), 500);
+  if (G.lives <= 0) A.after(() => A.die(), 500);
 }
 
 function boom(x, y, cols, n) { const g = geo(); for (let i = 0; i < n; i++) G.bits.push({ x, y, vx: rnd(-320, 320) * g.s, vy: rnd(-420, 60) * g.s, l: rnd(0.4, 0.9), c: pick(cols), r: rnd(2, 6) * g.s }); }

@@ -42,6 +42,7 @@ const A = Arcade({
 });
 function newRack(retry) {
   if (!retry) G.rack++;
+  G.drunk = (G.rack - 1) * 0.5; // l'ivresse repart à chaque manche (sinon la manche 1 devenait impossible à finir)
   const r = A.lv('big') * 0.008;
   G.cups = []; for (const [z, n] of ROWS) for (let i = 0; i < n; i++) G.cups.push({ x0: (i - (n - 1) / 2) * SP, x: 0, z, r: CR + r, dead: false });
   G.balls = Math.max(7, 15 - G.rack) + A.lv('balls'); G.ball = null;
@@ -55,7 +56,7 @@ function landing(d) {
 }
 function throwBall(d) {
   const L = landing(d); if (!L.ok || G.balls <= 0) return;
-  const wob = (0.004 + G.drunk * 0.006) * (1 - A.lv('steady') * 0.12);
+  const wob = (0.004 + G.drunk * 0.002) * (1 - A.lv('steady') * 0.12);
   const tx = L.x + rnd(-1, 1) * wob * 4 + Math.sin(A.t * 2.3) * wob * 2, tz = L.z + rnd(-1, 1) * wob * 2;
   G.ball = { t: 0, x0: 0, z0: 0.02, tx, tz, h: 0.35 + Math.max(0, tz - 0.6) * 0.3, phase: 1 };
   G.balls--; G.thrown++; A.Snd.tone('triangle', 500, 700, 0.06, 0.12);

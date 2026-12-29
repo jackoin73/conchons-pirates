@@ -65,7 +65,7 @@ function newRow(A) {
   G.items.push({ r: 0, c: cols[nb], ty: 'ball' });
   if (nb + 1 < COLS && Math.random() < 0.55) G.items.push({ r: 0, c: cols[nb + 1], ty: 'coin' });
   // perdu si un bloc touche le bas
-  if (G.blocks.some(b => b.r >= ROWS - 1)) { G.phase = 'dead'; A.Snd.lose(); A.FX.shake = 14; setTimeout(() => A.die(), 500); }
+  if (G.blocks.some(b => b.r >= ROWS - 1)) { G.phase = 'dead'; A.Snd.lose(); A.FX.shake = 14; A.after(() => A.die(), 500); }
   G.items = G.items.filter(it => it.r < ROWS - 1);
 }
 
@@ -162,7 +162,7 @@ function update(A, dt) {
   G.blocks = G.blocks.filter(b => !b.dead); G.items = G.items.filter(i => !i.got);
   if (G.queue === 0 && G.balls.length && G.balls.every(b => b.home)) {
     G.balls = []; G.lx = G.nextLx ?? G.lx; A.hint('');
-    if (G.combo >= 25) { A.banner(A.t().combo + ' x' + G.combo); A.Portal?.happy?.(); }
+    if (G.combo >= 25) { A.banner(A.t().combo + ' x' + G.combo); Portal.happy(); }
     if (!G.blocks.length) { A.run.coins += 5; A.banner('✨ PARFAIT ✨'); A.Snd.win(); }
     newRow(A);
     if (G.phase === 'fly') G.phase = 'aim';

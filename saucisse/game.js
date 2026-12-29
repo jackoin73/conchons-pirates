@@ -118,7 +118,7 @@ function die(s, by) {
   if (s.dead) return;
   for (let i = 0; i < s.pts.length; i += 2) G.food.push(food(s.pts[i].x + rnd(-6, 6), s.pts[i].y + rnd(-6, 6), 2));
   const sc = toS(s.pts[0].x, s.pts[0].y); A.FX.burst(sc.x, sc.y, [s.col === 'rainbow' ? '#ff6b9a' : s.col, '#ffd34f'], 20, 260, 0.7, 6);
-  if (s.me) { s.dead = 1; A.Snd.lose(); A.FX.shake = 12; A.banner(by ? A.t().died(by.name) : A.t().wall); setTimeout(() => A.die(), 700); return; }
+  if (s.me) { s.dead = 1; A.Snd.lose(); A.FX.shake = 12; A.banner(by ? A.t().died(by.name) : A.t().wall); A.after(() => A.die(), 700); return; }
   s.dead = 3;
   if (by && by.me) { G.kills++; A.run.coins += 5; A.Snd.boom(); A.banner(A.t().ate(s.name), '+5 🪙'); }
   else A.Snd.splat();
