@@ -45,8 +45,9 @@ const A = Arcade.create({
 
 function geo() {
   const W = A.W, H = A.H, s = Math.min(W / 400, H / 760);
-  const lw = Math.min(W * 0.86, 360 * s);
-  return { s, lx: (W - lw) / 2, lw, hx: W / 2, hy: H * 0.24, hr: lw * 0.36, sy: H * 0.86, r: lw * 0.07 };
+  const lw = Math.min(W * 0.86, 360 * s), hr = lw * 0.36;
+  // la cible descend sous le HUD (≈ 74 px) quand l'écran est bas (paysage)
+  return { s, lx: (W - lw) / 2, lw, hx: W / 2, hy: Math.max(H * 0.24, 74 + hr), hr, sy: H * 0.86, r: lw * 0.07 };
 }
 
 function nextStone(A) {
@@ -141,8 +142,13 @@ function settle(A) {
   }, 700);
 }
 
-// bonus de fin : chaque meule restée dans la cible rapporte encore ses points
-function bonusEnd(A) { const b = G.stones.reduce((s, st) => s + ringPts(st), 0); if (b) { A.run.score += b; A.banner('Bonus', '+' + b); } }
+// bonus de fin : chaque meule restée dans la cible rapporte encore ses points.
+// Après une pub pour continuer, on ne donne que ce qui s'ajoute (G.bonusGiven), sinon les meules comptent deux fois.
+function bonusEnd(A) {
+  const tot = G.stones.reduce((s, st) => s + ringPts(st), 0), b = Math.max(0, tot - (G.bonusGiven || 0));
+  G.bonusGiven = Math.max(tot, G.bonusGiven || 0);
+  if (b) { A.run.score += b; A.banner('Bonus', '+' + b); }
+}
 
 // ---------- dessin ----------
 function wheel(cx, st, sk) {
@@ -195,7 +201,7 @@ function draw(A, cx) {
     cx.fillStyle = '#0005'; cx.beginPath(); cx.roundRect(x - 10 * s, y, 20 * s, h, 10 * s); cx.fill();
     cx.fillStyle = G.pow > 0.8 ? '#ff4f4f' : G.pow > 0.45 ? '#ffcf3f' : '#5ad16a'; cx.beginPath(); cx.roundRect(x - 10 * s, y + h * (1 - G.pow), 20 * s, h * G.pow, 10 * s); cx.fill();
   }
-  for (let i = 0; i < G.left; i++) Arcade.emoji(cx, sk.ic, 16 * s + i * 20 * s, H - 20 * s, 16 * s);
+  { const ts = Math.max(s, 0.8); for (let i = 0; i < G.left; i++) Arcade.emoji(cx, sk.ic, 16 * ts + i * 20 * ts, H - 20 * ts, 16 * ts); } // taille minimale en paysage
   A.FX.draw(cx);
 }
 })();

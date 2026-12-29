@@ -57,7 +57,7 @@ G.update = dt => {
     if (p.shoe) { if (p.y > 760) p.dead = true; continue; }
     if (p.x < 0 || p.x > 400) { p.vx = -p.vx * 0.6; p.x = K.clamp(p.x, 0, 400); }
     for (const gl of G.gulls) if (!gl.got && Math.hypot(gl.x - p.x, gl.y - p.y) < 30) { gl.got = true; p.dead = true; K.snd.tone('square', 1200, 800, 0.2, 0.12); K.pop(K.lang === 'fr' ? 'Volée !' : 'Stolen!', p.x, p.y - 30, '#fff', 22); G.combo = 0; }
-    if (p.dead) break;
+    if (p.dead) continue; // pizza volée : on passe à la suivante (break figeait toutes les autres)
     for (const w of G.wins) {
       if (!w.who || w.mad > 0 || w.open < 0.6) continue;
       if (Math.abs(p.x - w.x) < WW / 2 - 4 && Math.abs(p.y - w.y) < WH / 2 - 4) {

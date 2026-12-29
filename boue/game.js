@@ -4,10 +4,10 @@
 const { rnd, clamp, pick } = Arcade;
 const N = 48, C = 20; // cases, taille d'une case (unités du monde)
 const BOTS = [
-  { name: 'Groin-Groin', col: '#8a5a3a', terr: '#c9a27a' },
-  { name: 'Truffe', col: '#b05aff', terr: '#d6b0ff' },
-  { name: 'Gros Lard', col: '#3fa9ff', terr: '#a8d8ff' },
-  { name: 'Miss Jambon', col: '#ffcf3f', terr: '#ffe8a0' },
+  { name: { fr: 'Groin-Groin', en: 'Oinky Doink' }, col: '#8a5a3a', terr: '#c9a27a' },
+  { name: { fr: 'Truffe', en: 'Sir Snoutsalot' }, col: '#b05aff', terr: '#d6b0ff' },
+  { name: { fr: 'Gros Lard', en: 'Big Bacon' }, col: '#3fa9ff', terr: '#a8d8ff' },
+  { name: { fr: 'Miss Jambon', en: 'Miss Piggy Bank' }, col: '#ffcf3f', terr: '#ffe8a0' },
 ];
 let G = null; window.__G = () => G;
 const A = Arcade.create({
@@ -40,7 +40,7 @@ const A = Arcade.create({
     G = { own: new Int8Array(N * N), trail: new Int8Array(N * N), ents: [], time: 120 + A.lv('time') * 15, kills: 0, best: 0, msgT: 0 };
     const sk = A.skin();
     G.ents.push({ id: 1, me: true, name: A.t().you, col: sk.col, terr: sk.terr, hat: sk.hat, sp: 120 * (1 + A.lv('speed') * 0.06) });
-    BOTS.forEach((b, i) => G.ents.push({ id: i + 2, name: b.name, col: b.col, terr: b.terr, sp: rnd(105, 120) }));
+    BOTS.forEach((b, i) => G.ents.push({ id: i + 2, name: b.name[A.LANG] || b.name.fr, col: b.col, terr: b.terr, sp: rnd(105, 120) }));
     respawn(G.ents[0]); G.ents.slice(1).forEach(e => respawn(e));
     A.hint(A.t().tap); setTimeout(() => A.hint(''), 2500);
   },

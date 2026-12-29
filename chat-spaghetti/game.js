@@ -22,7 +22,7 @@ function newRoof(after) {
 }
 G.reset = () => {
   const a = { x0: -400, x1: 100, w: 500, h: 0 };
-  Object.assign(G, { roofs: [a], cur: 0, cat: 100 - 14, cy: 0, cam: 0, len: 0, ang: 0, st: 'idle', flip: false, perfect: 0, fish: 0, fall: 0, frot: 0, cross: 0 });
+  Object.assign(G, { roofs: [a], cur: 0, cat: 100 - 14, cy: 0, cam: 0, len: 0, ang: 0, st: 'idle', flip: false, splat: false, perfect: 0, fish: 0, fall: 0, frot: 0, cross: 0 }); // splat remis à zéro : éclaboussure à chaque partie
   G.roofs.push(newRoof(a)); G.roofs.push(newRoof(G.roofs[1]));
 };
 const next = () => G.roofs[G.cur + 1], here = () => G.roofs[G.cur];

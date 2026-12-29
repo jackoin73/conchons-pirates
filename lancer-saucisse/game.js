@@ -120,6 +120,8 @@ function finishGame(A) { A.die(); }
 // ---------- dessin ----------
 function draw(A, cx) {
   const W = A.W, H = A.H, s = Math.min(W / 400, H / 760);
+  // échelle des textes et jauges : jamais minuscule (paysage où H est petit)
+  const ts = Math.max(s, 0.85);
   const ppm = Math.max(14, Math.min(W, H * 0.8) / 24), gy = H * 0.68;
   const cam = G && !G.menu ? G.cam : (A.time * 3) % 40;
   const X = m => (m - cam) * ppm + W * 0.12, Y = m => gy - m * ppm;
@@ -139,8 +141,8 @@ function draw(A, cx) {
   cx.fillStyle = '#ffffff22'; for (let m = Math.floor(cam / 5) * 5; X(m) < W; m += 5) if (m > LINE && (m / 5) % 2) cx.fillRect(X(m), gy, 5 * ppm, H);
   // ligne de lancer et marques de distance
   cx.fillStyle = '#fff'; cx.fillRect(X(LINE) - 3, gy, 6, H - gy);
-  cx.font = `900 ${14 * s}px Nunito,sans-serif`; cx.textAlign = 'center';
-  for (let m = Math.ceil((cam - 5) / 10) * 10; X(m) < W + 40; m += 10) if (m > LINE) { cx.fillStyle = '#ffffffaa'; cx.fillRect(X(m) - 1, gy, 2, 16 * s); cx.fillText((m - LINE) + ' m', X(m), gy + 32 * s); }
+  cx.font = `900 ${14 * ts}px Nunito,sans-serif`; cx.textAlign = 'center';
+  for (let m = Math.ceil((cam - 5) / 10) * 10; X(m) < W + 40; m += 10) if (m > LINE) { cx.fillStyle = '#ffffffaa'; cx.fillRect(X(m) - 1, gy, 2, 16 * s); cx.fillText((m - LINE) + ' m', X(m), gy + 16 * s + 16 * ts); }
   // record personnel
   if (G && G.best > 0) { const bx = X(LINE + G.best); cx.fillStyle = '#ffe14f'; cx.fillRect(bx - 2, gy - 50 * s, 4, 50 * s); Arcade.emoji(cx, '🚩', bx + 8 * s, gy - 56 * s, 22 * s); }
   if (!G || G.menu) {
@@ -174,19 +176,19 @@ function draw(A, cx) {
     }
   } else if (G.phase === 'fly' || G.phase === 'done' || G.phase === 'end') {
     Arcade.emoji(cx, item, X(G.sx), Y(G.sy) - 8 * s, 40 * s, G.rot);
-    if (G.phase === 'fly') { cx.fillStyle = '#fff'; cx.strokeStyle = '#4a2a14'; cx.lineWidth = 4; cx.font = `${30 * s}px 'Lilita One',cursive`; cx.textAlign = 'center'; const t = Math.max(0, G.sx - LINE).toFixed(1) + ' m'; cx.strokeText(t, W / 2, H * 0.3); cx.fillText(t, W / 2, H * 0.3); }
+    if (G.phase === 'fly') { cx.fillStyle = '#fff'; cx.strokeStyle = '#4a2a14'; cx.lineWidth = 4; cx.font = `${30 * ts}px 'Lilita One',cursive`; cx.textAlign = 'center'; const t = Math.max(0, G.sx - LINE).toFixed(1) + ' m'; cx.strokeText(t, W / 2, H * 0.3); cx.fillText(t, W / 2, H * 0.3); }
   }
   for (const p of G.parts) { cx.globalAlpha = clamp(p.l * 2, 0, 1); cx.fillStyle = p.c; cx.beginPath(); cx.arc(X(p.x), Y(p.y), p.r * s, 0, TAU); cx.fill(); } cx.globalAlpha = 1;
   // jauge de vitesse
   if (G.phase === 'run' || G.phase === 'aim') {
     const w = W * 0.5, x0 = W * 0.25, y0 = H * 0.86, f = G.v / vmax();
-    cx.fillStyle = '#0005'; cx.beginPath(); cx.roundRect(x0, y0, w, 18 * s, 9 * s); cx.fill();
-    cx.fillStyle = f > 0.85 ? '#ff4f4f' : f > 0.6 ? '#ffcf3f' : '#5ad16a'; cx.beginPath(); cx.roundRect(x0, y0, w * f, 18 * s, 9 * s); cx.fill();
-    cx.fillStyle = '#fff'; cx.font = `900 ${13 * s}px Nunito,sans-serif`; cx.textAlign = 'center'; cx.fillText((LINE - G.x).toFixed(0) + ' m → 🚫', W / 2, y0 - 6 * s);
+    cx.fillStyle = '#0005'; cx.beginPath(); cx.roundRect(x0, y0, w, 18 * ts, 9 * ts); cx.fill();
+    cx.fillStyle = f > 0.85 ? '#ff4f4f' : f > 0.6 ? '#ffcf3f' : '#5ad16a'; cx.beginPath(); cx.roundRect(x0, y0, w * f, 18 * ts, 9 * ts); cx.fill();
+    cx.fillStyle = '#fff'; cx.font = `900 ${13 * ts}px Nunito,sans-serif`; cx.textAlign = 'center'; cx.fillText((LINE - G.x).toFixed(0) + ' m → 🚫', W / 2, y0 - 6 * ts);
   }
   // tableau des essais
-  cx.textAlign = 'left'; cx.font = `900 ${15 * s}px Nunito,sans-serif`;
-  G.throws.forEach((d, i) => { cx.fillStyle = d > 0 ? '#fff' : '#ff8a8a'; cx.fillText(`${i + 1}. ${d > 0 ? d.toFixed(1) + ' m' : '✗'}`, 12, H - 20 * s - (G.throws.length - 1 - i) * 20 * s); });
+  cx.textAlign = 'left'; cx.font = `900 ${15 * ts}px Nunito,sans-serif`;
+  G.throws.forEach((d, i) => { cx.fillStyle = d > 0 ? '#fff' : '#ff8a8a'; cx.fillText(`${i + 1}. ${d > 0 ? d.toFixed(1) + ' m' : '✗'}`, 12, H - 20 * ts - (G.throws.length - 1 - i) * 20 * ts); });
   A.FX.draw(cx);
 }
 })();

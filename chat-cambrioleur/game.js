@@ -30,7 +30,7 @@ const GAME = {
   gift: sv => 50 + Math.round(sv.best / 8),
   resize(w, h) { W = w; H = h; k = Math.min(w / 400, h / 700); ox = (w - CW * k) / 2; },
   init(kit) { K = kit; },
-  texts(T) { $('#hBest').textContent = T.best + ' : ' + K.save.best + ' m'; },
+  texts(T) { $('#hBest').textContent = T.best + (K.lang() === 'fr' ? ' : ' : ': ') + K.save.best + ' m'; },
   start(sv) {
     Object.assign(S, { y: 0, side: 0, jt: 1, from: 0, to: 0, speed: 260, t: 0, obs: [], items: [], parts: [], genY: 450, fish: 0, shields: sv.lv.lives, inv: 0, milk: 0 });
     hint(K.tx().hint); setTimeout(() => hint(''), 2200); hud();
@@ -110,7 +110,8 @@ function step(dt) {
 const camY = () => S.y, SX = x => ox + x * k, SY = y => H * 0.72 - (y - camY()) * k;
 function draw(cx, dt) {
   for (const q of S.parts) { q.life -= dt; q.vy -= q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
-  S.parts = S.parts.filter(q => q.life > 0); if (K.state !== 'play') S.y += 40 * dt;
+  S.parts = S.parts.filter(q => q.life > 0);
+  if (K.state === 'menu' || K.state === 'result') S.y += 40 * dt; // défilement décoratif seulement (pas pendant « Deuxième chance » ni la pub)
   S.shake = Math.max(0, S.shake - dt * 40);
   if (S.shake) cx.translate((Math.random() - 0.5) * S.shake, (Math.random() - 0.5) * S.shake);
   // ciel nocturne
@@ -140,7 +141,7 @@ function draw(cx, dt) {
     if (o.ty === 'ac') { cx.fillStyle = '#d0d8e0'; cx.beginPath(); cx.rect(0, -o.h, 62, o.h); cx.fill(); cx.stroke(); cx.strokeStyle = '#8a9aa8'; for (let i = 1; i < 5; i++) { cx.beginPath(); cx.moveTo(8, -i * 13); cx.lineTo(54, -i * 13); cx.stroke(); } cx.fillStyle = '#8ad0ff'; cx.beginPath(); cx.arc(46, 6 + (K.t * 60 % 30), 3, 0, 6.283); cx.fill(); }
     else if (o.ty === 'pot') { cx.fillStyle = '#6b4220'; cx.fillRect(0, -6, 70, 8); cx.strokeRect(0, -6, 70, 8); cx.fillStyle = '#d8643a'; cx.beginPath(); cx.moveTo(14, -6); cx.lineTo(56, -6); cx.lineTo(50, -40); cx.lineTo(20, -40); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#5ad16a'; cx.beginPath(); cx.arc(28, -48, 10, 0, 6.283); cx.arc(42, -52, 12, 0, 6.283); cx.fill(); cx.stroke(); cx.fillStyle = '#ff6b9a'; cx.beginPath(); cx.arc(36, -58, 6, 0, 6.283); cx.fill(); }
     else if (o.ty === 'spikes') { cx.fillStyle = '#c0c8d0'; for (let y = 0; y < o.h; y += 20) { cx.beginPath(); cx.moveTo(0, -y); cx.lineTo(34, -y - 10); cx.lineTo(0, -y - 20); cx.closePath(); cx.fill(); cx.stroke(); } }
-    else if (o.ty === 'dog') { cx.fillStyle = '#ffd76a'; cx.beginPath(); cx.rect(0, -o.h, 70, o.h); cx.fill(); cx.stroke(); cx.fillStyle = '#a0703a'; cx.beginPath(); cx.ellipse(40, -40, 20, 18, 0, 0, 6.283); cx.fill(); cx.stroke(); cx.beginPath(); cx.ellipse(26, -52, 7, 13, 0.4, 0, 6.283); cx.fill(); cx.stroke(); cx.fillStyle = '#222'; cx.beginPath(); cx.arc(46, -45, 3, 0, 6.283); cx.arc(56, -36, 4, 0, 6.283); cx.fill(); if (Math.sin(K.t * 8) > 0) { cx.fillStyle = '#fff'; cx.font = '900 16px Nunito'; cx.scale(dir, 1); cx.fillText('WOUF', dir > 0 ? 66 : -110, -70); } }
+    else if (o.ty === 'dog') { cx.fillStyle = '#ffd76a'; cx.beginPath(); cx.rect(0, -o.h, 70, o.h); cx.fill(); cx.stroke(); cx.fillStyle = '#a0703a'; cx.beginPath(); cx.ellipse(40, -40, 20, 18, 0, 0, 6.283); cx.fill(); cx.stroke(); cx.beginPath(); cx.ellipse(26, -52, 7, 13, 0.4, 0, 6.283); cx.fill(); cx.stroke(); cx.fillStyle = '#222'; cx.beginPath(); cx.arc(46, -45, 3, 0, 6.283); cx.arc(56, -36, 4, 0, 6.283); cx.fill(); if (Math.sin(K.t * 8) > 0) { cx.fillStyle = '#fff'; cx.font = '900 16px Nunito'; cx.scale(dir, 1); cx.fillText(K.lang() === 'fr' ? 'WOUF' : 'WOOF', dir > 0 ? 66 : -110, -70); } }
     cx.restore();
   }
   for (const it of S.items) {

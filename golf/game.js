@@ -40,8 +40,8 @@ const A = Arcade.create({
     { k: 'earth', price: 6000, ic: '🌍', ball: '🌍', name: { fr: 'La Terre', en: 'Planet Earth' } },
   ],
   start(A) { G = { n: 0, lap: 1, total: 0, parTotal: 0 }; loadHole(A, 0); A.hint(A.t().tap); },
-  down(A, x, y) { if (G.moving || G.sunk) return; G.aim = { sx: x, sy: y, x, y }; A.hint(''); },
-  move(A, x, y, d) { if (d && G.aim) { G.aim.x = x; G.aim.y = y; } },
+  down(A, x, y) { if (G.moving || G.sunk) return; [x, y] = toV(x, y); G.aim = { sx: x, sy: y, x, y }; A.hint(''); },
+  move(A, x, y, d) { if (d && G.aim) { [x, y] = toV(x, y); G.aim.x = x; G.aim.y = y; } },
   up(A) { if (G.aim) { const v = aimVec(); G.aim = null; if (v && v.p > 0.04) putt(A, v); } },
   update, draw,
   menu(A) { G = null; },
@@ -49,8 +49,18 @@ const A = Arcade.create({
   fmtScore: s => String(s),
 });
 
-function geo() { const W = A.W, H = A.H, fw = Math.min(W - 16, (H - 110) / FH), fh = fw * FH; return { fx: (W - fw) / 2, fy: 80 + (H - 100 - fh) / 2, fw, fh }; }
+// En paysage, le green (plus haut que large) est dessiné tourné d'un quart de tour : on travaille dans un
+// repère « virtuel » portrait (vx = H - y écran, vy = x écran), sinon la balle ne fait que 4 px.
+const land = () => A.W > A.H * 1.2;
+function geo() {
+  const W = A.W, H = A.H;
+  if (land()) { const fw = Math.min(H - 82, (W - 24) / FH), fh = fw * FH, sy0 = 72 + (H - 82 - fw) / 2; return { fx: H - sy0 - fw, fy: (W - fh) / 2, fw, fh }; }
+  const fw = Math.min(W - 16, (H - 110) / FH), fh = fw * FH; return { fx: (W - fw) / 2, fy: 80 + (H - 100 - fh) / 2, fw, fh };
+}
 const S = (x, y) => { const g = geo(); return { x: g.fx + x * g.fw, y: g.fy + y * g.fw }; };
+// passage écran → repère virtuel (entrées) et repère virtuel → écran (effets)
+const toV = (x, y) => land() ? [A.H - y, x] : [x, y];
+const toScr = p => land() ? { x: p.y, y: A.H - p.x } : p;
 
 function loadHole(A, n) {
   const h = HOLES[n], sp = 1 + (G.lap - 1) * 0.5;
@@ -99,7 +109,7 @@ function update(A, dt) {
   const ns = Math.max(0, sp * Math.exp(-f * dt) - lin * dt); if (sp > 0) { b.vx *= ns / sp; b.vy *= ns / sp; }
   // mare
   for (const p of G.ponds) if (Math.hypot(b.x - p.x, b.y - p.y) < p.r * 0.92) {
-    const s = S(b.x, b.y); A.FX.burst(s.x, s.y, ['#6a4a2a', '#8a6a3a'], 18, 200, 0.6, 5); A.Snd.splat(); A.banner(A.t().splash);
+    const s = toScr(S(b.x, b.y)); A.FX.burst(s.x, s.y, ['#6a4a2a', '#8a6a3a'], 18, 200, 0.6, 5); A.Snd.splat(); A.banner(A.t().splash);
     G.strokes++; b.x = G.last.x; b.y = G.last.y; b.vx = b.vy = 0; G.moving = false; return;
   }
   // trou
@@ -117,7 +127,7 @@ function sink(A, gaveUp) {
   const pts = gaveUp ? 2 : G.strokes === 1 ? 100 : d <= -2 ? 60 : d === -1 ? 40 : d === 0 ? 25 : d === 1 ? 12 : 5;
   A.run.score += pts; G.total += G.strokes; G.parTotal += G.h.par;
   const c = Math.round(pts / 8 * (1 + A.lv('gold') * 0.2)); A.run.coins += c;
-  const s = S(G.hole.x, G.hole.y);
+  const s = toScr(S(G.hole.x, G.hole.y));
   if (!gaveUp) { A.Snd.win(); A.FX.emo(s.x, s.y, G.strokes === 1 ? '🏆' : '⭐', G.strokes === 1 ? 8 : 4, 300, 1, 26); }
   A.banner(gaveUp ? '😬' : G.strokes === 1 ? T.ace : (T.names[String(clamp(d, -3, 2))] || '+' + d), '+' + pts + ' · +' + c + ' 🪙');
   if (G.strokes === 1) Portal.happy();
@@ -132,10 +142,11 @@ function draw(A, cx) {
   const W = A.W, H = A.H, g = geo();
   cx.fillStyle = '#3a7a2a'; cx.fillRect(-20, -20, W + 40, H + 40);
   for (let i = 0; i < 20; i++) Arcade.emoji(cx, i % 4 ? '🌳' : '🌻', (i * 97) % W, (i * 173) % H, 34, 0, 0.6);
+  if (land()) { cx.save(); cx.translate(0, H); cx.rotate(-Math.PI / 2); }
   // le green
   cx.fillStyle = '#6ac04f'; cx.strokeStyle = '#8a5a2a'; cx.lineWidth = 6; cx.beginPath(); cx.roundRect(g.fx - 3, g.fy - 3, g.fw + 6, g.fh + 6, 14); cx.fill(); cx.stroke();
   cx.fillStyle = '#7acb5f'; for (let i = 0; i < 8; i++) cx.fillRect(g.fx, g.fy + i * g.fh / 8, g.fw, g.fh / 16);
-  if (!G) { const t = A.time % 3 / 3, p = S(0.5, FH * (0.88 - t * 0.73)); cx.fillStyle = '#222'; const h = S(0.5, 0.15 * FH); cx.beginPath(); cx.arc(h.x, h.y, g.fw * 0.034, 0, 6.283); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(p.x, p.y, g.fw * BR, 0, 6.283); cx.fill(); return; }
+  if (!G) { const t = A.time % 3 / 3, p = S(0.5, FH * (0.88 - t * 0.73)); cx.fillStyle = '#222'; const h = S(0.5, 0.15 * FH); cx.beginPath(); cx.arc(h.x, h.y, g.fw * 0.034, 0, 6.283); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(p.x, p.y, g.fw * BR, 0, 6.283); cx.fill(); if (land()) cx.restore(); return; }
   const k = g.fw;
   for (const r of G.sand) { const p = S(r.x, r.y); cx.fillStyle = '#e8d08a'; cx.beginPath(); cx.roundRect(p.x, p.y, r.w * k, r.h * k, 20); cx.fill(); }
   for (const p of G.ponds) { const q = S(p.x, p.y); cx.fillStyle = '#6a4a2a'; cx.beginPath(); cx.arc(q.x, q.y, p.r * k, 0, 6.283); cx.fill(); cx.fillStyle = '#8a6a3a'; cx.beginPath(); cx.arc(q.x - p.r * k * 0.2, q.y - p.r * k * 0.2, p.r * k * 0.5, 0, 6.283); cx.fill(); Arcade.emoji(cx, '🐷', q.x + p.r * k * 0.3, q.y, p.r * k * 0.6, Math.sin(A.time * 2) * 0.2); }
@@ -158,12 +169,13 @@ function draw(A, cx) {
   }
   // balle
   if (!G.sunk) {
-    const b = S(G.ball.x, G.ball.y), r = BR * k, sk = A.skin();
+    const b = S(G.ball.x, G.ball.y), r = Math.max(6, BR * k), sk = A.skin();
     cx.fillStyle = '#0003'; cx.beginPath(); cx.ellipse(b.x + 2, b.y + 3, r, r * 0.7, 0, 0, 6.283); cx.fill();
     if (!sk.ball) { cx.fillStyle = '#fff'; cx.strokeStyle = '#aaa'; cx.lineWidth = 1; cx.beginPath(); cx.arc(b.x, b.y, r, 0, 6.283); cx.fill(); cx.stroke(); }
     else if (sk.ball === 'pig') Arcade.pig(cx, b.x, b.y, r * 1.1, { ang: (G.ball.x + G.ball.y) * 20 });
     else Arcade.emoji(cx, sk.ball, b.x, b.y, r * 2.4, (G.ball.x + G.ball.y) * 10);
   }
+  if (land()) cx.restore();
   A.FX.draw(cx);
 }
 })();

@@ -52,7 +52,8 @@ const A = Arcade.create({
 function gen(L) {
   const C = Math.min(9, 6 + (L / 5 | 0)), R = Math.min(11, 7 + (L / 3 | 0)), nb = L < 3 ? 1 : L < 8 ? 2 : L < 15 ? 3 : 4;
   let best = null;
-  for (let tr = 0; tr < 40; tr++) {
+  // on reboucle tant qu'aucun niveau valable n'a été trouvé (borné à 400 essais)
+  for (let tr = 0; tr < 40 || (!best && tr < 400); tr++) {
     const wall = new Array(C * R).fill(0), dens = rnd(0.08, 0.2);
     for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) if (!x || !y || x === C - 1 || y === R - 1 || Math.random() < dens) wall[y * C + x] = 1;
     const free = []; wall.forEach((w, i) => !w && free.push(i)); if (free.length < nb * 3 + 6) continue;
@@ -72,6 +73,8 @@ function gen(L) {
     if (!best || sc > best.sc) best = { C, R, wall, tg, box: box.slice(), pig: p, sc };
     if (sc > 4 + nb * 4 + L * 0.5) break;
   }
+  // secours garanti : si vraiment rien n'a marché, on refait un niveau plus simple
+  if (!best) return gen(Math.max(0, L - 3));
   best.start = { box: best.box.slice(), pig: best.pig };
   best.deco = best.wall.map(() => pick(WALLS));
   return best;
@@ -99,7 +102,7 @@ function step(A, d) {
     G.hist.push({ box: G.box.slice(), pig: G.pig });
     G.box[bi] = r; G.banim = { i: bi, from: q, t: 0 }; A.Snd.tone('triangle', 180, 120, 0.08, 0.25);
     if (G.tg.includes(r)) { const [x, y] = cpos(r); A.Snd.coin(); A.FX.burst(x, y, ['#7a4a24', '#ffe14f'], 12, 220, 0.5, 5); }
-    else if (dead(r)) setTimeout(() => G && A.state === 'play' && dead(r) && G.box.includes(r) && A.hint(A.t().stuck), 200);
+    else if (dead(r)) A.after(() => G && A.state === 'play' && dead(r) && G.box.includes(r) && A.hint(A.t().stuck), 200);
   } else { G.hist.push({ box: G.box.slice(), pig: G.pig }); A.Snd.tone('sine', 300, 260, 0.04, 0.06); }
   G.anim = { from: G.pig, t: 0 }; G.pig = q;
   if (G.box.every(b => G.tg.includes(b))) win(A);
