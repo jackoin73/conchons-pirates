@@ -5,13 +5,21 @@ const $ = s => document.querySelector(s);
 const cv = $('#cv'), cx = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1;
 const TW = 360, TH = 620, LINE = 110, DROPY = 52; // aquarium en unités du monde
-let S = 1, OX = 0, OY = 0; // échelle et origine de l'aquarium à l'écran
+let S = 1, OX = 0, OY = 0, LAND = false; // échelle et origine de l'aquarium à l'écran
 function resize() {
   DPR = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
   cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-  const top = 66, bottom = 84 + 34; // HUD en haut ; pouvoirs + chaîne d'évolution en bas
-  S = Math.min((W - 16) / TW, (H - top - bottom) / TH);
+  LAND = W > H * 1.2;
+  // Portrait : HUD en haut, pouvoirs + chaîne d'évolution en bas.
+  // Paysage : l'aquarium prend toute la hauteur (le HUD reste dans les coins),
+  // la chaîne d'évolution passe en colonne à gauche et les pouvoirs en colonne à droite.
+  const top = LAND ? 8 : 66, bottom = LAND ? 8 : 84 + 34;
+  S = Math.min((W - (LAND ? 260 : 16)) / TW, (H - top - bottom) / TH);
   OX = (W - TW * S) / 2; OY = top + (H - top - bottom - TH * S) / 2;
+  document.body.classList.toggle('land', LAND);
+  // L'aide « Glisse et lâche » se place dans la zone libre à gauche en paysage
+  const h = $('#hint');
+  if (h) { h.style.left = LAND ? Math.max(60, (OX - 50) / 2) + 'px' : ''; h.style.bottom = LAND ? '42%' : ''; h.style.maxWidth = LAND ? Math.max(110, OX - 70) + 'px' : ''; }
 }
 addEventListener('resize', resize); resize();
 
@@ -457,10 +465,12 @@ function render() {
   cx.restore();
   // chaîne d'évolution sous l'aquarium
   if (G.state !== 'menu') {
-    const y = OY + TH * S + 20, n = TIERS.length, sp = Math.min(34, (W - 20) / n), x0 = W / 2 - sp * (n - 1) / 2;
+    // en paysage : colonne verticale à gauche de l'aquarium, du plus petit (en bas) au plus gros (en haut)
+    const n = TIERS.length, sp = LAND ? Math.min(34, (TH * S) / (n - 1)) : Math.min(34, (W - 20) / n);
+    const y = OY + TH * S + 20, x0 = W / 2 - sp * (n - 1) / 2, lx = OX - 26, ly0 = OY + TH * S / 2 + sp * (n - 1) / 2;
     for (let k = 0; k < n; k++) {
-      const x = x0 + k * sp, r = sp * 0.36;
-      cx.save(); cx.translate(x, y);
+      const x = LAND ? lx : x0 + k * sp, yy = LAND ? ly0 - k * sp : y, r = sp * 0.36;
+      cx.save(); cx.translate(x, yy);
       if (k <= Math.max(save.disc, G.maxTier)) { cx.globalAlpha = k === G.maxTier ? 1 : 0.85; drawCreature(k, r, 0, 1, G.t); }
       else { cx.fillStyle = '#ffffff22'; cx.beginPath(); cx.arc(0, 0, r, 0, 6.283); cx.fill(); cx.fillStyle = '#fff8'; cx.font = `400 ${r * 1.3}px "Lilita One", sans-serif`; cx.textAlign = 'center'; cx.fillText('?', 0, r * 0.45); }
       cx.restore();
@@ -508,7 +518,7 @@ function texts() {
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#shopBtn').textContent = T.shop; $('#themeBtn').textContent = T.themes;
   $('#mStats').textContent = T.stats(save.best, save.games, save.krakens); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rShop').textContent = T.shop; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + ' : ' + save.best; $('#hPearls').textContent = save.pearls;
+  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + (LANG === 'fr' ? ' : ' : ': ') + save.best; $('#hPearls').textContent = save.pearls;
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
   $('#pTitle').textContent = T.pause; $('#pResume').textContent = T.resume; $('#pQuit').textContent = T.quit;
   $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;

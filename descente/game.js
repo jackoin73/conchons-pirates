@@ -3,11 +3,13 @@
 'use strict';
 (() => {
 const rnd = (a, b) => a + Math.random() * (b - a);
+// adversaires : n = nom français, en = nom anglais
 const OPP = [
-  { ic: '🐔', n: 'Poulette', r: 0.13 }, { ic: '👵', n: 'Mamie Gisèle', r: 0.16 }, { ic: '🐮', n: 'Tonton Jacky', r: 0.19 },
-  { ic: '🐻', n: 'Gros Nounours', r: 0.22 }, { ic: '🧔', n: 'Le Viking', r: 0.25 }, { ic: '🦍', n: 'King Kongs', r: 0.28 },
-  { ic: '🤖', n: 'Robo-Gosier', r: 0.31 }, { ic: '😎', n: 'GAB', r: 0.34 },
+  { ic: '🐔', n: 'Poulette', en: 'Chicken Nugget', r: 0.13 }, { ic: '👵', n: 'Mamie Gisèle', en: 'Granny Guzzler', r: 0.16 }, { ic: '🐮', n: 'Tonton Jacky', en: 'Uncle Moo-Moo', r: 0.19 },
+  { ic: '🐻', n: 'Gros Nounours', en: 'Big Beer Bear', r: 0.22 }, { ic: '🧔', n: 'Le Viking', en: 'Thirsty Thor', r: 0.25 }, { ic: '🦍', n: 'King Kongs', en: 'King Chug', r: 0.28 },
+  { ic: '🤖', n: 'Robo-Gosier', en: 'Robo-Throat 3000', r: 0.31 }, { ic: '😎', n: 'GAB', en: 'GAB', r: 0.34 },
 ];
+const oppName = o => A.LANG === 'fr' ? o.n : o.en;
 const DR = [ // boisson : icône, couleur, volume (plus c'est gros, plus c'est long)
   { k: 'beer', ic: '🍺', col: '#ffb82a', v: 1 }, { k: 'cidre', ic: '🍏', col: '#e8d060', v: 0.9 }, { k: 'milk', ic: '🥛', col: '#f4f4f4', v: 1.15 },
   { k: 'pickle', ic: '🥒', col: '#7ac040', v: 1.3 }, { k: 'pint', ic: '🍻', col: '#c87a2a', v: 1.4 },
@@ -44,10 +46,10 @@ const zoneLo = () => 0.5 - A.lv('zone') * 0.04, zoneHi = () => 0.85;
 const inZone = () => G.m >= zoneLo() && G.m <= zoneHi() && G.stun <= 0;
 
 function setup() {
-  const o = OPP[G.round]; G.opp = { ic: o.ic, n: o.n, r: o.r * (1 + G.loop * 0.15) };
+  const o = OPP[G.round]; G.opp = { ic: o.ic, n: o.n, en: o.en, r: o.r * (1 + G.loop * 0.15) };
   G.dr = DR[Math.min(DR.length - 1, Math.floor(G.round / 2) + (G.loop ? 1 : 0))];
   Object.assign(G, { phase: 'ready', pt: 2.2, me: 1, op: 1, m: 0, stun: 0, ostun: 0, taps: 0, gulp: 0, ogulp: 0 });
-  A.banner(A.T().round(G.round + 1, G.opp.n), G.dr.ic);
+  A.banner(A.T().round(G.round + 1, oppName(G.opp)), G.dr.ic);
 }
 function tap() {
   if (G.phase !== 'go' || G.stun > 0) return;
@@ -104,10 +106,11 @@ function draw() {
   const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5a2a14'); g.addColorStop(1, '#2a1408'); cx.fillStyle = g; cx.fillRect(-40, -40, W + 80, H + 80);
   // guirlandes
   for (let i = 0; i < 14; i++) { cx.fillStyle = `hsl(${i * 40 + A.t * 60},90%,60%)`; cx.beginPath(); cx.arc(W * i / 13, 118 + Math.sin(i * 1.3) * 10, 6, 0, 6.283); cx.fill(); }
-  // foule
+  // foule (en paysage, plus bas pour passer sous les cœurs et la jauge du HUD)
+  const fy = W > H ? Math.max(H * 0.27, 142) : H * 0.27;
   cx.font = `${34 * K}px serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
   const crowd = ['🐷', '🐮', '🐔', '🐸', '🐻', '🦊', '🐵', '🐼'];
-  for (let i = 0; i < 10; i++) cx.fillText(crowd[i % 8], W * (i + 0.5) / 10, H * 0.27 + Math.abs(Math.sin(A.t * 6 + i)) * -8 * (G.phase === 'go' ? 1 : 0.3));
+  for (let i = 0; i < 10; i++) cx.fillText(crowd[i % 8], W * (i + 0.5) / 10, fy + Math.abs(Math.sin(A.t * 6 + i)) * -8 * (G.phase === 'go' ? 1 : 0.3));
   // table
   const ty = H * 0.62; cx.fillStyle = '#8a4a2a'; cx.fillRect(-40, ty, W + 80, 18 * K); cx.fillStyle = '#5a2a14'; cx.fillRect(-40, ty + 18 * K, W + 80, H);
   const s = Math.min(K, W / 380);
@@ -115,7 +118,7 @@ function draw() {
   if (G.opp) drinker(W * 0.72, ty - 60 * s, G.opp.ic, G.op, G.ogulp, G.ostun, s, true);
   // noms et niveaux
   cx.font = `900 ${15 * K}px Nunito`; cx.fillStyle = '#fff4dd';
-  cx.fillText(A.LANG === 'fr' ? 'Toi' : 'You', W * 0.28, ty + 40 * K); if (G.opp) cx.fillText(G.opp.n, W * 0.72, ty + 40 * K);
+  cx.fillText(A.LANG === 'fr' ? 'Toi' : 'You', W * 0.28, ty + 40 * K); if (G.opp) cx.fillText(oppName(G.opp), W * 0.72, ty + 40 * K);
   cx.font = `${40 * K}px 'Lilita One', cursive`; cx.fillStyle = '#ffcf3f'; cx.fillText('VS', W / 2, ty - 70 * s);
   // jauge de rot verticale
   const bx = W * 0.5 - 14 * K, by = ty + 70 * K, bh = Math.min(H - by - 30, 180 * K), bw = 28 * K;

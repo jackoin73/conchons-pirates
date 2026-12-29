@@ -13,6 +13,7 @@ addEventListener('resize', resize); resize();
 // ---------- Textes ----------
 const TXT = {
   fr: {
+    title: ['Cochon', 'Rhum Runner'],
     paused: '⏸ Pause · touche pour reprendre',
     sub: '60 secondes. Saute, bois, ne tombe pas à l’eau !', play: 'COURIR !', up: '🔧 Améliorer', hats: '🎩 Chapeaux',
     stats: (b, r) => `Record : ${b} pts · Parties : ${r}`, tap: 'Touche pour sauter (2× = double saut)', best: 'Record',
@@ -27,6 +28,7 @@ const TXT = {
     Hn: { none: 'Tout nu', bandana: 'Bandana', pirate: 'Tricorne', crown: 'Couronne', viking: 'Casque viking', top: 'Haut-de-forme', chef: 'Toque', gold: 'Cochon en or' },
   },
   en: {
+    title: ['Rum Pig', 'Runner'],
     paused: '⏸ Paused · tap to resume',
     sub: '60 seconds. Jump, drink, don’t fall in the water!', play: 'RUN!', up: '🔧 Upgrades', hats: '🎩 Hats',
     stats: (b, r) => `Best: ${b} pts · Runs: ${r}`, tap: 'Tap to jump (2× = double jump)', best: 'Best',
@@ -102,7 +104,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const mult = () => G.cuite > 0 ? 10 : 1 + G.drunk;
 
 function newRun() {
-  Object.assign(G, { t: 0, time: 60 + save.lv.time * 3, x: 0, speed: 380, score: 0, coins: 0, bottles: 0, maxMult: 1, drunk: 0, cuite: 0, hearts: 3 + save.lv.hearts, inv: 0, revived: false, obs: [], gaps: [], items: [], parts: [], genX: 900, shake: 0 });
+  Object.assign(G, { t: 0, time: 60 + save.lv.time * 3, x: 0, speed: 380, score: 0, coins: 0, bottles: 0, maxMult: 1, drunk: 0, cuite: 0, hearts: 3 + save.lv.hearts, inv: 0, safe: 0, revived: false, obs: [], gaps: [], items: [], parts: [], genX: 900, shake: 0 });
   G.pig = { y: 0, vy: 0, jumps: 0, ground: true, run: 0 };
 }
 
@@ -157,6 +159,7 @@ function step(dt) {
   G.score += G.speed * dt / 10 * mult();
   G.maxMult = Math.max(G.maxMult, mult());
   if (G.inv > 0) G.inv -= dt;
+  if (G.safe > 0) G.safe -= dt; // invincibilité après « Continuer » (l'eau ne tue pas non plus)
   if (G.cuite > 0) { G.cuite -= dt; if (G.cuite <= 0) { G.drunk = 0; G.inv = 1; } }
   generate();
   const p = G.pig;
@@ -168,6 +171,7 @@ function step(dt) {
     Snd.splash(); fx(G.x, -40, 30, '#8ad0ff', 400, 0.9, 5);
     const g = G.gaps.find(g => G.x > g.x0 - 20 && G.x < g.x1 + 20); if (g) g.filled = true;
     if (G.cuite > 0) { p.y = 120; p.vy = 300; }
+    else if (G.safe > 0) { p.y = 140; p.vy = 0; p.jumps = 1; } // relancé depuis peu : on repêche le cochon sans dégât
     else { G.inv = 0; hurt(null); p.y = 140; p.vy = 0; p.jumps = 1; }
     if (G.state !== 'run') return;
   }
@@ -337,15 +341,17 @@ const giftAmt = () => 60 + Math.round(save.best / 100);
 function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); return; } h.textContent = s; h.classList.remove('hide'); }
 
 function texts() {
-  const T = t(); document.documentElement.lang = LANG;
+  const T = t(); document.documentElement.lang = LANG; document.title = T.title.join(' ');
+  { const h = $('#menu h1'); h.textContent = T.title[0]; const sp = document.createElement('span'); sp.textContent = T.title[1]; h.append(sp); }
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#hatBtn').textContent = T.hats;
   $('#mStats').textContent = T.stats(save.best, save.runs); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + ' : ' + save.best;
+  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + (LANG === 'fr' ? ' : ' : ': ') + save.best;
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
   $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
   $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'runner', Portal.kind, LANG));
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
+  // Le bouton reste visible tant que le doublement du cadeau est possible (même après une pub ratée)
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); $('#giftBtn').textContent = g ? T.gift(giftAmt()) : T.giftAd;
   const can = UPS.some(([k]) => save.lv[k] < maxLv(k) && save.coins >= cost(k, save.lv[k]));
   for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
 }
@@ -455,7 +461,7 @@ $('#sndBtn').onclick = () => { save.snd = !save.snd; Snd.init(); Snd.setOn(save.
 $('#vAd').onclick = () => {
   $('#vAd').disabled = true;
   Portal.rewarded(ok => {
-    if (ok && G.state === 'revive') { G.revived = true; G.hearts = 1; G.inv = 2.5; G.pig.y = 160; G.pig.vy = 0; G.pig.jumps = 1; G.obs.forEach(o => { if (Math.abs(o.x - G.x) < 400) o.dead = true; }); G.state = 'run'; show(null); Portal.gameplayStart(); }
+    if (ok && G.state === 'revive') { G.revived = true; G.hearts = 1; G.inv = 2.5; G.safe = 2.5; G.pig.y = 160; G.pig.vy = 0; G.pig.jumps = 1; G.obs.forEach(o => { if (Math.abs(o.x - G.x) < 400) o.dead = true; }); G.state = 'run'; show(null); Portal.gameplayStart(); }
     else { $('#vAd').disabled = false; toast(t().noad); }
   });
 };
@@ -471,12 +477,11 @@ $('#x2Btn').onclick = () => {
 $('#giftBtn').onclick = function claim() {
   const b = $('#giftBtn');
   if (save.gift !== today()) {
-    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🪙');
-    b.classList.remove('hide'); b.textContent = t().giftAd; b.dataset.g = g; return;
+    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); b.dataset.g = g; texts(); toast('+' + g + ' 🪙'); return;
   }
   if (!b.dataset.g) return;
   b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok) { save.coins += +b.dataset.g; b.dataset.g = ''; store(); toast('+' + giftAmt() + ' 🪙'); } else toast(t().noad); texts(); });
+  Portal.rewarded(ok => { b.disabled = false; if (ok) { const g = +b.dataset.g; save.coins += g; b.dataset.g = ''; store(); toast('+' + g + ' 🪙'); } else toast(t().noad); texts(); });
 };
 
 (async () => {

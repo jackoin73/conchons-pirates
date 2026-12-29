@@ -6,7 +6,7 @@ const JOKES = {
   fr: ['C’est pas ta maison !', 'C’est la boulangerie…', 'C’est le commissariat 🚓', 'C’est chez ton ex 😬', 'C’est la maison du voisin', 'Mauvaise clé…', 'C’est une cabine téléphonique', 'Ta mère t’attend… ailleurs'],
   en: ['Not your house!', 'That’s the bakery…', 'That’s the police station 🚓', 'That’s your ex’s place 😬', 'That’s the neighbour’s house', 'Wrong key…', 'That’s a phone booth', 'Mom’s waiting… elsewhere'],
 };
-const G = { d: 0, x: 0, th: 0, om: 0, drunk: 1, auto: 0, mult: 1, cam: 0, obs: [], gen: 300, home: 400, beers: 0, kebabs: 0, step: 0, falls: 0, cars: [], wob: 0, ph: Math.random() * 9 };
+const G = { d: 0, x: 0, th: 0, om: 0, drunk: 1, auto: 0, mult: 1, cam: 0, obs: [], gen: 300, home: 400, beers: 0, kebabs: 0, step: 0, falls: 0, safe: 0, cars: [], wob: 0, ph: Math.random() * 9 };
 window.__soiree = { G: () => G, center: d => center(d), half: d => half(d) }; // pour les tests automatiques
 const center = d => 70 * Math.sin(d / 420) + 38 * Math.sin(d / 170 + 1);
 const half = d => Math.max(70, 105 - d / 240);
@@ -36,7 +36,7 @@ const A = Arcade({
     Object.assign(G, { d: 0, x: center(0), th: 0.05, om: 0, drunk: 1, auto: 0, mult: 1, obs: [], gen: 260, home: 400, beers: 0, kebabs: 0, step: 0, falls: 0, cars: [], ph: Math.random() * 9 });
     G.cam = G.x; left = right = false; ptr = 0; ctrl = 1; G.vx = 0;
   },
-  revive() { G.th = 0; G.om = 0; G.vx = 0; ctrl = 1; G.x = center(G.d); G.obs = G.obs.filter(o => o.d > G.d + 250); },
+  revive() { G.safe = 2.5; G.th = 0; G.om = 0; G.vx = 0; ctrl = 1; G.x = center(G.d); G.obs = G.obs.filter(o => o.d > G.d + 250); },
   step,
   draw,
   idle(dt) { if (A.state === 'menu') { G.d += 60 * dt; G.x = center(G.d) + Math.sin(A.t * 0.8) * 20; G.th = Math.sin(A.t * 1.1) * 0.35; G.cam = center(G.d); G.step += dt * 5; } },
@@ -78,6 +78,7 @@ function step(dt) {
   const wind = n * (Math.sin(A.R.t * 0.9 + G.ph) * 0.9 + Math.sin(A.R.t * 2.1 + G.ph * 2) * 0.45 + Math.sin(A.R.t * 0.4) * 0.6);
   const c = center(G.d), h = half(G.d);
   ctrl = Math.min(1, ctrl + dt * 1.5);
+  if (G.safe > 0) G.safe -= dt; // ~2,5 s d'invincibilité après « Continuer » : la route ne fait pas mal
   let target;
   if (G.auto > 0) {
     G.auto -= dt; target = (center(G.d + 60) - G.x) * 3;
@@ -90,7 +91,7 @@ function step(dt) {
   G.th += ((G.vx / 420) + Math.sin(A.R.t * 3 + G.ph) * 0.08 * G.drunk - G.th) * Math.min(1, dt * 8);
   G.cam += (center(G.d) - G.cam) * Math.min(1, dt * 2);
   if (Math.abs(G.x - c) > h + 22) {
-    if (G.auto > 0) G.x = c + Math.sign(G.x - c) * h;
+    if (G.auto > 0 || G.safe > 0) { G.x = c + Math.sign(G.x - c) * h; if (G.safe > 0) G.vx = 0; }
     else { A.banner(T.road); A.Snd.tone('square', 440, 440, 0.25, 0.15); A.Snd.tone('square', 350, 350, 0.3, 0.15, 0.25); A.R.inv = 0; A.hurt(); G.x = c + Math.sign(G.x - c) * h * 0.4; G.vx = 0; G.th = 0; }
   } else if (Math.abs(G.x - c) > h) G.vx -= Math.sign(G.x - c) * 500 * dt; // bord du trottoir : ça repousse un peu
   if (A.state !== 'run') return;
