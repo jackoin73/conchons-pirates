@@ -1,0 +1,16 @@
+{
+  "id": "duo-tanks",
+  "icon": "🚜",
+  "name": {
+    "fr": "Tracteurs de Combat",
+    "en": "Battle Tractors"
+  },
+  "desc": {
+    "fr": "Un doigt, un canon, des tirs qui rebondissent",
+    "en": "One finger, one cannon, bouncing shots"
+  },
+  "genre": "à deux sur le même téléphone : duel de chars à un doigt, tirs qui ricochent",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 610
+}

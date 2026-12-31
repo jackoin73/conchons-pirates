@@ -1,0 +1,16 @@
+{
+  "id": "duo-corde",
+  "icon": "🪢",
+  "name": {
+    "fr": "Tir à la Corde",
+    "en": "Tug of Pig"
+  },
+  "desc": {
+    "fr": "Tapote comme un fou, mais gare au loup",
+    "en": "Tap like mad, but watch out for the wolf"
+  },
+  "genre": "à deux sur le même téléphone : tapotage et un, deux, trois, soleil",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 635
+}

@@ -1,0 +1,16 @@
+{
+  "id": "duo-western",
+  "icon": "🤠",
+  "name": {
+    "fr": "Cochons du Far West",
+    "en": "Wild West Pigs"
+  },
+  "desc": {
+    "fr": "Dégaine ta tomate le premier",
+    "en": "Be the first to draw your tomato"
+  },
+  "genre": "à deux sur le même téléphone : duel de réflexes avec des leurres",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 640
+}

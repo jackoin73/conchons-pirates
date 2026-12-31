@@ -1,0 +1,16 @@
+{
+  "id": "duo-morpion",
+  "icon": "❌",
+  "name": {
+    "fr": "Morpion Fuyard",
+    "en": "Runaway Tic-Tac-Toe"
+  },
+  "desc": {
+    "fr": "Un morpion où ton plus vieux cochon s’enfuit",
+    "en": "Tic-tac-toe where your oldest pig runs away"
+  },
+  "genre": "à deux sur le même téléphone : morpion à 3 pions, jamais de match nul",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 680
+}

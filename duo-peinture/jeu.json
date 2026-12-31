@@ -1,0 +1,16 @@
+{
+  "id": "duo-peinture",
+  "icon": "🎨",
+  "name": {
+    "fr": "Guerre de Peinture",
+    "en": "Paint War"
+  },
+  "desc": {
+    "fr": "Vole les cases de l’autre en 15 secondes",
+    "en": "Steal the other’s tiles in 15 seconds"
+  },
+  "genre": "à deux sur le même téléphone : tapotage de cases, bombes de peinture",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 645
+}

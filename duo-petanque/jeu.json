@@ -1,0 +1,16 @@
+{
+  "id": "duo-petanque",
+  "icon": "🐖",
+  "name": {
+    "fr": "Pétanque au Cochonnet",
+    "en": "Piglet Pétanque"
+  },
+  "desc": {
+    "fr": "Vise le cochonnet, mais il est vivant",
+    "en": "Aim for the piglet, but it’s alive"
+  },
+  "genre": "à deux sur le même téléphone : pétanque à la fronde, 3 boules chacun",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 695
+}

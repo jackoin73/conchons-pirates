@@ -1,0 +1,16 @@
+{
+  "id": "duo-hockey",
+  "icon": "🏒",
+  "name": {
+    "fr": "Hockey Groin",
+    "en": "Snout Hockey"
+  },
+  "desc": {
+    "fr": "Air hockey face à face avec un groin en guise de palet",
+    "en": "Head-to-head air hockey with a snout for a puck"
+  },
+  "genre": "à deux sur le même téléphone : air hockey, 2e palet si la manche dure",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 600
+}

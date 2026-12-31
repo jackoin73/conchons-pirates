@@ -1,0 +1,16 @@
+{
+  "id": "duo-pirates",
+  "icon": "🏴‍☠️",
+  "name": {
+    "fr": "Duel de Pirates",
+    "en": "Pirate Duel"
+  },
+  "desc": {
+    "fr": "Bateau contre bateau, cochons volants et rhum traître",
+    "en": "Ship against ship, flying pigs and treacherous rum"
+  },
+  "genre": "à deux sur le même téléphone : duel de tir, tonneaux de rhum, triple tir, réparations",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 605
+}
