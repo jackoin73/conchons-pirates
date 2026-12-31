@@ -22,8 +22,7 @@ const store = {
 };
 // anciennes versions : pseudo et nombre de parties étaient gardés sur l'appareil, on les efface
 for (const k of ['cr_name', 'cr_games']) try { localStorage.removeItem(k); } catch (e) {}
-let wild = !STRICT && store.get('wild', !PORTAL);   // gore : impossible sur les portails à pub, au choix ailleurs
-const BOTTLE = STRICT ? '🧪' : '🍾';   // le rhum y devient une potion
+let wild = store.get('wild', true);   // gore, au choix dans le menu
 
 // ---------- sons (synthétisés, pas de fichiers) ----------
 const Sound = window.Sound = {
@@ -122,7 +121,7 @@ function onMsg(data) {
     if (G.snaps.length > 30) G.snaps.shift();
     G.me = m.me; G.alive = m.al; G.timer = m.tm; G.storm = m.st;
     if (m.ph !== G.phase) {
-      if (m.ph === 'play') { banner(T('go'), 1500); if (G.playing) Portal.gameplayStart(); }
+      if (m.ph === 'play') { banner(T('go'), 1500); }
       G.phase = m.ph;
     }
     if (G.storm[2] < G.prevStormR - 2 && !G.stormWarned) { G.stormWarned = true; banner(T('stormMove'), 2200); }
@@ -134,12 +133,9 @@ function onMsg(data) {
     G.loot.clear(); for (const l of m.loot) G.loot.set(l[0], { id: l[0], k: l[1], x: l[2], y: l[3], b: Math.random() * 6 });
     G.proj.clear(); G.snaps = [];
     $('over').classList.add('hidden');
-    Portal.room(G.code, !!G.code && !G.offline);
     if (!G.playing) banner(T('joinNext'), 3000);
-    else if (G.phase === 'play') Portal.gameplayStart(); // arrivée dans une manche déjà lancée
   } else if (m.t === 'dead') {
     G.dead = m; G.playing = false;
-    Portal.gameplayStop();
     setTimeout(() => showOver(m), m.win ? 600 : 1300);
   } else if (m.t === 'pong') G.ping = performance.now() - m.c;
 }
@@ -150,7 +146,6 @@ const input = { x: 0, y: 0, f: 0, d: 0 };
 const keys = {};
 let mouse = null, touchStick = null, lastSent = '';
 addEventListener('keydown', e => {
-  if (Portal.busy) { e.preventDefault(); return; } // rien ne part pendant une pub
   keys[e.code] = 1;
   if (G.inGame && /^Digit[1-5]$/.test(e.code)) upgrade(Royale.UP_KEYS[+e.code.slice(5) - 1]);
   if (e.code === 'Space' && G.inGame) e.preventDefault();
@@ -300,13 +295,13 @@ function playEvents(e, snap) {
         }
         const kn = ev[1] ? `<b style="color:${colorOf(ev[1])}">${esc(nameOf(ev[1]))}</b> 🐷💥 ` : '🌀 ';
         feed(kn + `<b style="color:${colorOf(ev[2])}">${esc(nameOf(ev[2]))}</b>`);
-        if (ev[1] === G.you) { text(v ? v.x : cam.x, v ? v.y - 40 : cam.y, '💀 +1', '#ff5555'); Portal.happy(); }
+        if (ev[1] === G.you) { text(v ? v.x : cam.x, v ? v.y - 40 : cam.y, '💀 +1', '#ff5555'); }
         break;
       }
       case 'l+': G.loot.set(ev[1], { id: ev[1], k: ev[2], x: ev[3], y: ev[4], b: Math.random() * 6 }); break;
       case 'l-': {
         const l = G.loot.get(ev[1]); G.loot.delete(ev[1]);
-        if (l && ev[2] === G.you) { Sound.pick(); text(l.x, l.y - 20, l.k === 'r' ? BOTTLE + ' +35' : l.k === 'g' ? '+90 XP' : '+25 XP', l.k === 'r' ? '#ff9ff3' : '#ffd23f'); burst(l.x, l.y, 10, l.k === 'g' ? 'gold' : 'water'); }
+        if (l && ev[2] === G.you) { Sound.pick(); text(l.x, l.y - 20, l.k === 'r' ? '🍾 +35' : l.k === 'g' ? '+90 XP' : '+25 XP', l.k === 'r' ? '#ff9ff3' : '#ffd23f'); burst(l.x, l.y, 10, l.k === 'g' ? 'gold' : 'water'); }
         break;
       }
       case 'u': if (ev[1] === G.you) { Sound.level(); const s = snap.ships.get(ev[1]); if (s) { ring(s.x, s.y, '#ffd23f', 90); text(s.x, s.y - 50, T('level') + ' ' + ev[2] + ' !', '#ffd23f'); } } break;
@@ -329,29 +324,32 @@ function showOver(m) {
   $('overTitle').style.color = m.win ? '#27ae60' : '#c0392b';
   $('overSub').textContent = m.win ? T('winSub') : (m.by ? `${T('by')} ${m.byName}` : `${T('storm2')} 🌀`);
   $('overStats').textContent = `${T('rank')} #${m.rank} ${T('of')} ${m.of} · 💀 ${m.kills} ${T('kills')} · ${T('level')} ${m.lvl}`;
-  $('bonus').classList.toggle('hidden', !Portal.available());
-  $('bonus').disabled = false; $('bonus').textContent = T('bonus');
   $('invite').classList.toggle('hidden', !G.code);
   $('again').classList.toggle('hidden', !!G.code); // en salle privée, on attend la manche suivante avec les copains
   o.classList.remove('hidden');
   G.follow = m.by || 0;
-  if (m.win) { Sound.level(); Portal.happy(); }
+  if (m.win) { Sound.level(); }
   const best = store.get('best', 99);
   if (m.rank < best) store.set('best', m.rank);
 }
 $('again').onclick = () => {
   $('over').classList.add('hidden');
-  Portal.midgame(() => { if (net) net.send({ t: 'next' }); });
+  if (net) net.send({ t: 'next' });
 };
+// menu des jeux : deux dossiers plus haut sur GitHub Pages, adresse complète quand le jeu est servi par son serveur
+const HUB = /\/royale\/public\//.test(location.pathname) ? '../../' : 'https://jackoin73.github.io/conchons-pirates/';
+for (const b of document.querySelectorAll('.hub')) b.onclick = () => { location.href = HUB; };
 $('watch').onclick = () => $('over').classList.add('hidden');
 $('toMenu').onclick = () => { $('over').classList.add('hidden'); toMenu(); };
-$('bonus').onclick = () => Portal.rewarded(() => { if (net) net.send({ t: 'bonus' }); $('bonus').textContent = T('bonusOk'); $('bonus').disabled = true; });
 $('invite').onclick = async () => {
-  const link = Portal.inviteLink(G.code);
+  const u = new URL(location.href); u.search = ''; u.searchParams.set('room', G.code);
+  const link = u.toString();
   try { await navigator.clipboard.writeText(link); banner(T('copied'), 1500); } catch (e) { prompt('', link); }
 };
 
 function startGame(opts) {
+  // « Joués récemment » du menu des jeux : juste le nom du dossier et l'heure, sur cet appareil
+  try { const r = JSON.parse(localStorage.getItem('hub_recents') || '{}'); r.royale = Date.now(); localStorage.setItem('hub_recents', JSON.stringify(r)); } catch (e) {}
   Sound.init();
   $('menu').classList.add('hidden'); $('hud').classList.remove('hidden');
   G.inGame = true;
@@ -359,7 +357,6 @@ function startGame(opts) {
 }
 function toMenu() {
   G.inGame = false; disconnect();
-  Portal.gameplayStop(); Portal.room(null, false);
   $('hud').classList.add('hidden'); $('menu').classList.remove('hidden');
   refreshOnline();
 }
@@ -370,11 +367,10 @@ $('create').onclick = () => startGame({ code: Math.random().toString(36).slice(2
 $('joinCode').onclick = () => { const c = $('code').value.trim().toUpperCase(); if (c) startGame({ code: c }); };
 $('lang').textContent = LANG === 'fr' ? '🌐 EN' : '🌐 FR';
 $('lang').onclick = () => setLang(LANG === 'fr' ? 'en' : 'fr');
-const refreshToggles = () => { $('sound').textContent = Sound.on ? '🔊' : '🔇'; if ($('wild')) $('wild').classList.toggle('off', !wild); };
+const refreshToggles = () => { $('sound').textContent = Sound.on ? '🔊' : '🔇'; $('wild').classList.toggle('off', !wild); };
 $('sound').onclick = () => { Sound.on = !Sound.on; store.set('sound', Sound.on); refreshToggles(); };
 $('wild').onclick = () => { wild = !wild; store.set('wild', wild); refreshToggles(); };
 refreshToggles();
-if (STRICT) $('wild').remove();
 applyLang();
 
 async function refreshOnline() {
@@ -387,12 +383,8 @@ async function refreshOnline() {
   } catch (e) { $('online').textContent = ''; }
 }
 refreshOnline();
-window.onPortalReady = async () => {
-  const n = await Portal.username(); if (n && !$('name').value) $('name').value = n.slice(0, 16);
-  const room = Portal.inviteRoom(); if (room) startGame({ code: room });
-};
-// lien d'invitation hors CrazyGames : ?room=CODE
-{ const r = new URLSearchParams(location.search).get('room'); if (r && PLATFORM !== 'crazygames') setTimeout(() => !G.inGame && startGame({ code: r }), 300); }
+// lien d'invitation : ?room=CODE
+{ const r = new URLSearchParams(location.search).get('room'); if (r) setTimeout(() => !G.inGame && startGame({ code: r }), 300); }
 
 // ---------- dessin ----------
 let cam = { x: 0, y: 0 }, last = performance.now(), waveT = 0;
@@ -461,7 +453,7 @@ function drawShip(s, me) {
   ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)';
   const label = (s.lvl ? `[${s.lvl}] ` : '') + nameOf(s.id);
   ctx.strokeText(label, s.x, s.y - 34); ctx.fillStyle = me ? '#ffd23f' : '#fff'; ctx.fillText(label, s.x, s.y - 34);
-  if (s.fl & 4) { ctx.font = '16px sans-serif'; ctx.fillText(BOTTLE, s.x + 34, s.y - 30); }
+  if (s.fl & 4) { ctx.font = '16px sans-serif'; ctx.fillText('🍾', s.x + 34, s.y - 30); }
 }
 
 function drawLoot(l, t) {
@@ -650,12 +642,12 @@ function drawMini(ships, me) {
 
 requestAnimationFrame(frame);
 
-// Onglet caché ou iframe du portail qui perd le focus : son coupé ; contre les bots, la partie se fige
+// Onglet caché ou fenêtre quittée : son coupé ; contre les bots, la partie se fige
 G.away = false;
 function away(on) {
   if (on === G.away) return; G.away = on;
   for (const k in keys) keys[k] = 0;
-  try { if (Sound.ac) on ? Sound.ac.suspend() : (!Sound.muted && !Portal.busy && Sound.ac.resume()); } catch (e) {}
+  try { if (Sound.ac) on ? Sound.ac.suspend() : (!Sound.muted && Sound.ac.resume()); } catch (e) {}
 }
 document.addEventListener('visibilitychange', () => away(document.hidden));
 addEventListener('blur', () => away(true)); addEventListener('focus', () => away(false));

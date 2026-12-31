@@ -52,12 +52,12 @@ const TXT = {
     Th: { abysse: 'Abysses', lagon: 'Lagon', epave: 'Épave', volcan: 'Volcan sous-marin', cosmos: 'Océan cosmique', or: 'Trésor doré' },
     owned: n => `En stock : ${n}`, combo: n => `COMBO x${n}`, newC: 'NOUVELLE CRÉATURE !', kraken: 'KRAKEN-COCHON !', free: 'LIBÉRÉ DES ABYSSES !',
     danger: 'Ça déborde !', over: 'Ça déborde !', res: ['Petit plongeur', 'Bon pêcheur', 'Maître des abysses', 'Dieu des océans'],
-    rec: 'NOUVEAU RECORD !', x2: '📺 Doubler les perles', x2done: 'Perles doublées !', again: 'Rejouer', home: 'Menu',
+    rec: 'NOUVEAU RECORD !', again: 'Rejouer', home: 'Menu',
     info: (t, m) => `Plus grosse créature : ${t} · Meilleur combo : x${m}`,
-    gift: g => `🎁 Cadeau du jour : ${g} 🦪`, giftAd: '📺 Doubler le cadeau', noad: 'Pub indisponible, réessaie plus tard.', demo: 'Publicité (démo)',
-    reviveT: 'Le Kraken a faim…', reviveTx: 'Regarde une pub : il avale tout le haut de l’aquarium et tu continues.', reviveAd: '📺 Continuer', reviveNo: 'Non merci',
-    pause: 'Pause', resume: 'Reprendre', quit: 'Abandonner la partie', more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons',
-    adPw: '📺 Pub = 1 gratuit', armed: { bomb: 'Mine prête : lâche-la !', pearl: 'Perle prête : lâche-la !' }, gotPw: 'Pouvoir offert !', firstBonus: b => `+${b} 🦪 découverte`,
+    gift: g => `🎁 Cadeau du jour : ${g} 🦪`,
+    reviveT: 'Le Kraken a faim…', reviveTx: 'Il avale tout le haut de l’aquarium et tu continues, une seule fois !', reviveAd: '❤️ Continuer', reviveNo: 'Non merci',
+    pause: 'Pause', resume: 'Reprendre', quit: 'Abandonner la partie', hub: '🏠 Tous les jeux',
+    armed: { bomb: 'Mine prête : lâche-la !', pearl: 'Perle prête : lâche-la !' }, gotPw: 'Pouvoir offert !', firstBonus: b => `+${b} 🦪 découverte`,
   },
   en: {
     title: ['Abyss', 'Merge'],
@@ -69,12 +69,12 @@ const TXT = {
     Th: { abysse: 'Abyss', lagon: 'Lagoon', epave: 'Shipwreck', volcan: 'Undersea volcano', cosmos: 'Cosmic ocean', or: 'Golden treasure' },
     owned: n => `In stock: ${n}`, combo: n => `COMBO x${n}`, newC: 'NEW CREATURE!', kraken: 'KRAKEN-PIG!', free: 'RELEASED FROM THE ABYSS!',
     danger: 'Overflowing!', over: 'Overflow!', res: ['Little diver', 'Good fisher', 'Master of the abyss', 'God of the oceans'],
-    rec: 'NEW RECORD!', x2: '📺 Double pearls', x2done: 'Pearls doubled!', again: 'Play again', home: 'Menu',
+    rec: 'NEW RECORD!', again: 'Play again', home: 'Menu',
     info: (t, m) => `Biggest creature: ${t} · Best combo: x${m}`,
-    gift: g => `🎁 Daily gift: ${g} 🦪`, giftAd: '📺 Double the gift', noad: 'No ad available, try again later.', demo: 'Advertisement (demo)',
-    reviveT: 'The Kraken is hungry…', reviveTx: 'Watch an ad: it swallows the top of the tank and you keep going.', reviveAd: '📺 Continue', reviveNo: 'No thanks',
-    pause: 'Paused', resume: 'Resume', quit: 'Quit this game', more: '🐷 More pig games', moreT: 'Pig games',
-    adPw: '📺 Ad = 1 free', armed: { bomb: 'Mine ready: drop it!', pearl: 'Pearl ready: drop it!' }, gotPw: 'Free power!', firstBonus: b => `+${b} 🦪 discovery`,
+    gift: g => `🎁 Daily gift: ${g} 🦪`,
+    reviveT: 'The Kraken is hungry…', reviveTx: 'It swallows the top of the tank and you keep going, just this once!', reviveAd: '❤️ Continue', reviveNo: 'No thanks',
+    pause: 'Paused', resume: 'Resume', quit: 'Quit this game', hub: '🏠 All games',
+    armed: { bomb: 'Mine ready: drop it!', pearl: 'Pearl ready: drop it!' }, gotPw: 'Free power!', firstBonus: b => `+${b} 🦪 discovery`,
   },
 };
 let LANG = 'fr';
@@ -92,14 +92,14 @@ const THEMES = [
 const theme = () => THEMES.find(x => x.id === save.theme) || THEMES[0];
 
 let save = { pearls: 0, best: 0, games: 0, krakens: 0, disc: 0, pw: { bomb: 1, shake: 1, pearl: 1 }, themes: ['abysse'], theme: 'abysse', gift: '', snd: true, lang: '', tuto: false };
-function load() { try { const s = JSON.parse(Portal.get('fa_save') || 'null'); if (s) { save = Object.assign(save, s); save.pw = Object.assign({ bomb: 0, shake: 0, pearl: 0 }, s.pw); } } catch (e) {} }
-function store() { Portal.set('fa_save', JSON.stringify(save)); }
+function load() { try { const s = JSON.parse(Socle.get('fa_save') || 'null'); if (s) { save = Object.assign(save, s); save.pw = Object.assign({ bomb: 0, shake: 0, pearl: 0 }, s.pw); } } catch (e) {} }
+function store() { Socle.set('fa_save', JSON.stringify(save)); }
 
 // ---------- Son ----------
 const Snd = {
   ac: null, master: null,
   init() {
-    if (this.ac) { if (this.ac.state === 'suspended' && !Portal.busy) this.ac.resume(); return; }
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
     try {
       this.ac = new (window.AudioContext || window.webkitAudioContext)();
       this.master = this.ac.createGain(); this.master.gain.value = save.snd ? 0.5 : 0; this.master.connect(this.ac.destination);
@@ -131,13 +131,12 @@ const Snd = {
   buy() { [523, 659, 784, 1046].forEach((f, i) => this.tone('triangle', f, f, 0.12, 0.2, i * 0.07)); },
   alarm() { this.tone('square', 880, 660, 0.12, 0.08); },
 };
-Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
 
 // ---------- Jeu ----------
 const GR = 1500;
 const rnd = (a, b) => a + Math.random() * (b - a);
 const G = { state: 'menu', t: 0, bodies: [], parts: [], pops: [], score: 0, combo: 0, comboT: 0, maxCombo: 1, maxTier: 0, drops: 0,
-  aim: TW / 2, cur: null, next: null, cd: 0, danger: 0, shake: 0, wave: 0, revived: false, armed: null, krakens: 0, bubbles: [], id: 0 };
+  aim: TW / 2, cur: null, next: null, cd: 0, danger: 0, shake: 0, wave: 0, revived: false, freePw: false, armed: null, krakens: 0, bubbles: [], id: 0 };
 
 function pickTier() {
   // les gros paliers de départ arrivent quand on a déjà progressé
@@ -149,7 +148,7 @@ function pickNext() { return G.drops > 12 && Math.random() < 0.035 ? { kind: 'pe
 const radiusOf = it => it.kind === 'pearl' ? 15 : it.kind === 'bomb' ? 18 : TIERS[it.tier].r;
 
 function newGame() {
-  Object.assign(G, { t: 0, bodies: [], parts: [], pops: [], score: 0, combo: 0, comboT: 0, maxCombo: 1, maxTier: 0, drops: 0, aim: TW / 2, cd: 0, danger: 0, shake: 0, wave: 0, revived: false, armed: null, krakens: 0 });
+  Object.assign(G, { t: 0, bodies: [], parts: [], pops: [], score: 0, combo: 0, comboT: 0, maxCombo: 1, maxTier: 0, drops: 0, aim: TW / 2, cd: 0, danger: 0, shake: 0, wave: 0, revived: false, freePw: false, armed: null, krakens: 0 });
   G.cur = { kind: 'c', tier: 0 }; G.next = { kind: 'c', tier: 1 };
 }
 
@@ -212,13 +211,13 @@ function merge(a, b) {
   if (k > G.maxTier) G.maxTier = k;
   if (k > save.disc) {
     save.disc = k; const bonus = k * 25; save.pearls += bonus; store();
-    banner(t().newC, t().names[k] + ' · ' + t().firstBonus(bonus)); Snd.fanfare(); Portal.happy();
+    banner(t().newC, t().names[k] + ' · ' + t().firstBonus(bonus)); Snd.fanfare();
   } else if (k === MAXT) { banner(t().kraken); Snd.fanfare(); }
 }
 function krakenFree(x, y) {
   G.krakens++; save.krakens++;
   addScore(5000, x, y);
-  banner(t().free, '+5000'); Snd.boom(true); Snd.fanfare(); Portal.happy();
+  banner(t().free, '+5000'); Snd.boom(true); Snd.fanfare();
   fx(x, y, 120, '#9a3be8', 700, 1.4, 8); fx(x, y, 60, '#1a0a2a', 500, 1.6, 10); fx(x, y, 40, '#ffcf3f', 600, 1, 4); bubbles(x, y, 40);
   shockwave(x, y, 900, 400); G.shake = 30;
 }
@@ -499,17 +498,18 @@ function hudUpdate() {
   if (G.score !== hudScore) { hudScore = G.score; $('#hScore').textContent = G.score; }
   if (save.pearls !== hudPearls) { hudPearls = save.pearls; $('#hPearls').textContent = save.pearls; }
 }
-const PANELS = ['#menu', '#shop', '#revive', '#result', '#more', '#pause'];
+const PANELS = ['#menu', '#shop', '#revive', '#result', '#pause'];
 const show = id => { for (const s of PANELS) $(s).classList.toggle('hide', s !== id); const play = !id; $('#hud').classList.toggle('hide', !play); $('#powers').classList.toggle('hide', !play); };
 function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2600); }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-const giftAmt = () => 50 + Math.min(300, Math.round(save.best / 200));
+const giftAmt = () => 100 + Math.min(600, Math.round(save.best / 100));
 function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); return; } h.textContent = s; h.classList.remove('hide'); }
 
 function powersUI() {
   for (const [k, , , id] of [['bomb', 0, 0, '#pBomb'], ['shake', 0, 0, '#pShake'], ['pearl', 0, 0, '#pPearl']]) {
     const b = $(id), n = save.pw[k], q = b.querySelector('b');
-    q.textContent = n > 0 ? n : '📺'; q.className = n > 0 ? '' : 'ad'; b.classList.toggle('on', G.armed === k);
+    const free = !(n > 0) && !G.freePw;
+    q.textContent = n > 0 ? n : free ? '🎁' : 0; q.className = free ? 'free' : ''; b.disabled = !(n > 0) && !free && G.armed !== k; b.classList.toggle('on', G.armed === k);
   }
 }
 function texts() {
@@ -518,12 +518,11 @@ function texts() {
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#shopBtn').textContent = T.shop; $('#themeBtn').textContent = T.themes;
   $('#mStats').textContent = T.stats(save.best, save.games, save.krakens); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rShop').textContent = T.shop; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + (LANG === 'fr' ? ' : ' : ': ') + save.best; $('#hPearls').textContent = save.pearls;
+  $('#hBest').textContent = T.best + (LANG === 'fr' ? ' : ' : ': ') + save.best; $('#hPearls').textContent = save.pearls;
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
   $('#pTitle').textContent = T.pause; $('#pResume').textContent = T.resume; $('#pQuit').textContent = T.quit;
-  $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
-  $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'abysses', Portal.kind, LANG));
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); $('#giftBtn').textContent = g ? T.gift(giftAmt()) : T.giftAd;
+  $('#hubBtn').textContent = T.hub;
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
   powersUI();
 }
 
@@ -557,34 +556,31 @@ function renderShop() {
   }
 }
 
-let gamesSinceAd = 0;
 function start() {
-  if (Portal.busy) return; // jamais de partie derrière une pub
   Snd.init(); newGame(); G.state = 'play'; show(null); texts(); hudScore = -1; hudUpdate();
   if (!save.tuto) hint(t().tap);
-  Portal.gameplayStart();
+  Socle.start();
 }
-function relaunch() { if (Portal.busy) return; gamesSinceAd++; if (gamesSinceAd >= 3) { gamesSinceAd = 0; Portal.midgame(start); } else start(); }
+const relaunch = () => start();
 
-let lastEarn = 0;
 function gameOver() {
   if (G.state !== 'play') return;
   Snd.boom(false);
-  if (!G.revived && G.score > 200) { G.state = 'revive'; Portal.gameplayStop(); show('#revive'); $('#vAd').disabled = false; return; }
+  if (!G.revived && G.score > 200) { G.state = 'revive'; Socle.stop(); show('#revive'); return; }
   finish();
 }
 function finish() {
-  G.state = 'result'; Portal.gameplayStop(); hint(''); $('#banner').classList.add('hide'); $('#hCombo').classList.add('hide'); G.armed = null;
-  const sc = G.score, earned = Math.floor(sc / 50) + G.krakens * 100;
-  lastEarn = earned; save.pearls += earned; save.games++; save.tuto = true;
-  const rec = sc > save.best; if (rec) { save.best = sc; Portal.happy(); }
+  G.state = 'result'; Socle.stop(); hint(''); $('#banner').classList.add('hide'); $('#hCombo').classList.add('hide'); G.armed = null;
+  const sc = G.score, earned = 2 * (Math.floor(sc / 50) + G.krakens * 100);
+  save.pearls += earned; save.games++; save.tuto = true;
+  const rec = sc > save.best; if (rec) save.best = sc;
   store();
   const T = t();
   $('#rTitle').textContent = T.res[G.maxTier >= 9 ? 3 : G.maxTier >= 7 ? 2 : G.maxTier >= 5 ? 1 : 0];
   $('#rScore').textContent = sc + ' pts'; $('#rPearls').textContent = earned;
   $('#rRec').textContent = T.rec; $('#rRec').classList.toggle('hide', !rec);
   $('#rInfo').textContent = T.info(T.names[G.maxTier], G.maxCombo);
-  $('#x2Btn').disabled = earned < 5; $('#x2Btn').textContent = T.x2;
+
   texts(); show('#result');
 }
 function revive() {
@@ -592,7 +588,7 @@ function revive() {
   G.revived = true; G.danger = 0;
   for (const b of G.bodies) if (b.y - b.r < LINE + 140) { b.dead = true; fx(b.x, b.y, 12, b.kind === 'c' ? TIERS[b.tier].c : '#fff', 300, 0.8, 5); }
   G.bodies = G.bodies.filter(b => !b.dead); bubbles(TW / 2, LINE, 30); Snd.boom(true); G.shake = 14;
-  G.state = 'play'; show(null); Portal.gameplayStart();
+  G.state = 'play'; show(null); Socle.start();
 }
 
 // ---------- Commandes ----------
@@ -611,10 +607,10 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { keys[e.code] = false; });
 setInterval(() => { if (G.state !== 'play') return; const d = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.KeyQ ? 1 : 0); if (d) G.aim = Math.max(0, Math.min(TW, G.aim + d * 6)); }, 16);
 addEventListener('contextmenu', e => e.preventDefault());
-function pause() { if (G.state !== 'play') return; G.state = 'pause'; holding = false; for (const k in keys) keys[k] = false; Portal.gameplayStop(); show('#pause'); }
-function resumeGame() { G.state = 'play'; show(null); Portal.gameplayStart(); }
-// Onglet caché ou iframe du portail qui perd le focus : portal.js coupe le son et appelle Portal.onHide → pause
-Portal.onHide = pause;
+function pause() { if (G.state !== 'play') return; G.state = 'pause'; holding = false; for (const k in keys) keys[k] = false; Socle.stop(); show('#pause'); }
+function resumeGame() { G.state = 'play'; show(null); Socle.start(); }
+// Onglet caché ou fenêtre quittée : socle.js coupe le son et appelle Socle.onHide → pause
+Socle.onHide = pause;
 
 function usePower(k) {
   if (G.state !== 'play') return;
@@ -625,11 +621,9 @@ function usePower(k) {
     store(); powersUI();
   };
   if (save.pw[k] > 0) { save.pw[k]--; fire(); return; }
-  G.state = 'pause'; Portal.gameplayStop();
-  Portal.rewarded(ok => {
-    G.state = 'play'; Portal.gameplayStart();
-    if (ok) { toast(t().gotPw); fire(); } else toast(t().noad);
-  });
+  // plus de charge : un pouvoir offert par partie
+  if (G.freePw) return;
+  G.freePw = true; toast(t().gotPw); fire();
 }
 $('#pBomb').onclick = () => usePower('bomb');
 $('#pShake').onclick = () => usePower('shake');
@@ -646,39 +640,22 @@ $('#shopBack').onclick = () => { texts(); show(shopFrom); };
 $('#shopGo').onclick = relaunch;
 $('#rAgain').onclick = relaunch;
 $('#rHome').onclick = () => { G.state = 'menu'; menuTank(); texts(); show('#menu'); };
-$('#moreBtn').onclick = () => show('#more');
-$('#moreBack').onclick = () => show('#menu');
+$('#hubBtn').onclick = Socle.hub;
 $('#langBtn').onclick = () => { LANG = LANG === 'fr' ? 'en' : 'fr'; save.lang = LANG; store(); texts(); };
 $('#sndBtn').onclick = () => { save.snd = !save.snd; Snd.init(); Snd.setOn(save.snd); store(); texts(); };
 $('#vAd').onclick = () => {
-  $('#vAd').disabled = true;
-  Portal.rewarded(ok => {
-    if (ok && G.state === 'revive') revive();
-    else { $('#vAd').disabled = false; toast(t().noad); }
-  });
+  if (G.state === 'revive') revive();
 };
-$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') { G.state = 'play'; finish(); } };
-$('#x2Btn').onclick = () => {
-  const b = $('#x2Btn'); b.disabled = true;
-  Portal.rewarded(ok => {
-    if (ok) { save.pearls += lastEarn; store(); $('#rPearls').textContent = lastEarn * 2; b.textContent = t().x2done; Snd.buy(); texts(); }
-    else { b.disabled = false; toast(t().noad); }
-  });
-};
+$('#vNo').onclick = () => { if (G.state === 'revive') { G.state = 'play'; finish(); } };
 $('#giftBtn').onclick = () => {
-  const b = $('#giftBtn');
-  if (save.gift !== today()) {
-    const g = giftAmt(); save.gift = today(); save.pearls += g; store(); Snd.init(); Snd.buy(); b.dataset.g = g; texts(); toast('+' + g + ' 🦪'); return;
-  }
-  if (!b.dataset.g) return;
-  b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok) { const g = +b.dataset.g; save.pearls += g; b.dataset.g = ''; store(); toast('+' + g + ' 🦪'); } else toast(t().noad); texts(); });
+  if (save.gift === today()) return;
+  const g = giftAmt(); save.gift = today(); save.pearls += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🦪');
 };
 
 (async () => {
-  await Portal.init(); load();
-  LANG = save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
-  menuTank(); texts(); Portal.loaded(); requestAnimationFrame(loop);
+  await Socle.init(); load();
+  LANG = save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
+  menuTank(); texts(); requestAnimationFrame(loop);
 })();
 
 window.__game = { G, get save() { return save; }, start, drop, finish, texts, addBody, TIERS, usePower };

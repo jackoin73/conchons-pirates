@@ -58,7 +58,7 @@ G.update = dt => {
       else {
         const p = G.isPerfect; G.perfect = p ? G.perfect + 1 : 0;
         K.add(p ? 1 + G.perfect : 1); G.cross++;
-        if (p) { K.pop((K.lang === 'fr' ? 'PARFAIT ! +' : 'PERFECT! +') + (1 + G.perfect), HOME_X + 30, ROOF - 120, '#ffcf3f', 28); K.snd.win(); if (G.perfect >= 3) Portal.happy(); }
+        if (p) { K.pop((K.lang === 'fr' ? 'PARFAIT ! +' : 'PERFECT! +') + (1 + G.perfect), HOME_X + 30, ROOF - 120, '#ffcf3f', 28); K.snd.win(); }
         else K.snd.pop();
         if (G.cross % 5 === 0) K.coin(1);
         G.cur++; G.len = 0; G.ang = 0; G.st = 'scroll'; G.roofs.push(newRoof(G.roofs[G.roofs.length - 1]));

@@ -100,7 +100,7 @@ function step(dt) {
     if (d < 30) {
       it.dead = true;
       if (it.ty === 'fish') { S.fish++; K.Snd.coin(); fx(it.x, it.y, 4, '#8ad0ff', 100, 0.3, 3); }
-      else { S.milk = 2.5 + sv.lv.milk * 0.6; K.Snd.power(); K.banner(K.tx().milkOn); Portal.happy(); }
+      else { S.milk = 2.5 + sv.lv.milk * 0.6; K.Snd.power(); K.banner(K.tx().milkOn); }
     }
   }
   S.obs = S.obs.filter(o => o.y + (o.h || 40) > S.y - H / k); S.items = S.items.filter(i => !i.dead && i.y > S.y - H / k);
@@ -111,7 +111,7 @@ const camY = () => S.y, SX = x => ox + x * k, SY = y => H * 0.72 - (y - camY()) 
 function draw(cx, dt) {
   for (const q of S.parts) { q.life -= dt; q.vy -= q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
   S.parts = S.parts.filter(q => q.life > 0);
-  if (K.state === 'menu' || K.state === 'result') S.y += 40 * dt; // défilement décoratif seulement (pas pendant « Deuxième chance » ni la pub)
+  if (K.state === 'menu' || K.state === 'result') S.y += 40 * dt; // défilement décoratif seulement (pas pendant « Deuxième chance »)
   S.shake = Math.max(0, S.shake - dt * 40);
   if (S.shake) cx.translate((Math.random() - 0.5) * S.shake, (Math.random() - 0.5) * S.shake);
   // ciel nocturne

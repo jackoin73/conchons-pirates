@@ -11,7 +11,7 @@ const TXT = {
     title: ['Apéro', 'Cochon'],
     paused: '⏸ Pause · touche pour reprendre',
     sub: 'Le jeu d’apéro sur un seul téléphone. Ajoute les joueurs et fais tourner !', ph: 'Prénom du joueur', go: 'C’EST PARTI !', need: 'Il faut au moins 2 joueurs',
-    modeA: '🍺 Avec alcool', modeB: '🥤 Sans alcool', next: 'Suivant', home: 'Quitter la partie ? Touche encore ✕', more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons', back: 'Retour', demo: 'Publicité (démo)',
+    modeA: '🍺 Avec alcool', modeB: '🥤 Sans alcool', next: 'Suivant', home: 'Quitter la partie ? Touche encore ✕', hub: '🏠 Tous les jeux', back: 'Retour',
     modo: 'Pour adultes. L’abus d’alcool est dangereux pour la santé : bois avec modération, alterne avec de l’eau, et personne ne prend le volant. Personne n’est obligé de boire : une gorgée peut toujours se remplacer par un gage.',
     sip: (n, soft) => `${n} gorgée${n > 1 ? 's' : ''}${soft ? ' de soda' : ''}`,
     T: { jamais: 'Je n’ai jamais', qui: 'Qui pourrait…', action: 'Action', regle: 'Nouvelle règle', duel: 'Duel', tous: 'Tout le monde', eau: 'Pause eau', bombe: 'Bombe cochon', reflexe: 'Duel de réflexes', roue: 'Roue du cochon' },
@@ -30,7 +30,7 @@ const TXT = {
     title: ['Pig', 'Party'],
     paused: '⏸ Paused · tap to resume',
     sub: 'The party game on one phone. Add players and pass it around!', ph: 'Player name', go: 'LET’S GO!', need: 'You need at least 2 players',
-    modeA: '🍺 With alcohol', modeB: '🥤 Alcohol-free', next: 'Next', home: 'Quit the game? Tap ✕ again', more: '🐷 More pig games', moreT: 'Pig games', back: 'Back', demo: 'Advertisement (demo)',
+    modeA: '🍺 With alcohol', modeB: '🥤 Alcohol-free', next: 'Next', home: 'Quit the game? Tap ✕ again', hub: '🏠 All games', back: 'Back',
     modo: 'For adults. Drink responsibly: alternate with water, and nobody drives. Nobody has to drink: a sip can always be swapped for a dare.',
     sip: (n, soft) => `${n} sip${n > 1 ? 's' : ''}${soft ? ' of soda' : ''}`,
     T: { jamais: 'Never have I ever', qui: 'Who’s most likely to…', action: 'Dare', regle: 'New rule', duel: 'Duel', tous: 'Everybody', eau: 'Water break', bombe: 'Pig bomb', reflexe: 'Reflex duel', roue: 'Pig wheel' },
@@ -121,7 +121,6 @@ function snd(type, f0, f1, dur, vol = 0.2, delay = 0) {
 }
 const oink = () => { const p = 0.8 + Math.random() * 0.5; snd('sawtooth', 380 * p, 220 * p, 0.12, 0.16); snd('sawtooth', 340 * p, 180 * p, 0.14, 0.13, 0.13); };
 const vib = n => { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} };
-Portal.onMute = m => { if (ac) m ? ac.suspend() : ac.resume(); };
 
 // ---------- Accueil ----------
 function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2400); }
@@ -131,8 +130,7 @@ function renderHome() {
   $('#hSub').textContent = T.sub; $('#name').placeholder = T.ph; $('#goBtn').textContent = T.go; $('#modo').textContent = T.modo;
   $('#modeA').textContent = T.modeA; $('#modeB').textContent = T.modeB; $('#modeA').classList.toggle('on', !save.soft); $('#modeB').classList.toggle('on', save.soft);
   $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
-  $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back; $('#adTxt').textContent = T.demo;
-  $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'apero', Portal.kind, LANG));
+  $('#hubBtn').textContent = T.hub;
   const P = $('#players'); P.innerHTML = '';
   save.players.forEach((n, i) => {
     const c = document.createElement('span'); c.className = 'chip'; c.append(n);
@@ -150,8 +148,7 @@ $('#modeA').onclick = () => { save.soft = false; store(); renderHome(); };
 $('#modeB').onclick = () => { save.soft = true; store(); renderHome(); };
 $('#langBtn').onclick = () => { LANG = LANG === 'fr' ? 'en' : 'fr'; save.lang = LANG; store(); renderHome(); if (cur) showCard(cur); };
 $('#sndBtn').onclick = () => { save.snd = !save.snd; store(); renderHome(); };
-$('#moreBtn').onclick = () => { $('#home').classList.add('hide'); $('#more').classList.remove('hide'); };
-$('#moreBack').onclick = () => { $('#more').classList.add('hide'); $('#home').classList.remove('hide'); };
+$('#hubBtn').onclick = Socle.hub;
 
 // ---------- Partie ----------
 let deck = [], count = 0, rule = null, cur = null, timers = [];
@@ -161,7 +158,7 @@ const clock = () => (paused ? pausedAt : performance.now()) - pausedTotal;
 const arm = x => { x.id = setTimeout(() => { timers = timers.filter(y => y !== x); x.f(); }, Math.max(0, x.at - clock())); };
 const clearTimers = () => { timers.forEach(x => clearTimeout(x.id)); timers = []; };
 const later = (f, ms) => { const x = { f, at: clock() + ms }; timers.push(x); if (!paused) arm(x); };
-// Pause automatique : onglet caché ou iframe du portail qui perd le focus (Portal.onHide), seulement si un mini-jeu tourne
+// Pause automatique : onglet caché ou fenêtre quittée (Socle.onHide), seulement si un mini-jeu tourne
 function pause() {
   if (paused || !timers.length || $('#card').classList.contains('hide')) return;
   paused = true; pausedAt = performance.now(); timers.forEach(x => clearTimeout(x.id));
@@ -173,7 +170,7 @@ function resume() {
   pausedTotal += performance.now() - pausedAt; paused = false; $('#pauseOv').classList.add('hide');
   frozen.forEach(a => { try { a.play(); } catch (e) {} }); frozen = []; timers.forEach(arm);
 }
-Portal.onHide = pause;
+Socle.onHide = pause;
 $('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
 addEventListener('keydown', e => { if (!paused) return; e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) resume(); }, true);
 function build() { deck = shuffle(CARDS.map((c, i) => i)); }
@@ -182,10 +179,8 @@ function fill(s, A, B) {
   return s.replace(/\{A\}/g, A).replace(/\{B\}/g, B).replace(/\{([123])\}/g, (m, n) => '<b>' + T.sip(+n, save.soft) + '</b>');
 }
 function nextCard() {
-  if (Portal.busy) return; // pas de carte tirée derrière une pub
   if (paused) resume();
   clearTimers(); count++;
-  if (count > 1 && count % 30 === 0) { Portal.gameplayStop(); Portal.midgame(() => { Portal.gameplayStart(); draw(); }); return; }
   draw();
 }
 function draw() {
@@ -265,7 +260,7 @@ function roue(Z) {
 
 $('#goBtn').onclick = () => {
   if (save.players.length < 2) { toast(t().need); return; }
-  count = 0; rule = null; build(); $('#home').classList.add('hide'); $('#card').classList.remove('hide'); Portal.gameplayStart(); nextCard();
+  count = 0; rule = null; build(); $('#home').classList.add('hide'); $('#card').classList.remove('hide'); Socle.start(); nextCard();
 };
 $('#cNext').onclick = nextCard;
 $('#cSkip').onclick = nextCard;
@@ -278,12 +273,12 @@ $('#cHome').onclick = () => {
     clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('ask'); $('#toast').classList.add('hide'); }, 2000); return;
   }
   quitAsk = 0; clearTimeout(b.t); b.classList.remove('ask'); $('#toast').classList.add('hide');
-  if (paused) resume(); clearTimers(); cur = null; Portal.gameplayStop(); $('#card').classList.add('hide'); $('#home').classList.remove('hide'); renderHome(); };
+  if (paused) resume(); clearTimers(); cur = null; Socle.stop(); $('#card').classList.add('hide'); $('#home').classList.remove('hide'); renderHome(); };
 
 (async () => {
-  await Portal.init();
-  LANG = save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
-  renderHome(); Portal.loaded();
+  await Socle.init();
+  LANG = save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
+  renderHome();
 })();
 window.__apero = { get save() { return save; }, nextCard, get cur() { return cur; }, show: c => { cur = c; showCard(c); } };
 })();

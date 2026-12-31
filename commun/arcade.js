@@ -1,7 +1,6 @@
 // Moteur commun des petits jeux d'arcade de la série « soirée » (Retour de Soirée, Barman Express, Trip de Cochon).
-// Gère : écran, son, sauvegarde, menus (accueil, améliorations, résultat, « encore un ? »), pubs récompensées, cadeau du jour,
-// menu « Autres jeux de cochons ». Chaque jeu fournit sa logique (newRun, step, draw) et ses textes.
-// Même fichier dans les trois dossiers : le modifier dans l'un, le recopier dans les autres.
+// Gère : écran, son, sauvegarde, menus (accueil, améliorations, résultat, « encore un ? »), cadeau du jour,
+// retour au menu des jeux. Chaque jeu fournit sa logique (newRun, step, draw) et ses textes.
 'use strict';
 function Arcade(cfg) {
   const $ = s => document.querySelector(s);
@@ -19,15 +18,15 @@ function Arcade(cfg) {
   // ---------- Textes communs ----------
   const BASE = {
     fr: { play: 'JOUER !', up: '🔧 Améliorer', back: 'Retour', go: 'Jouer !', max: 'MAX', best: 'Record', stats: (b, r) => `Record : ${b} · Parties : ${r}`,
-      upTitle: 'Améliorations', rec: 'NOUVEAU RECORD !', x2: '📺 Doubler les pièces', x2done: 'Pièces doublées !', again: 'Rejouer', home: 'Menu',
-      gift: g => `🎁 Cadeau du jour : ${g} 🪙`, giftAd: '📺 Doubler le cadeau', noad: 'Pub indisponible, réessaie plus tard.', demo: 'Publicité (démo)',
-      reviveT: 'On remet ça ?', reviveTx: 'Regarde une pub pour continuer avec un cœur.', reviveAd: '📺 Continuer', reviveNo: 'Non merci',
-      more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons', modo: 'Jeu humoristique pour adultes. L’abus d’alcool est dangereux pour la santé.' },
+      upTitle: 'Améliorations', rec: 'NOUVEAU RECORD !', again: 'Rejouer', home: 'Menu',
+      gift: g => `🎁 Cadeau du jour : ${g} 🪙`,
+      reviveT: 'On remet ça ?', reviveTx: 'Continue avec un cœur, une seule fois !', reviveAd: '❤️ Continuer', reviveNo: 'Non merci',
+      hub: '🏠 Tous les jeux', modo: 'Jeu humoristique pour adultes. L’abus d’alcool est dangereux pour la santé.' },
     en: { play: 'PLAY!', up: '🔧 Upgrades', back: 'Back', go: 'Play!', max: 'MAX', best: 'Best', stats: (b, r) => `Best: ${b} · Games: ${r}`,
-      upTitle: 'Upgrades', rec: 'NEW RECORD!', x2: '📺 Double coins', x2done: 'Coins doubled!', again: 'Play again', home: 'Menu',
-      gift: g => `🎁 Daily gift: ${g} 🪙`, giftAd: '📺 Double the gift', noad: 'No ad available, try again later.', demo: 'Advertisement (demo)',
-      reviveT: 'One more round?', reviveTx: 'Watch an ad to keep going with one heart.', reviveAd: '📺 Continue', reviveNo: 'No thanks',
-      more: '🐷 More pig games', moreT: 'Pig games', modo: 'Humorous game for adults. Drink responsibly.' },
+      upTitle: 'Upgrades', rec: 'NEW RECORD!', again: 'Play again', home: 'Menu',
+      gift: g => `🎁 Daily gift: ${g} 🪙`,
+      reviveT: 'One more round?', reviveTx: 'Keep going with one heart, just this once!', reviveAd: '❤️ Continue', reviveNo: 'No thanks',
+      hub: '🏠 All games', modo: 'Humorous game for adults. Drink responsibly.' },
   };
   A.T = () => Object.assign({}, BASE[A.LANG], cfg.T[A.LANG]);
 
@@ -35,8 +34,8 @@ function Arcade(cfg) {
   const lv0 = {}; for (const u of cfg.ups) lv0[u[0]] = 0;
   let save = { coins: 0, best: 0, runs: 0, lv: Object.assign({}, lv0), gift: '', snd: true, lang: '' };
   A.save = () => save;
-  function load() { try { const s = JSON.parse(Portal.get(cfg.key) || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({}, lv0, s.lv); } } catch (e) {} }
-  const store = () => Portal.set(cfg.key, JSON.stringify(save));
+  function load() { try { const s = JSON.parse(Socle.get(cfg.key) || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({}, lv0, s.lv); } } catch (e) {} }
+  const store = () => Socle.set(cfg.key, JSON.stringify(save));
   A.lv = k => save.lv[k] || 0;
   const cost = (u, lv) => Math.round(u[2] * Math.pow(2.1, lv) / 5) * 5;
 
@@ -44,7 +43,7 @@ function Arcade(cfg) {
   const Snd = A.Snd = {
     ac: null, master: null,
     init() {
-      if (this.ac) { if (this.ac.state === 'suspended' && !Portal.busy) this.ac.resume(); return; }
+      if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
       try {
         this.ac = new (window.AudioContext || window.webkitAudioContext)();
         this.master = this.ac.createGain(); this.master.gain.value = save.snd ? 0.5 : 0; this.master.connect(this.ac.destination);
@@ -75,7 +74,6 @@ function Arcade(cfg) {
     buy() { [523, 659, 784, 1046].forEach((f, i) => this.tone('triangle', f, f, 0.12, 0.2, i * 0.07)); },
     bad() { [400, 300, 200].forEach((f, i) => this.tone('triangle', f, f * 0.95, 0.2, 0.2, i * 0.15)); },
   };
-  Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
 
   // ---------- Interface (construite ici, pour garder index.html minimal) ----------
   const ui = document.createElement('div');
@@ -84,18 +82,17 @@ function Arcade(cfg) {
 <div id="hud2" class="hide"><div id="hearts"></div><div id="gauge"><i></i><span id="hGauge"></span></div></div>
 <div id="hint" class="hide"></div><div id="banner" class="hide"></div>
 <section id="menu" class="panel"><h1 id="mTitle">${cfg.title[0]}<span>${cfg.title[1]}</span></h1><p id="mSub" class="sub"></p><p id="mStats" class="stats"></p>
-<button id="playBtn" class="big"></button><button id="upBtn" class="mid"></button><button id="giftBtn" class="gift hide"></button><button id="moreBtn" class="mid hide"></button>
+<button id="playBtn" class="big"></button><button id="upBtn" class="mid"></button><button id="giftBtn" class="gift hide"></button><button id="hubBtn" class="mid"></button>
 <div class="row small"><button id="langBtn">EN</button><button id="sndBtn">🔊</button></div><p id="modo" class="modo"></p></section>
 <section id="shop" class="panel hide"><h2 id="shopTitle"></h2><p class="wallet">🪙 <b id="sCoins">0</b></p><div id="shopList" class="list"></div>
 <div class="row"><button id="shopBack" class="mid"></button><button id="shopGo" class="mid go"></button></div></section>
-<section id="revive" class="panel hide"><h2 id="vTitle"></h2><p id="vTxt" class="sub"></p><button id="vAd" class="adbtn"></button><button id="vNo" class="link"></button></section>
+<section id="revive" class="panel hide"><h2 id="vTitle"></h2><p id="vTxt" class="sub"></p><button id="vAd" class="bonus"></button><button id="vNo" class="link"></button></section>
 <section id="result" class="panel hide"><h2 id="rTitle"></h2><p class="bigdist" id="rScore"></p><p id="rRec" class="rec hide"></p><p id="rInfo" class="goal"></p>
-<p class="earn">🪙 +<b id="rCoins">0</b></p><button id="x2Btn" class="adbtn"></button><div class="row"><button id="rUp" class="mid"></button><button id="rAgain" class="mid go"></button></div><button id="rHome" class="link"></button></section>
-<section id="more" class="panel hide"><h2 id="moreTitle"></h2><div id="moreList" class="list"></div><button id="moreBack" class="mid"></button></section>
-<div id="adov" class="hide"><div><b>📺</b><p id="adTxt"></p><i></i></div></div><div id="toast" class="hide"></div>`;
+<p class="earn">🪙 +<b id="rCoins">0</b></p><div class="row"><button id="rUp" class="mid"></button><button id="rAgain" class="mid go"></button></div><button id="rHome" class="link"></button></section>
+<div id="toast" class="hide"></div>`;
   document.body.append(...ui.children);
 
-  const PANELS = ['#menu', '#shop', '#result', '#revive', '#more'];
+  const PANELS = ['#menu', '#shop', '#result', '#revive'];
   const show = id => { for (const s of PANELS) $(s).classList.toggle('hide', s !== id); const play = !id || A.state === 'revive'; $('#hud').classList.toggle('hide', !play); $('#hud2').classList.toggle('hide', !play); };
   function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2600); }
   A.toast = toast;
@@ -106,7 +103,7 @@ function Arcade(cfg) {
     clearTimeout(A.banner.t); A.banner.t = setTimeout(() => b.classList.add('hide'), 1300);
   };
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-  const giftAmt = () => 60 + Math.round(save.best / (cfg.giftDiv || 50));
+  const giftAmt = () => 120 + Math.round(save.best / (cfg.giftDiv || 50)) * 2;
 
   function texts() {
     const T = A.T(); document.documentElement.lang = A.LANG;
@@ -117,12 +114,11 @@ function Arcade(cfg) {
     $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#modo').textContent = T.modo;
     $('#mStats').textContent = T.stats(save.best, save.runs); $('#langBtn').textContent = A.LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
     $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-    $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + (A.LANG === 'fr' ? ' : ' : ': ') + save.best;
+    $('#hBest').textContent = T.best + (A.LANG === 'fr' ? ' : ' : ': ') + save.best;
     $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
-    $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
-    $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), cfg.id, Portal.kind, A.LANG));
+    $('#hubBtn').textContent = T.hub;
     const g = save.gift !== today(), gb = $('#giftBtn'); // après le cadeau, l'offre « doubler » reste jusqu'à ce qu'elle soit prise
-    gb.classList.toggle('hide', !g && !gb.dataset.g); gb.textContent = g ? T.gift(giftAmt()) : T.giftAd;
+    gb.classList.toggle('hide', !g); gb.textContent = T.gift(giftAmt());
     const can = cfg.ups.some(u => save.lv[u[0]] < u[3] && save.coins >= cost(u, save.lv[u[0]]));
     for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
   }
@@ -153,15 +149,14 @@ function Arcade(cfg) {
     if (g) { $('#gauge i').style.width = Math.min(100, g.v * 100) + '%'; $('#hGauge').textContent = g.label; $('#gauge').classList.toggle('max', !!g.max); }
     const m = cfg.mid ? cfg.mid() : ''; $('#hMid').classList.toggle('hide', !m); if (m) $('#hMid').textContent = m;
   };
-  let runsSinceAd = 0;
   function start() {
     Snd.init(); A.parts = []; A.shake = 0;
     Object.assign(A.R, { score: 0, coins: 0, hearts: cfg.hearts ? cfg.hearts() : 3, inv: 0, revived: false, t: 0 });
     cfg.newRun(); A.state = 'run'; show(null); A.hint(A.T().tap); setTimeout(() => A.hint(''), 2600);
-    texts(); A.hud(); Portal.gameplayStart();
+    texts(); A.hud(); Socle.start();
   }
   A.start = start;
-  const relaunch = () => { runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); };
+  const relaunch = () => start();
   A.hurt = () => {
     const R = A.R; if (R.inv > 0 || A.state !== 'run') return false;
     R.hearts--; R.inv = 1.4; A.shake = 14; Snd.hit(); Snd.oink(); if (navigator.vibrate) try { navigator.vibrate(80); } catch (e) {}
@@ -169,22 +164,21 @@ function Arcade(cfg) {
   };
   A.over = () => {
     if (A.state !== 'run') return;
-    if (!A.R.revived && cfg.canRevive !== false) { A.state = 'revive'; Portal.gameplayStop(); show('#revive'); $('#vAd').disabled = false; return; }
+    if (!A.R.revived && cfg.canRevive !== false) { A.state = 'revive'; Socle.stop(); show('#revive'); return; }
     finish();
   };
-  let lastEarn = 0;
   function finish() {
-    A.state = 'result'; Portal.gameplayStop(); A.hint(''); cv.style.filter = ''; $('#banner').classList.add('hide');
-    const sc = Math.floor(A.R.score), earned = A.R.coins + Math.floor(sc / (cfg.coinDiv || 50));
-    lastEarn = earned; save.coins += earned; save.runs++;
-    const rec = sc > save.best; if (rec) { save.best = sc; Portal.happy(); }
+    A.state = 'result'; Socle.stop(); A.hint(''); cv.style.filter = ''; $('#banner').classList.add('hide');
+    const sc = Math.floor(A.R.score), earned = 2 * (A.R.coins + Math.floor(sc / (cfg.coinDiv || 50)));
+    save.coins += earned; save.runs++;
+    const rec = sc > save.best; if (rec) save.best = sc;
     store();
     const T = A.T();
     $('#rTitle').textContent = T.over + ' ' + T.res[cfg.tiers.filter(x => sc >= x).length];
     $('#rScore').textContent = sc + (T.unit || ''); $('#rCoins').textContent = earned;
     $('#rRec').textContent = T.rec; $('#rRec').classList.toggle('hide', !rec);
     $('#rInfo').textContent = cfg.info ? cfg.info() : '';
-    $('#x2Btn').disabled = earned < 5; $('#x2Btn').textContent = T.x2;
+
     texts(); show('#result');
   }
   A.finish = finish;
@@ -213,7 +207,7 @@ function Arcade(cfg) {
 
   // ---------- Entrées ----------
   const inUI = e => e && e.target && e.target.closest && e.target.closest('button,.panel,a');
-  // Onglet caché ou iframe sans focus : pause (son coupé par portal.js)
+  // Onglet caché ou fenêtre quittée : pause (son coupé par socle.js)
   // geste interrompu (pause, appel…) : on annule sans déclencher d'action, et on relâche les touches tenues
   const held = new Set();
   function cancel() {
@@ -221,17 +215,17 @@ function Arcade(cfg) {
     if (cfg.key2) for (const c of held) cfg.key2(c, false, false);
     held.clear();
   }
-  Portal.onHide = () => {
+  Socle.onHide = () => {
     if (A.state !== 'run' || A.paused) return;
-    A.paused = true; cancel(); Portal.gameplayStop();
-    Portal.pauseOverlay(A.LANG, () => { A.paused = false; last = performance.now(); Portal.gameplayStart(); });
+    A.paused = true; cancel(); Socle.stop();
+    Socle.pauseOverlay(A.LANG, () => { A.paused = false; last = performance.now(); Socle.start(); });
   };
   addEventListener('pointerdown', e => { if (inUI(e)) return; Snd.init(); if (A.state === 'run' && cfg.down) cfg.down(e.clientX, e.clientY, e); });
   addEventListener('pointermove', e => { if (A.state === 'run' && cfg.move) cfg.move(e.clientX, e.clientY, e); });
   addEventListener('pointerup', e => { if (A.state === 'run' && cfg.up) cfg.up(e.clientX, e.clientY, e); });
   addEventListener('pointercancel', () => { if (A.state === 'run') cancel(); });
   addEventListener('keydown', e => {
-    if (A.state === 'run' && !Portal.busy) held.add(e.code);
+    if (A.state === 'run') held.add(e.code);
     if (A.state === 'result' && ['Space', 'Enter'].includes(e.code) && !e.repeat) { relaunch(); e.preventDefault(); return; }
     if (A.state === 'run' && cfg.key2) { if (cfg.key2(e.code, true, e.repeat) !== false) e.preventDefault(); }
   });
@@ -245,41 +239,24 @@ function Arcade(cfg) {
   $('#shopGo').onclick = relaunch;
   $('#rAgain').onclick = relaunch;
   $('#rHome').onclick = () => { A.state = 'menu'; texts(); show('#menu'); };
-  $('#moreBtn').onclick = () => show('#more');
-  $('#moreBack').onclick = () => show('#menu');
+  $('#hubBtn').onclick = Socle.hub;
   $('#langBtn').onclick = () => { A.LANG = A.LANG === 'fr' ? 'en' : 'fr'; save.lang = A.LANG; store(); texts(); };
   $('#sndBtn').onclick = () => { save.snd = !save.snd; Snd.init(); Snd.setOn(save.snd); store(); texts(); };
   $('#vAd').onclick = () => {
-    $('#vAd').disabled = true; $('#banner').classList.add('hide');
-    Portal.rewarded(ok => {
-      if (ok && A.state === 'revive') { A.R.revived = true; A.R.hearts = 1; A.R.inv = 2.5; if (cfg.revive) cfg.revive(); A.state = 'run'; show(null); Portal.gameplayStart(); }
-      else { $('#vAd').disabled = false; toast(A.T().noad); }
-    });
+    $('#banner').classList.add('hide');
+    if (A.state === 'revive') { A.R.revived = true; A.R.hearts = 1; A.R.inv = 2.5; if (cfg.revive) cfg.revive(); A.state = 'run'; show(null); Socle.start(); }
   };
   $('#vNo').onclick = () => { if (A.state === 'revive') { A.state = 'run'; finish(); } };
-  $('#x2Btn').onclick = () => {
-    const b = $('#x2Btn'); b.disabled = true;
-    Portal.rewarded(ok => {
-      if (ok) { save.coins += lastEarn; store(); $('#rCoins').textContent = lastEarn * 2; b.textContent = A.T().x2done; Snd.buy(); texts(); }
-      else { b.disabled = false; toast(A.T().noad); }
-    });
-  };
   $('#giftBtn').onclick = () => {
-    const b = $('#giftBtn');
-    if (save.gift !== today()) {
-      const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🪙');
-      b.classList.remove('hide'); b.textContent = A.T().giftAd; b.dataset.g = g; return;
-    }
-    if (!b.dataset.g) return;
-    b.disabled = true;
-    Portal.rewarded(ok => { b.disabled = false; if (ok) { save.coins += +b.dataset.g; toast('+' + b.dataset.g + ' 🪙'); b.dataset.g = ''; store(); } else toast(A.T().noad); texts(); });
+    if (save.gift === today()) return;
+    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🪙');
   };
 
   (async () => {
-    await Portal.init(); load();
-    A.LANG = save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
+    await Socle.init(); load();
+    A.LANG = save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
     if (cfg.ready) cfg.ready();
-    texts(); Portal.loaded(); requestAnimationFrame(loop);
+    texts(); requestAnimationFrame(loop);
   })();
   window.__game = A;
   return A;

@@ -12,15 +12,3 @@ Glisser depuis un cochon (ou une auge, ou un bout de chemin) jusqu'à l'auge. Re
 ## Progression
 - Améliorations : Gros chrono (+6 s au départ), Sablier (+1 s par niveau), Flair de truffe (un indice de plus), Tirelire (+20 % de pièces).
 - Styles de chemins : boue, chocolat, arc-en-ciel, néon.
-
-## Monétisation (via le moteur commun)
-- Pubs récompensées : +20 s quand le chrono tombe à zéro (une fois par partie), doubler les pièces à la fin.
-- Pub entre deux parties toutes les 3 parties. Cadeau du jour.
-
-## Fiche portails
-**Description (EN)** : Feed the hungry pigs! Draw a mud trail from each pig to its matching trough without crossing the other trails. Fill the whole field for a perfect bonus and beat the clock. Endless levels, always solvable.
-**Contrôles** : drag / swipe.
-**Catégorie** : Puzzle / Casual. Tout public.
-
-## Zips
-`sh tools/build.sh [sortie]` fait les zips CrazyGames, Poki, GameDistribution et itch.io.

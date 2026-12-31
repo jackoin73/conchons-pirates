@@ -112,7 +112,7 @@ function step(dt) {
     else if (o.ty === 'beer') {
       o.dead = true; G.beers++; A.Snd.glug(); A.fx(sx, sy, 12, '#ffcf3f', 200, 0.5, 4);
       if (G.auto > 0) G.auto += 1.5;
-      else if (G.mult >= 5) { G.auto = 6; A.Snd.fanfare(); A.banner(T.auto, T.autoSub); Portal.happy(); }
+      else if (G.mult >= 5) { G.auto = 6; A.Snd.fanfare(); A.banner(T.auto, T.autoSub); }
       else { G.mult++; G.drunk = Math.min(5, G.drunk + 0.8); A.banner(T.beer(G.mult)); }
     } else if (o.ty === 'kebab') {
       o.dead = true; G.kebabs++; A.Snd.buy(); G.drunk = Math.max(0.5, G.drunk - 1.5); A.R.hearts = Math.min(A.R.hearts + 1, 3 + A.lv('hearts')); A.banner(T.kebab);

@@ -1,4 +1,4 @@
-# Sur chaque PR : vérifie que les jeu.json sont valides (JSON, champs requis, id unique).
+# Sur chaque PR : vérifie que les jeu.json sont valides (JSON, champs requis, rubrique, id unique) et que chaque script se lit.
 name: Vérifie les jeux
 on: pull_request
 jobs:
@@ -10,3 +10,4 @@ jobs:
         with:
           node-version: 20
       - run: node outils/genere.js
+      - run: for f in commun/*.js */game.js pirates/*.js royale/public/*.js; do node --check "$f" || exit 1; done

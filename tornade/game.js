@@ -71,7 +71,7 @@ G.update = dt => {
         G.r = Math.sqrt(G.r * G.r + o.r * o.r * 0.22); moo(o.e);
         if (o.r > 25) { K.shake(Math.min(14, o.r / 4)); K.fx(o.x, o.y, 16, ['#8a6a4a', '#c8a070', '#5a9a2a'], 250, 0.7, 6, 0); }
         if (o.pts >= 25 && Math.random() < 0.5) K.coin(1);
-        if (G.combo === 10 || G.combo === 25 || G.combo === 50) { K.banner('COMBO x' + G.combo); Portal.happy(); }
+        if (G.combo === 10 || G.combo === 25 || G.combo === 50) { K.banner('COMBO x' + G.combo); }
       }
     } else if (d < G.r * 0.7 + o.r * 0.7 && G.bump <= 0) { // trop gros : on rebondit
       G.x -= ox / d * 30; G.y -= oy / d * 30; G.bump = 0.4; K.shake(5); K.snd.hit();

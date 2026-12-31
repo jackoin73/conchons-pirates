@@ -91,7 +91,7 @@ function step(dt) {
         K.Snd.pop(1 + Math.min(1, S.combo / 30)); fx(ox, oy, 6, '#ffd23f', 120, 0.35, 3);
         if (Math.floor(S.score / 40) > S.lvl) { S.lvl = Math.floor(S.score / 40); K.banner(K.tx().lvl(S.lvl + 1)); K.Snd.power(); }
       } else if (o.ty === 'gem') { S.gems++; K.Snd.coin(); fx(ox, oy, 8, '#5ad1ff', 150, 0.4, 4); }
-      else { S.big = 3 + sv.lv.comet * 0.7; K.Snd.power(); K.banner(K.tx().bigOn); Portal.happy(); }
+      else { S.big = 3 + sv.lv.comet * 0.7; K.Snd.power(); K.banner(K.tx().bigOn); }
     } else if (o.ty === 'star' && ang(S.a - o.a) > 0.25 && ang(S.a - o.a) < 1) { o.missed = o.missed || (S.combo = 0, true); }
   }
   S.objs = S.objs.filter(o => !o.dead && S.a - o.a < 1.5);

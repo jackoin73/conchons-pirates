@@ -75,7 +75,7 @@ function step(dt) {
   A.R.score += dt * 5;
   if (G.me <= 0 || G.op <= 0) {
     const win = G.me <= 0; G.phase = 'end'; G.pt = 1.6;
-    if (win) { G.wins++; A.R.score += 500 * (G.round + 1) * (1 + G.loop) + Math.round(G.op * 1000); A.R.coins += 5 + G.round * 2; A.banner(T.win, '+' + (5 + G.round * 2) + ' 🪙'); A.Snd.fanfare(); A.fx(A.W * 0.3, A.H * 0.4, 30, '#ffd23f', 300, 0.9, 5); Portal.happy(); G.won = true; }
+    if (win) { G.wins++; A.R.score += 500 * (G.round + 1) * (1 + G.loop) + Math.round(G.op * 1000); A.R.coins += 5 + G.round * 2; A.banner(T.win, '+' + (5 + G.round * 2) + ' 🪙'); A.Snd.fanfare(); A.fx(A.W * 0.3, A.H * 0.4, 30, '#ffd23f', 300, 0.9, 5); G.won = true; }
     else { A.banner(T.lose, G.opp.ic); A.Snd.bad(); G.won = false; }
   }
 }

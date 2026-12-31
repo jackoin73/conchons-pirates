@@ -71,7 +71,7 @@ function hitLane(l) {
   if (perfect && K.lang === 'en') G.judge.t = 'PERFECT';
   K.fx(LX[l], HIT, perfect ? 14 : 7, [LC[l], '#fff'], 220, 0.5, 5, 0);
   if (G.combo % 20 === 0) K.coin(2, LX[l], HIT - 40);
-  if (G.combo === 50 || G.combo === 100) { K.banner('COMBO ' + G.combo + ' !', K.lang === 'fr' ? 'Les requins dansent !' : 'Sharks are dancing!'); Portal.happy(); }
+  if (G.combo === 50 || G.combo === 100) { K.banner('COMBO ' + G.combo + ' !', K.lang === 'fr' ? 'Les requins dansent !' : 'Sharks are dancing!'); }
 }
 G.down = (x) => { const l = K.clamp(Math.floor((x - 20) / 90), 0, 3); hitLane(l); };
 G.key = (c, d) => { if (!d) return true; const m = { KeyD: 0, KeyF: 1, KeyJ: 2, KeyK: 3, ArrowLeft: 0, ArrowDown: 1, ArrowUp: 2, ArrowRight: 3, Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3 }[c]; if (m === undefined) return false; hitLane(m); return true; };

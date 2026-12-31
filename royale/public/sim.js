@@ -73,8 +73,8 @@
       const humans = [...this.conns.keys()];
       for (const id of humans) {
         const c = this.conns.get(id);
-        this.ships.set(id, this.makeShip(id, c.name, false, c.bonus));
-        c.bonus = 0; c.dead = null;
+        this.ships.set(id, this.makeShip(id, c.name, false));
+        c.dead = null;
       }
       this.fillBots();
       for (let i = 0; i < 30; i++) this.spawnLoot();
@@ -95,7 +95,7 @@
       }
     }
 
-    makeShip(id, name, bot, bonus) {
+    makeShip(id, name, bot) {
       // position de départ : sur un cercle, loin des autres
       let best = null, bestD = -1;
       for (let k = 0; k < 12; k++) {
@@ -110,7 +110,7 @@
       const s = {
         id, name, bot, color,
         x: best[0], y: best[1], a: rnd(0, Math.PI * 2), v: 0,
-        hp: C.HP, alive: true, lvl: 0, xp: 0, pend: bonus ? 1 : 0, kills: 0,
+        hp: C.HP, alive: true, lvl: 0, xp: 0, pend: 0, kills: 0,
         up: { guns: 0, reload: 0, speed: 0, hull: 0, range: 0 },
         cdL: 0, cdR: 0, dash: 0, dashCd: 0, drunk: 0, hitBy: 0,
         inp: { x: 0, y: 0, f: 0, d: 0 },
@@ -128,7 +128,6 @@
     join(conn, name) {
       const id = this.nextId++;
       conn.name = cleanName(name) || 'Pirate ' + id;
-      conn.bonus = conn.bonus || 0; // bonus de pub gardé jusqu'à la manche où l'on joue vraiment
       this.conns.set(id, conn);
       let canPlay = this.phase === 'lobby' || (this.phase === 'play' && this.elapsed < C.JOIN_WINDOW);
       if (canPlay) {
@@ -138,7 +137,7 @@
           if (bot) this.ships.delete(bot.id); else if (this.ships.size >= C.MAX_SHIPS) canPlay = false;
         }
       }
-      if (canPlay) { this.ships.set(id, this.makeShip(id, conn.name, false, conn.bonus)); conn.bonus = 0; }
+      if (canPlay) { this.ships.set(id, this.makeShip(id, conn.name, false)); }
       this.rosterDirty = true;
       this.sendInit(id);
       return id;
@@ -170,8 +169,6 @@
         s.inp.f = m.f ? 1 : 0; s.inp.d = m.d ? 1 : 0;
       } else if (m.t === 'up' && s && s.alive && s.pend > 0 && UPS[m.k] !== undefined && s.up[m.k] < UPS[m.k]) {
         this.applyUp(s, m.k);
-      } else if (m.t === 'bonus') {
-        c.bonus = 1; // pub récompensée regardée : une amélioration gratuite à la prochaine manche
       } else if (m.t === 'start' && this.isPrivate && this.phase === 'lobby') {
         this.timer = Math.min(this.timer, 3);
       }

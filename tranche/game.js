@@ -83,7 +83,7 @@ function cut(A, a, b) {
   }
 }
 function endSwipe(A) {
-  if (G.combo >= 3) { const b = G.combo; A.run.score += b; A.run.coins += Math.floor(b / 2); A.banner(A.t().combo(b), '+' + b); A.Snd.up(); if (b >= 5) Portal.happy(); }
+  if (G.combo >= 3) { const b = G.combo; A.run.score += b; A.run.coins += Math.floor(b / 2); A.banner(A.t().combo(b), '+' + b); A.Snd.up(); }
   G.bestCombo = Math.max(G.bestCombo, G.combo || 0); G.combo = 0;
 }
 function halves(it, ang) {

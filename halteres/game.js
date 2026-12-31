@@ -114,7 +114,7 @@ function success(A) {
   A.run.score += G.L.kg; const c = Math.round((3 + G.lvl * 2) * (1 + A.lv('gold') * 0.2)); A.run.coins += c;
   A.Snd.win(); A.FX.shake = 6; A.banner(A.t().good, '+' + G.L.kg + ' kg · +' + c + ' 🪙');
   A.FX.burst(A.W / 2, A.H * 0.3, ['#ffe14f', '#ff4f86', '#3fa9ff', '#fff'], 40, 400, 1.1, 5);
-  if (G.lvl % 5 === 0) A.Portal?.happy?.();
+  if (G.lvl % 5 === 0) A.Socle?.happy?.();
 }
 
 function fail(A, txt) {

@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#7ec8f0">
 <title>Cochon Canon</title>
-<meta name="claude:search" content="Jeu arcade de lancer où l'on tire un cochon au canon le plus loin possible. On vise, on règle la puissance, puis le cochon rebondit sur des trampolines, des bottes de foin et des barils de TNT. Entre les tirs, on achète des améliorations et des chapeaux. Genre launch and upgrade, dessin cartoon, en français et en anglais.">
-<link rel="stylesheet" href="style.css">
-<!--WEB--><meta name="description" content="Tire le cochon le plus loin possible. Jeu gratuit, sans téléchargement ni inscription, sur téléphone et ordinateur."><link rel="canonical" href="https://jackoin73.github.io/conchons-pirates/canon/"><meta property="og:type" content="website"><meta property="og:site_name" content="Jackoin Studio"><meta property="og:title" content="Cochon Canon"><meta property="og:description" content="Tire le cochon le plus loin possible. Jeu gratuit, sans téléchargement ni inscription, sur téléphone et ordinateur."><meta property="og:url" content="https://jackoin73.github.io/conchons-pirates/canon/"><meta property="og:image" content="https://jackoin73.github.io/conchons-pirates/canon/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<!--SDK-->
+<meta name="description" content="Jeu arcade de lancer où l'on tire un cochon au canon le plus loin possible. On vise, on règle la puissance, puis le cochon rebondit sur des trampolines, des bottes de foin et des barils de TNT. Entre les tirs, on achète des améliorations et des chapeaux. Genre launch and upgrade, dessin cartoon, en français et en anglais.">
+<link rel="stylesheet" href="../commun/menus.css">
+<!--WEB--><meta property="og:type" content="website"><meta property="og:title" content="Cochon Canon"><meta property="og:description" content="Tire le cochon le plus loin possible"><meta property="og:url" content="https://jackoin73.github.io/conchons-pirates/canon/"><meta property="og:image" content="https://jackoin73.github.io/conchons-pirates/canon/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -20,7 +19,7 @@
 </div>
 <div id="hint" class="hide"></div>
 <div id="banner" class="hide"></div>
-<button id="superBtn" class="adbtn hide"></button>
+<button id="superBtn" class="bonus hide"></button>
 
 <section id="menu" class="panel">
   <h1>Cochon<span>Canon</span></h1>
@@ -32,7 +31,7 @@
     <button id="hatBtn" class="mid"></button>
   </div>
   <button id="giftBtn" class="gift hide"></button>
-  <button id="moreBtn" class="mid hide"></button>
+  <button id="hubBtn" class="mid"></button>
   <div class="row small">
     <button id="langBtn">EN</button>
     <button id="sndBtn">🔊</button>
@@ -55,7 +54,6 @@
   <p id="rRec" class="rec hide"></p>
   <div id="rGoal" class="goal"><span></span><div><i></i></div></div>
   <p class="earn">🪙 +<b id="rCoins">0</b></p>
-  <button id="x2Btn" class="adbtn"></button>
   <div class="row">
     <button id="rUp" class="mid"></button>
     <button id="rAgain" class="mid go"></button>
@@ -63,17 +61,9 @@
   <button id="rHome" class="link"></button>
 </section>
 
-<section id="more" class="panel hide">
-  <h2 id="moreTitle"></h2>
-  <div id="moreList" class="list"></div>
-  <button id="moreBack" class="mid"></button>
-</section>
-
-<div id="adov" class="hide"><div><b>📺</b><p id="adTxt"></p><i></i></div></div>
 <div id="toast" class="hide"></div>
 
-<script src="portal.js"></script>
-<script src="games.js"></script>
+<script src="../commun/socle.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

@@ -4,5 +4,7 @@
   "name": { "fr": "Balance à Cochons", "en": "Pig Scales" },
   "desc": { "fr": "Équilibre la balance avec les bons cochons", "en": "Balance the scales with the right pigs" },
   "genre": "calcul mental express contre la montre : équilibrer la balance avec des cochons",
-  "ordre": 197
+  "ordre": 197,
+  "cat": "reflexion",
+  "record": { "cle": "balance_save", "unite": "" }
 }

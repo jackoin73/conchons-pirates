@@ -11,15 +11,3 @@ Jeu de sport et de réflexes en un doigt. Le cochon est gardien de but, et une r
 ## Progression
 - Améliorations : Gros gants (arrête de plus loin), Détente (plonge plus vite), Poteau chanceux (un but de plus autorisé), Prime de match (+20 % de pièces).
 - Costumes : casquette, casque, roi des cages, robot-gardien, pieuvre.
-
-## Monétisation (via le moteur commun)
-- Pubs récompensées : continuer après le dernier but (une fois par partie), doubler les pièces à la fin.
-- Pub entre deux parties toutes les 3 parties. Cadeau du jour.
-
-## Fiche portails
-**Description (EN)** : You're the pig goalkeeper! Tap where the shot is going to dive and save footballs, watermelons, zigzagging chickens and eggs fired by a crazy team of animals. But never touch the bombs! Shots get faster and curve more, chain saves for combos and unlock silly outfits.
-**Contrôles** : toucher / clic le but à l'endroit du tir (flèches au clavier).
-**Catégorie** : Sports / Casual. Tout public.
-
-## Zips
-`sh tools/build.sh [sortie]` fait les zips CrazyGames, Poki, GameDistribution et itch.io.

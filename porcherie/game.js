@@ -108,7 +108,7 @@ function update(A, dt) {
   G.t += dt; const g = geo(), L = pathLen();
   // vagues
   if (!G.queue.length && !G.foes.length) {
-    if (G.wave > G.held) { G.held = G.wave; A.run.score = G.held; G.acorns += 20 + G.wave * 3; if (G.wave % 5 === 0) Portal.happy(); }
+    if (G.wave > G.held) { G.held = G.wave; A.run.score = G.held; G.acorns += 20 + G.wave * 3; }
     G.waveT -= dt; A.hint(G.waveT < 3 && G.wave ? A.t().next : '');
     if (G.waveT <= 0) { G.waveT = 5; A.hint(''); startWave(A); }
   }

@@ -21,14 +21,14 @@ const TXT = {
     upTitle: 'Améliorations', hatTitle: 'Tenues', back: 'Retour', go: 'Grimper !', max: 'MAX', wear: 'Porter', worn: 'Porté',
     res: ['Petit poussin…', 'Joli poulet !', 'Maître ninja !', 'Légende du poulailler !'],
     death: { spike: 'Embroché !', fox: 'Croqué !', star: 'Shuriken !', saw: 'Haché menu !', horde: 'Rattrapé !' },
-    rec: 'NOUVEAU RECORD !', x2: '📺 Doubler les graines', x2done: 'Graines doublées !', again: 'Rejouer', home: 'Menu',
-    gift: g => `🎁 Cadeau du jour : ${g} 🌾`, giftAd: '📺 Doubler le cadeau', noad: 'Pub indisponible, réessaie plus tard.', demo: 'Publicité (démo)',
+    rec: 'NOUVEAU RECORD !', again: 'Rejouer', home: 'Menu',
+    gift: g => `🎁 Cadeau du jour : ${g} 🌾`,
     info: (k, c) => `Renards écrasés : ${k} · Meilleur combo : x${c}`,
-    reviveT: 'Encore une plume ?', reviveTx: 'Regarde une pub pour repartir avec un bouclier.', reviveAd: '📺 Continuer', reviveNo: 'Non merci',
+    reviveT: 'Encore une plume ?', reviveTx: 'Repars avec un bouclier, une seule fois !', reviveAd: '❤️ Continuer', reviveNo: 'Non merci',
     fury: 'FURIE !', furySub: 'Invincible, graines x2 !', perfect: 'PARFAIT', stomp: 'ÉCRASÉ !', horde: '⚠ La horde monte !',
     pw: { shield: 'Bouclier !', rocket: 'Œuf-fusée !', magnet: 'Aimant !' }, combo: 'Combo',
     zones: ['Dojo', 'Toits du temple', 'Mer de nuages', 'Nuit étoilée', 'Espace !', 'Au-delà…'],
-    more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons',
+    hub: '🏠 Tous les jeux',
     U: { shield: ['Bouclier de plumes', 'Un bouclier de plus au départ'], start: ['Œuf-fusée de départ', 'Décolle direct de quelques étages'], magnet: ['Aimant à graines', 'Attire les graines de plus loin'], fury: ['Furie', 'La furie dure plus longtemps'], egg: ['Œufs d’or', 'Plus d’œufs bonus dans la tour'] },
     Hn: { red: 'Bandeau rouge', black: 'Ombre noire', blue: 'Bandeau bleu', samurai: 'Samouraï', pirate: 'Poulet pirate', chef: 'Chef cuistot', astro: 'Astronaute', gold: 'Poulet d’or', roast: 'Poulet rôti' },
   },
@@ -39,14 +39,14 @@ const TXT = {
     upTitle: 'Upgrades', hatTitle: 'Outfits', back: 'Back', go: 'Climb!', max: 'MAX', wear: 'Wear', worn: 'Worn',
     res: ['Tiny chick…', 'Nice chicken!', 'Ninja master!', 'Legend of the coop!'],
     death: { spike: 'Skewered!', fox: 'Eaten!', star: 'Shuriken!', saw: 'Minced!', horde: 'Caught!' },
-    rec: 'NEW RECORD!', x2: '📺 Double the seeds', x2done: 'Seeds doubled!', again: 'Play again', home: 'Menu',
-    gift: g => `🎁 Daily gift: ${g} 🌾`, giftAd: '📺 Double the gift', noad: 'No ad available, try again later.', demo: 'Advertisement (demo)',
+    rec: 'NEW RECORD!', again: 'Play again', home: 'Menu',
+    gift: g => `🎁 Daily gift: ${g} 🌾`,
     info: (k, c) => `Foxes stomped: ${k} · Best combo: x${c}`,
-    reviveT: 'One more feather?', reviveTx: 'Watch an ad to keep climbing with a shield.', reviveAd: '📺 Continue', reviveNo: 'No thanks',
+    reviveT: 'One more feather?', reviveTx: 'Keep climbing with a shield, just this once!', reviveAd: '❤️ Continue', reviveNo: 'No thanks',
     fury: 'FURY!', furySub: 'Invincible, seeds x2!', perfect: 'PERFECT', stomp: 'STOMP!', horde: '⚠ The horde is rising!',
     pw: { shield: 'Shield!', rocket: 'Rocket egg!', magnet: 'Magnet!' }, combo: 'Combo',
     zones: ['Dojo', 'Temple roofs', 'Sea of clouds', 'Starry night', 'Space!', 'Beyond…'],
-    more: '🐷 More pig games', moreT: 'Pig games',
+    hub: '🏠 All games',
     U: { shield: ['Feather shield', 'One more shield at start'], start: ['Starting rocket egg', 'Blast off a few floors'], magnet: ['Seed magnet', 'Pulls seeds from further away'], fury: ['Fury', 'Fury lasts longer'], egg: ['Golden eggs', 'More bonus eggs in the tower'] },
     Hn: { red: 'Red headband', black: 'Black shadow', blue: 'Blue headband', samurai: 'Samurai', pirate: 'Pirate chicken', chef: 'Chef', astro: 'Astronaut', gold: 'Golden chicken', roast: 'Roast chicken' },
   },
@@ -62,14 +62,14 @@ const ZONES = [0, 1000, 2500, 5000, 8000, 12000]; // hauteurs (unités ; 10 unit
 const SKY = [['#f4d9a8', '#e8a76a'], ['#ffb27a', '#e86a5a'], ['#a8d8ff', '#e8f4ff'], ['#1a2050', '#3a3a7a'], ['#05050f', '#1a1030'], ['#2a0030', '#000010']];
 
 let save = { coins: 0, best: 0, runs: 0, lv: { shield: 0, start: 0, magnet: 0, fury: 0, egg: 0 }, hats: ['red'], hat: 'red', gift: '', snd: true, lang: '' };
-function load() { try { const s = JSON.parse(Portal.get('np_save') || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({ shield: 0, start: 0, magnet: 0, fury: 0, egg: 0 }, s.lv); } } catch (e) {} }
-function store() { Portal.set('np_save', JSON.stringify(save)); }
+function load() { try { const s = JSON.parse(Socle.get('np_save') || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({ shield: 0, start: 0, magnet: 0, fury: 0, egg: 0 }, s.lv); } } catch (e) {} }
+function store() { Socle.set('np_save', JSON.stringify(save)); }
 
 // ---------- Son ----------
 const Snd = {
   ac: null, master: null,
   init() {
-    if (this.ac) { if (this.ac.state === 'suspended' && !Portal.busy) this.ac.resume(); return; }
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
     try {
       this.ac = new (window.AudioContext || window.webkitAudioContext)();
       this.master = this.ac.createGain(); this.master.gain.value = save.snd ? 0.5 : 0; this.master.connect(this.ac.destination);
@@ -106,7 +106,6 @@ const Snd = {
   rocket() { this.hiss(1.6, 0.35, 600); },
   buy() { [523, 659, 784, 1046].forEach((f, i) => this.tone('triangle', f, f, 0.12, 0.2, i * 0.07)); },
 };
-Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
 
 // ---------- Jeu ----------
 const GRAV = 1600, JVX = 640, JVY = 700, FURY_AT = 12;
@@ -162,7 +161,7 @@ function banner(txt, sub) {
 // ---------- Actions ----------
 function addCombo(n = 1) {
   G.combo += n; G.bestCombo = Math.max(G.bestCombo, G.combo);
-  if (G.combo >= FURY_AT && G.fury <= 0) { G.fury = 4 + save.lv.fury; G.combo = 0; Snd.fury(); banner(t().fury, t().furySub); G.shake = 10; Portal.happy(); }
+  if (G.combo >= FURY_AT && G.fury <= 0) { G.fury = 4 + save.lv.fury; G.combo = 0; Snd.fury(); banner(t().fury, t().furySub); G.shake = 10; }
 }
 function jump(auto) {
   if (G.state !== 'run') return;
@@ -197,7 +196,7 @@ function hurt(kind) {
 function die(kind) {
   const c = G.ck; G.deathBy = kind; G.shake = 22; Snd.hit();
   fx(c.x, c.y, 40, '#fff', 520, 1.6, 6, 0.25, true); fx(c.x, c.y, 18, '#e8303a', 420, 0.8, 4, 1);
-  G.state = 'dead'; G.deadT = 0.9; Portal.gameplayStop();
+  G.state = 'dead'; G.deadT = 0.9; Socle.stop();
 }
 function killFox(f, stomp) {
   f.dead = true; G.kills++; addCombo(2); G.grains += 3 * (G.fury > 0 ? 2 : 1); Snd.stomp(); G.shake = 8;
@@ -493,11 +492,11 @@ function loop(now) {
 }
 
 // ---------- Écrans ----------
-const PANELS = ['#menu', '#shop', '#revive', '#result', '#more'];
+const PANELS = ['#menu', '#shop', '#revive', '#result'];
 const show = id => { for (const s of PANELS) $(s).classList.toggle('hide', s !== id); const play = !id || id === '#revive'; $('#hud').classList.toggle('hide', !play); $('#combo').classList.toggle('hide', !play); };
 function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2600); }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-const giftAmt = () => 60 + Math.round(save.best / 5);
+const giftAmt = () => 120 + Math.round(save.best / 2.5);
 function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); return; } h.textContent = s; h.classList.remove('hide'); }
 
 function texts() {
@@ -506,11 +505,10 @@ function texts() {
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#hatBtn').textContent = T.hats;
   $('#mStats').textContent = T.stats(save.best, save.runs); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + ' : ' + save.best + ' m';
+  $('#hBest').textContent = T.best + ' : ' + save.best + ' m';
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
-  $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
-  $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'ninja', Portal.kind, LANG));
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); if (g) $('#giftBtn').textContent = T.gift(giftAmt()); // dataset.g : bouton « doubler le cadeau » à garder
+  $('#hubBtn').textContent = T.hub;
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); if (g) $('#giftBtn').textContent = T.gift(giftAmt()); // dataset.g : bouton « doubler le cadeau » à garder
   const can = UPS.some(([k]) => save.lv[k] < maxLv(k) && save.coins >= cost(k, save.lv[k]));
   for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
 }
@@ -547,49 +545,46 @@ function renderShop() {
   }
 }
 
-// ---------- Pause automatique : onglet caché ou iframe du portail qui perd le focus (Portal.onHide) ----------
+// ---------- Pause automatique : onglet caché ou fenêtre quittée (Socle.onHide) ----------
 // La boucle n'avance plus la partie ; un toucher ou une touche reprend, sans saut (chrono remis à zéro).
 let paused = false, wasPlaying = false;
 const PAUSABLE = ['run', 'dead'];
 function pause() {
   if (paused || !PAUSABLE.includes(G.state)) return;
-  paused = true; wasPlaying = Portal.playing; Portal.gameplayStop(); $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
+  paused = true; wasPlaying = Socle.playing; Socle.stop(); $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
 }
 function resume() {
   if (!paused) return;
-  paused = false; last = performance.now(); $('#pauseOv').classList.add('hide'); if (wasPlaying) Portal.gameplayStart();
+  paused = false; last = performance.now(); $('#pauseOv').classList.add('hide'); if (wasPlaying) Socle.start();
 }
-Portal.onHide = pause;
+Socle.onHide = pause;
 $('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
 addEventListener('keydown', e => { if (!paused) return; e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) resume(); }, true);
 
-let runsSinceAd = 0;
 function start() {
-  if (Portal.busy) return; // jamais de partie derrière une pub
   paused = false; $('#pauseOv').classList.add('hide');
   Snd.init(); newRun(); G.state = 'run'; show(null); hint(t().tap); setTimeout(() => hint(''), 2400);
   if (save.lv.start > 0) { G.rocket = save.lv.start * 0.8; Snd.rocket(); }
-  texts(); hudUpdate(); Portal.gameplayStart();
+  texts(); hudUpdate(); Socle.start();
 }
-function relaunch() { if (Portal.busy) return; runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
+const relaunch = () => start();
 
 function afterDeath() {
-  if (!G.revived) { G.state = 'revive'; show('#revive'); $('#vAd').disabled = false; return; }
+  if (!G.revived) { G.state = 'revive'; show('#revive'); return; }
   finish();
 }
-let lastEarn = 0;
 function finish() {
-  G.state = 'result'; Portal.gameplayStop(); hint(''); $('#banner').classList.add('hide');
-  const m = Math.floor(G.maxY / 10), earned = G.grains + Math.floor(m / 5);
-  lastEarn = earned; save.coins += earned; save.runs++;
-  const rec = m > save.best; if (rec) { save.best = m; Portal.happy(); }
+  G.state = 'result'; Socle.stop(); hint(''); $('#banner').classList.add('hide');
+  const m = Math.floor(G.maxY / 10), earned = 2 * (G.grains + Math.floor(m / 5));
+  save.coins += earned; save.runs++;
+  const rec = m > save.best; if (rec) save.best = m;
   store();
   const T = t();
   $('#rTitle').textContent = (T.death[G.deathBy] || '') + ' ' + T.res[m > 1000 ? 3 : m > 500 ? 2 : m > 200 ? 1 : 0];
   $('#rScore').textContent = m + ' m'; $('#rCoins').textContent = earned;
   $('#rRec').textContent = T.rec; $('#rRec').classList.toggle('hide', !rec);
   $('#rInfo').textContent = T.info(G.kills, G.bestCombo);
-  $('#x2Btn').disabled = earned < 5; $('#x2Btn').textContent = T.x2;
+
   texts(); show('#result');
 }
 function revive() {
@@ -601,7 +596,7 @@ function revive() {
   for (const w of G.saws) if (Math.abs(w.y - c.y) < 300) w.dead = true;
   G.stars = []; G.segs = G.segs.filter(s => s.ty !== 'spike' || s.y1 < c.y - 300 || s.y0 > c.y + 300);
   c.wall = false; c.vy = 500; c.vx = c.side ? -JVX : JVX; c.dashUsed = false; c.dash = false;
-  show(null); Portal.gameplayStart();
+  show(null); Socle.start();
 }
 
 function press(e) {
@@ -623,40 +618,22 @@ $('#shopBack').onclick = () => { texts(); show(shopFrom); };
 $('#shopGo').onclick = relaunch;
 $('#rAgain').onclick = relaunch;
 $('#rHome').onclick = () => { G.state = 'menu'; newRun(); texts(); show('#menu'); };
-$('#moreBtn').onclick = () => show('#more');
-$('#moreBack').onclick = () => show('#menu');
+$('#hubBtn').onclick = Socle.hub;
 $('#langBtn').onclick = () => { LANG = LANG === 'fr' ? 'en' : 'fr'; save.lang = LANG; store(); texts(); };
 $('#sndBtn').onclick = () => { save.snd = !save.snd; Snd.init(); Snd.setOn(save.snd); store(); texts(); };
 $('#vAd').onclick = () => {
-  $('#vAd').disabled = true;
-  Portal.rewarded(ok => {
-    if (ok && G.state === 'revive') revive();
-    else { $('#vAd').disabled = false; toast(t().noad); }
-  });
+  if (G.state === 'revive') revive();
 };
-$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') finish(); };
-$('#x2Btn').onclick = () => {
-  const b = $('#x2Btn'); b.disabled = true;
-  Portal.rewarded(ok => {
-    if (ok) { save.coins += lastEarn; store(); $('#rCoins').textContent = lastEarn * 2; b.textContent = t().x2done; Snd.buy(); texts(); }
-    else { b.disabled = false; toast(t().noad); }
-  });
-};
-$('#giftBtn').onclick = function claim() {
-  const b = $('#giftBtn');
-  if (save.gift !== today()) {
-    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🌾');
-    b.classList.remove('hide'); b.textContent = t().giftAd; b.dataset.g = g; return;
-  }
-  if (!b.dataset.g) return;
-  b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok) { const n = +b.dataset.g; save.coins += n; b.dataset.g = ''; store(); toast('+' + n + ' 🌾'); } else toast(t().noad); texts(); });
+$('#vNo').onclick = () => { if (G.state === 'revive') finish(); };
+$('#giftBtn').onclick = () => {
+  if (save.gift === today()) return;
+  const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🌾');
 };
 
 (async () => {
-  await Portal.init(); load();
-  LANG = save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
-  newRun(); texts(); Portal.loaded(); requestAnimationFrame(loop);
+  await Socle.init(); load();
+  LANG = save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
+  newRun(); texts(); requestAnimationFrame(loop);
 })();
 
 window.__game = { G, get save() { return save; }, start, jump, finish, texts, step };

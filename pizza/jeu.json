@@ -1,14 +1,10 @@
 {
   "id": "pizza",
   "icon": "🍕",
-  "name": {
-    "fr": "Pizza Kamikaze",
-    "en": "Kamikaze Pizza"
-  },
-  "desc": {
-    "fr": "Lance les pizzas à la fronde dans les fenêtres",
-    "en": "Slingshot pizzas through the windows"
-  },
+  "name": { "fr": "Pizza Kamikaze", "en": "Kamikaze Pizza" },
+  "desc": { "fr": "Lance les pizzas à la fronde dans les fenêtres", "en": "Slingshot pizzas through the windows" },
   "genre": "jeu loufoque : lancer des pizzas à la fronde dans les fenêtres des clients",
-  "ordre": 240
+  "ordre": 240,
+  "cat": "adresse",
+  "record": { "cle": "lf_pizza", "unite": "" }
 }

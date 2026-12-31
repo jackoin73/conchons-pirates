@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
-<!--SDK-->
+<!--WEB--><meta property="og:type" content="website"><meta property="og:title" content="Cochon Royale"><meta property="og:description" content="Bataille royale en ligne à 16 navires"><meta property="og:url" content="https://jackoin73.github.io/conchons-pirates/royale/public/"><meta property="og:image" content="https://jackoin73.github.io/conchons-pirates/royale/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -52,6 +52,7 @@
       <button id="sound">🔊</button>
       <button id="wild" data-t="wild">🩸 Gore</button>
     </div>
+    <button class="hub" data-t="hub">🏠 Tous les jeux</button>
     <p class="help" data-t="help">Glisse à gauche pour naviguer, FEU tire des bordées sur les côtés, DASH pour éperonner. Ramasse les caisses pour monter de niveau. Reste hors de la tempête !</p>
     <p id="online"></p>
   </div>
@@ -63,18 +64,17 @@
     <p id="overSub"></p>
     <p id="overStats"></p>
     <button id="again" class="big" data-t="again">🔁 REJOUER</button>
-    <button id="bonus" class="hidden" data-t="bonus">📺 Pub : +1 amélioration gratuite</button>
     <div class="row">
       <button id="invite" class="hidden" data-t="invite">🔗 Inviter</button>
       <button id="watch" data-t="watch">👀 Regarder</button>
-      <button id="toMenu" data-t="menu">🏠 Menu</button>
+      <button id="toMenu" data-t="menu">⚓ Menu</button>
     </div>
+    <button class="hub" data-t="hub">🏠 Tous les jeux</button>
   </div>
 </div>
 
 <script src="config.js"></script>
 <script src="i18n.js"></script>
-<script src="portal.js"></script>
 <script src="sim.js"></script>
 <script src="client.js"></script>
 </body>

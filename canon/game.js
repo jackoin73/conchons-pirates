@@ -15,11 +15,11 @@ const TXT = {
   fr: {
     sub: 'Tire le cochon le plus loin possible !', play: 'TIRER !', up: '🔧 Améliorer', hats: '🎩 Chapeaux',
     stats: (b, t) => `Record : ${b} m · Total : ${t} m`, aim: 'Touche pour viser', power: 'Touche pour tirer !',
-    hold: 'Maintiens pour la fusée 🚀', more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons', best: 'Record', upTitle: 'Améliorations', hatTitle: 'Chapeaux', back: 'Retour', go: 'Tirer !',
+    hold: 'Maintiens pour la fusée 🚀', hub: '🏠 Tous les jeux', best: 'Record', upTitle: 'Améliorations', hatTitle: 'Chapeaux', back: 'Retour', go: 'Tirer !',
     max: 'MAX', wear: 'Porter', worn: 'Porté', res: ['Pas mal !', 'Joli vol !', 'Quel tir !', 'Cochon céleste !'],
-    rec: 'NOUVEAU RECORD !', x2: '📺 Doubler les pièces', x2done: 'Pièces doublées !', again: 'Relancer', home: 'Menu',
-    sup: '📺 Super canon +50%', supOn: 'Super canon prêt !', gift: g => `🎁 Cadeau du jour : ${g} 🪙`, giftAd: '📺 Doubler le cadeau',
-    noad: 'Pub indisponible, réessaie plus tard.', demo: 'Publicité (démo)', next: (n, d) => `Prochain objectif : ${n} (${d} m)`, allDone: 'Tu as atteint le bout du monde !',
+    rec: 'NOUVEAU RECORD !', again: 'Relancer', home: 'Menu',
+    sup: '🎁 Super canon +50% (1 par jour)', supOn: 'Super canon prêt !', gift: g => `🎁 Cadeau du jour : ${g} 🪙`,
+    next: (n, d) => `Prochain objectif : ${n} (${d} m)`, allDone: 'Tu as atteint le bout du monde !',
     reached: 'atteint !', nowRocket: 'Maintiens l’écran en vol pour allumer la fusée !',
     U: { cannon: ['Canon', 'Tire plus fort'], aero: ['Aérodynamisme', 'Le cochon freine moins en l’air'], bounce: ['Rebond', 'Rebondit et glisse plus loin'], rocket: ['Fusée', 'Maintiens en vol pour accélérer'], luck: ['Chance', 'Plus de bonus et de pièces'] },
     L: ['Ferme', 'Village', 'Château', 'Grande ville', 'Montagnes', 'Désert', 'Océan', 'Lune ?!', 'Bout du monde'],
@@ -28,11 +28,11 @@ const TXT = {
   en: {
     sub: 'Launch the pig as far as you can!', play: 'FIRE!', up: '🔧 Upgrades', hats: '🎩 Hats',
     stats: (b, t) => `Best: ${b} m · Total: ${t} m`, aim: 'Tap to aim', power: 'Tap to fire!',
-    hold: 'Hold for rocket 🚀', more: '🐷 More pig games', moreT: 'Pig games', best: 'Best', upTitle: 'Upgrades', hatTitle: 'Hats', back: 'Back', go: 'Fire!',
+    hold: 'Hold for rocket 🚀', hub: '🏠 All games', best: 'Best', upTitle: 'Upgrades', hatTitle: 'Hats', back: 'Back', go: 'Fire!',
     max: 'MAX', wear: 'Wear', worn: 'Worn', res: ['Not bad!', 'Nice flight!', 'What a shot!', 'Space pig!'],
-    rec: 'NEW RECORD!', x2: '📺 Double coins', x2done: 'Coins doubled!', again: 'Launch again', home: 'Menu',
-    sup: '📺 Super cannon +50%', supOn: 'Super cannon ready!', gift: g => `🎁 Daily gift: ${g} 🪙`, giftAd: '📺 Double the gift',
-    noad: 'No ad available, try again later.', demo: 'Advertisement (demo)', next: (n, d) => `Next goal: ${n} (${d} m)`, allDone: 'You reached the end of the world!',
+    rec: 'NEW RECORD!', again: 'Launch again', home: 'Menu',
+    sup: '🎁 Super cannon +50% (1 a day)', supOn: 'Super cannon ready!', gift: g => `🎁 Daily gift: ${g} 🪙`,
+    next: (n, d) => `Next goal: ${n} (${d} m)`, allDone: 'You reached the end of the world!',
     reached: 'reached!', nowRocket: 'Hold the screen in flight to fire the rocket!',
     U: { cannon: ['Cannon', 'Shoots harder'], aero: ['Aerodynamics', 'Less air drag'], bounce: ['Bounce', 'Bounces and slides further'], rocket: ['Rocket', 'Hold in flight to boost'], luck: ['Luck', 'More bonuses and coins'] },
     L: ['Farm', 'Village', 'Castle', 'Big city', 'Mountains', 'Desert', 'Ocean', 'The Moon?!', 'End of the world'],
@@ -53,15 +53,15 @@ const PXM = 10; // pixels par mètre
 
 let save = { coins: 0, best: 0, total: 0, lv: { cannon: 0, aero: 0, bounce: 0, rocket: 0, luck: 0 }, hats: ['none'], hat: 'none', marks: 0, gift: '', snd: true, lang: '', runs: 0, rocketTip: false };
 function load() {
-  try { const s = JSON.parse(Portal.get('cc_save') || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({ cannon: 0, aero: 0, bounce: 0, rocket: 0, luck: 0 }, s.lv); } } catch (e) {}
+  try { const s = JSON.parse(Socle.get('cc_save') || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({ cannon: 0, aero: 0, bounce: 0, rocket: 0, luck: 0 }, s.lv); } } catch (e) {}
 }
-function store() { Portal.set('cc_save', JSON.stringify(save)); }
+function store() { Socle.set('cc_save', JSON.stringify(save)); }
 
 // ---------- Son (synthé WebAudio) ----------
 const Snd = {
   ac: null, master: null, rk: null,
   init() {
-    if (this.ac) { if (this.ac.state === 'suspended' && !Portal.busy) this.ac.resume(); return; }
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
     try {
       this.ac = new (window.AudioContext || window.webkitAudioContext)();
       this.master = this.ac.createGain(); this.master.gain.value = save.snd ? 0.5 : 0; this.master.connect(this.ac.destination);
@@ -103,7 +103,6 @@ const Snd = {
     } else if (!on && this.rk) { try { this.rk.stop(); } catch (e) {} this.rk = null; }
   },
 };
-Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
 
 // ---------- État ----------
 const G = { state: 'menu', ang: 0.6, angT: 0, pow: 0, powT: 0, pig: null, objs: [], parts: [], nextX: 600, cam: { x: 0, y: 0, z: 1 }, shake: 0, hold: false, superShot: false, runCoins: 0, picked: 0, t: 0, markIdx: 0, sim: false };
@@ -224,7 +223,7 @@ function step(dt) {
   // repères
   const m = p.x / PXM;
   while (G.markIdx < MARKS.length && m >= MARKS[G.markIdx]) {
-    if (G.markIdx >= save.marks && !G.sim) { banner(t().L[G.markIdx] + ' ' + t().reached, '+' + Math.round(MARKS[G.markIdx] / 4) + ' 🪙'); G.runCoins += Math.round(MARKS[G.markIdx] / 4); save.marks = G.markIdx + 1; Snd.buy(); Portal.happy(); }
+    if (G.markIdx >= save.marks && !G.sim) { banner(t().L[G.markIdx] + ' ' + t().reached, '+' + Math.round(MARKS[G.markIdx] / 4) + ' 🪙'); G.runCoins += Math.round(MARKS[G.markIdx] / 4); save.marks = G.markIdx + 1; Snd.buy(); }
     G.markIdx++;
   }
   return p.stopT > 0.5;
@@ -377,7 +376,7 @@ function render() {
 // ---------- Boucle ----------
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.033, (now - last) / 1000); last = now; G.t += dt;
+  const dt = G.paused ? 0 : Math.min(0.033, (now - last) / 1000); last = now; G.t += dt;
   if (G.state === 'aim') { G.angT += dt; G.ang = 0.2 + (Math.sin(G.angT * 2.2) * 0.5 + 0.5) * 1.15; }
   if (G.state === 'power') { G.powT += dt; G.pow = Math.abs(((G.powT * 1.3) % 2) - 1); G.pow = 1 - G.pow; }
   if (G.state === 'fly') {
@@ -407,20 +406,19 @@ function loop(now) {
 }
 
 // ---------- Interface ----------
-const show = id => { for (const s of ['#menu', '#shop', '#result', '#more']) $(s).classList.toggle('hide', s !== id); };
+const show = id => { for (const s of ['#menu', '#shop', '#result']) $(s).classList.toggle('hide', s !== id); };
 function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2600); }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-const giftAmt = () => 40 + Math.round(save.best / 3);
+const giftAmt = () => 80 + Math.round(save.best / 1.5);
 
 function texts() {
   const T = t(); document.documentElement.lang = LANG;
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#hatBtn').textContent = T.hats;
   $('#mStats').textContent = T.stats(save.best, save.total); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR';
   $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
-  $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#x2Btn').textContent = T.x2; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
-  $('#moreBtn').classList.toggle('hide', Portal.kind === 'off' || !renderPigGames($('#moreList'), 'canon', Portal.kind, LANG));
-  $('#superBtn').textContent = T.sup; $('#adTxt').textContent = T.demo;
+  $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
+  $('#hubBtn').textContent = T.hub;
+  $('#superBtn').textContent = T.sup;
   $('#hBest').textContent = T.best + ' : ' + save.best + ' m';
   const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
   const can = UPS.some(([k]) => save.lv[k] < MAXLV && save.coins >= cost(k, save.lv[k]));
@@ -461,30 +459,25 @@ function renderShop() {
   }
 }
 
-let runsSinceAd = 0;
 function startAim() {
   Snd.init();
   newRun(); G.state = 'aim'; G.angT = Math.random() * 3; G.pow = 0;
   show(null); $('#hud').classList.remove('hide'); $('#fuel').classList.toggle('hide', !save.lv.rocket);
   $('#hDist').textContent = '0 m'; $('#hCoins').textContent = save.coins;
   hint(t().aim); texts();
-  $('#superBtn').classList.toggle('hide', G.superShot || save.runs < 2);
-  Portal.gameplayStart();
+  $('#superBtn').classList.toggle('hide', G.superShot || save.runs < 2 || save.sup === today());
+  Socle.start();
 }
-function relaunch() {
-  runsSinceAd++;
-  if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(startAim); } else startAim();
-}
+const relaunch = () => startAim();
 function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); return; } h.textContent = s; h.classList.remove('hide'); }
 
-let lastRun = 0;
 function endRun() {
   const p = G.pig, d = Math.round(p.x / PXM); G.state = 'result'; Snd.rocket(false); G.hold = false; hint('');
-  Portal.gameplayStop();
+  Socle.stop();
   const L = save.lv.luck;
-  const earned = Math.round(d * 0.1 * (1 + L * 0.12)) + Math.round(G.picked * 3 * (1 + L * 0.2)) + G.runCoins + 5;
-  lastRun = earned; save.coins += earned; save.total += d; save.runs++;
-  const rec = d > save.best; if (rec) { save.best = d; Portal.happy(); }
+  const earned = 2 * (Math.round(d * 0.1 * (1 + L * 0.12)) + Math.round(G.picked * 3 * (1 + L * 0.2)) + G.runCoins + 5);
+  save.coins += earned; save.total += d; save.runs++;
+  const rec = d > save.best; if (rec) save.best = d;
   store();
   const T = t();
   $('#rTitle').textContent = T.res[Math.min(3, Math.floor(Math.log10(Math.max(1, d)) - 1))] || T.res[0];
@@ -494,14 +487,13 @@ function endRun() {
   const gl = $('#rGoal');
   if (nx < 0) { gl.querySelector('span').textContent = T.allDone; gl.querySelector('i').style.width = '100%'; }
   else { const prev = nx ? MARKS[nx - 1] : 0; gl.querySelector('span').textContent = T.next(T.L[nx], MARKS[nx]); gl.querySelector('i').style.width = Math.max(3, (save.best - prev) / (MARKS[nx] - prev) * 100) + '%'; }
-  $('#x2Btn').disabled = earned < 5; $('#x2Btn').textContent = T.x2;
+
   $('#superBtn').classList.add('hide');
   texts();
   setTimeout(() => { if (G.state === 'result') { show('#result'); $('#hud').classList.add('hide'); } }, 700);
 }
 
 function press(e) {
-  if (Portal.busy) return;
   if (e && e.target && e.target.closest && e.target.closest('button,.panel')) return;
   Snd.init();
   if (G.state === 'aim') { G.state = 'power'; G.powT = 0; hint(t().power); $('#superBtn').classList.add('hide'); S('thud'); }
@@ -511,15 +503,18 @@ function press(e) {
 function release() { G.hold = false; }
 addEventListener('pointerdown', press);
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
-addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { if (!e.repeat && !Portal.busy) { if (G.state === 'result') relaunch(); else press(); } e.preventDefault(); } });
+addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { if (!e.repeat) { if (G.state === 'result') relaunch(); else press(); } e.preventDefault(); } });
 addEventListener('keyup', e => { if (e.code === 'Space' || e.code === 'Enter') release(); });
 addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (document.hidden) { G.hold = false; Snd.rocket(false); } });
 addEventListener('blur', () => { G.hold = false; Snd.rocket(false); });
+Socle.onHide = () => {
+  if (G.paused || !['aim', 'power', 'fly'].includes(G.state)) return;
+  G.paused = true; Socle.pauseOverlay(LANG, () => { G.paused = false; });
+};
 
 $('#playBtn').onclick = startAim;
-$('#moreBtn').onclick = () => show('#more');
-$('#moreBack').onclick = () => show('#menu');
+$('#hubBtn').onclick = Socle.hub;
 $('#upBtn').onclick = () => openShop('up');
 $('#hatBtn').onclick = () => openShop('hat');
 $('#rUp').onclick = () => openShop('up');
@@ -529,34 +524,22 @@ $('#rAgain').onclick = relaunch;
 $('#rHome').onclick = () => { G.state = 'menu'; texts(); show('#menu'); };
 $('#langBtn').onclick = () => { LANG = LANG === 'fr' ? 'en' : 'fr'; save.lang = LANG; store(); texts(); };
 $('#sndBtn').onclick = () => { save.snd = !save.snd; Snd.init(); Snd.setOn(save.snd); store(); texts(); };
-$('#x2Btn').onclick = () => {
-  const b = $('#x2Btn'); b.disabled = true;
-  Portal.rewarded(ok => {
-    if (ok) { save.coins += lastRun; store(); $('#rCoins').textContent = lastRun * 2; b.textContent = t().x2done; Snd.buy(); texts(); }
-    else { b.disabled = false; toast(t().noad); }
-  });
-};
 $('#superBtn').onclick = e => {
   e.stopPropagation();
-  Portal.rewarded(ok => {
-    if (ok) { G.superShot = true; $('#superBtn').classList.add('hide'); toast(t().supOn); }
-    else toast(t().noad);
-  });
+  save.sup = today(); store(); G.superShot = true; $('#superBtn').classList.add('hide'); toast(t().supOn);
 };
 $('#giftBtn').onclick = () => {
   if (save.gift === today()) return;
   const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🪙');
-  const b = $('#giftBtn'); b.classList.remove('hide'); b.textContent = t().giftAd;
-  b.onclick = () => { b.disabled = true; Portal.rewarded(ok => { b.disabled = false; if (ok) { save.coins += g; store(); toast('+' + g + ' 🪙'); b.onclick = null; } else toast(t().noad); texts(); }); };
 };
 
 // ---------- Démarrage ----------
 (async () => {
-  await Portal.init();
+  await Socle.init();
   load();
-  LANG = save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
+  LANG = save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
   texts(); newRun();
-  Portal.loaded();
+
   requestAnimationFrame(loop);
 })();
 

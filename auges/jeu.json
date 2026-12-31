@@ -4,5 +4,7 @@
   "name": { "fr": "Cochons Affamés", "en": "Hungry Pigs" },
   "desc": { "fr": "Relie chaque cochon à son auge sans croiser", "en": "Connect each pig to its trough, no crossing" },
   "genre": "puzzle « relier les paires » contre la montre : chaque cochon jusqu'à son auge",
-  "ordre": 195
+  "ordre": 195,
+  "cat": "reflexion",
+  "record": { "cle": "auges_save", "unite": "" }
 }

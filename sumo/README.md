@@ -9,15 +9,3 @@ Adversaires de plus en plus lourds : Poulet Maigrichon, Mouton Moelleux, Bouc T�
 ## Progression
 - Améliorations : Riz au petit-déj (chaque tape pousse plus fort), Pieds ancrés (l'adversaire pousse moins), Gros bidon (une défaite de plus), Prime de tournoi (+20 % de pièces).
 - Costumes : ceinture dorée, chignon brochette, ninja lourd, grand champion, cochon cornichon.
-
-## Monétisation (via le moteur commun)
-- Pubs récompensées : continuer après la défaite (une fois par partie), doubler les pièces à la fin.
-- Pub entre deux parties toutes les 3 parties. Cadeau du jour.
-
-## Fiche portails
-**Description (EN)** : Become the sumo pig champion! Tap fast to push your opponent out of the ring, and when they get ready to charge, hold to brace and counter. Beat a chicken, a cow, a gorilla, an elephant, a robot and even a T-Rex!
-**Contrôles** : toucher / clic / Espace : tapoter pour pousser, maintenir pendant les charges.
-**Catégorie** : Sports / Casual. Tout public.
-
-## Zips
-`sh tools/build.sh [sortie]` fait les zips CrazyGames, Poki, GameDistribution et itch.io.

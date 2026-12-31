@@ -102,7 +102,7 @@ function update(A, dt) {
   const s = toS(p.x, p.y);
   if (hit) {
     let dmg = p.mine ? Math.round((22 + rnd(0, 6)) * (1 + A.lv('power') * 0.15)) : Math.round(14 + G.stage * 2.5 + rnd(0, 6));
-    if (hit === 2) { dmg *= 2; A.banner(A.t().head); if (p.mine) { A.run.coins += 3; Portal.happy(); } }
+    if (hit === 2) { dmg *= 2; A.banner(A.t().head); if (p.mine) { A.run.coins += 3; } }
     A.Snd.splat(); A.Snd.hit(); A.FX.shake = hit === 2 ? 14 : 8; A.FX.burst(s.x, s.y, ['#ff4f4f', '#ffd34f', '#fff', '#8ad06a'], 26, 320, 0.8, 6);
     A.FX.text(s.x, s.y - 40, '-' + dmg, '#ff6b6b', 34);
     if (p.mine) G.foe.hp -= dmg; else G.hp -= dmg;

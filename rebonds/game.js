@@ -162,7 +162,7 @@ function update(A, dt) {
   G.blocks = G.blocks.filter(b => !b.dead); G.items = G.items.filter(i => !i.got);
   if (G.queue === 0 && G.balls.length && G.balls.every(b => b.home)) {
     G.balls = []; G.lx = G.nextLx ?? G.lx; A.hint('');
-    if (G.combo >= 25) { A.banner(A.t().combo + ' x' + G.combo); Portal.happy(); }
+    if (G.combo >= 25) { A.banner(A.t().combo + ' x' + G.combo); }
     if (!G.blocks.length) { A.run.coins += 5; A.banner(A.t().perfect); A.Snd.win(); }
     newRow(A);
     if (G.phase === 'fly') G.phase = 'aim';

@@ -16,15 +16,3 @@ Toucher / cliquer les cartes.
 ## Progression
 - Améliorations : Gros chrono (+6 s au départ), Coup d'œil (cartes visibles plus longtemps au début), Sablier (+1 s par niveau), Tirelire (+20 % de pièces).
 - Dos de cartes : violet, ferme, or, minuit.
-
-## Monétisation (via le moteur commun)
-- Pubs récompensées : +20 s quand le chrono tombe à zéro (une fois par partie), doubler les pièces à la fin.
-- Pub entre deux parties toutes les 3 parties. Cadeau du jour.
-
-## Fiche portails
-**Description (EN)** : Match the pig pairs before time runs out! Peek at the cards, then find every pair of identical pigs. Chain combos for coins, avoid the mud card and keep an eye on the prankster pig who swaps cards behind your back.
-**Contrôles** : tap / click.
-**Catégorie** : Puzzle / Memory. Tout public.
-
-## Zips
-`sh tools/build.sh [sortie]` fait les zips CrazyGames, Poki, GameDistribution et itch.io.

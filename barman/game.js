@@ -79,7 +79,7 @@ function serve(gl) {
   else if (gl.q === 1) { G.combo = Math.max(0, G.combo - 1); msg(T.ok + ' +' + tip, gl.tx, gl.ty - 120 * A.K, '#ffcf3f'); A.Snd.coin(); }
   else { G.combo = 0; msg(T.low + ' +' + tip, gl.tx, gl.ty - 120 * A.K, '#ff6b6b'); A.Snd.oink(); }
   c.leave = 0.6; c.happy = gl.q; A.Snd.glug();
-  if (G.combo > 0 && G.combo % 8 === 0 && G.tipsy <= 0) { G.tipsy = 9; G.drunk++; A.banner(T.tipsy, T.tipsySub); Portal.happy(); }
+  if (G.combo > 0 && G.combo % 8 === 0 && G.tipsy <= 0) { G.tipsy = 9; G.drunk++; A.banner(T.tipsy, T.tipsySub); }
 }
 
 function newCustomer(s) {

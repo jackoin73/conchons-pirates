@@ -130,7 +130,6 @@ function sink(A, gaveUp) {
   const s = toScr(S(G.hole.x, G.hole.y));
   if (!gaveUp) { A.Snd.win(); A.FX.emo(s.x, s.y, G.strokes === 1 ? '🏆' : '⭐', G.strokes === 1 ? 8 : 4, 300, 1, 26); }
   A.banner(gaveUp ? '😬' : G.strokes === 1 ? T.ace : (T.names[String(clamp(d, -3, 2))] || '+' + d), '+' + pts + ' · +' + c + ' 🪙');
-  if (G.strokes === 1) Portal.happy();
   A.after(() => {
     if (A.state !== 'play' || !G) return;
     if (G.n < 8) loadHole(A, G.n + 1);

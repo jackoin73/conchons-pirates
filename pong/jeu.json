@@ -3,6 +3,8 @@
   "icon": "🏓",
   "name": { "fr": "Pong des Cochons", "en": "Pig Pong" },
   "desc": { "fr": "Lance la balle dans les gobelets d’un coup de doigt", "en": "Flick the ball into the cups" },
-  "genre": "adresse : lancer de balle de ping-pong dans des gobelets, la visée tremble à chaque gobelet (adultes)",
-  "adulte": true
+  "genre": "adresse : lancer de balle de ping-pong dans des gobelets, la visée tremble à chaque gobelet",
+  "adulte": true,
+  "cat": "soiree",
+  "record": { "cle": "po_save", "unite": " pts" }
 }

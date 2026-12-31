@@ -36,8 +36,8 @@ h1 span{color:#5ad16a}
   #result{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:16px;row-gap:6px;width:min(96vw,760px);align-items:center}
   #result>h2,#rPlace,#rRec{grid-column:1}
   #rRank{grid-column:1;grid-row:span 4}
-  #result .earn,#x2Btn,#result .row,#rNext,#rHome{grid-column:2}
+  #result .earn,#result .row,#rNext,#rHome{grid-column:2}
   #menu{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:16px;row-gap:6px;width:min(96vw,760px);align-items:center}
   #menu h1,#mSub,#mStats{grid-column:1}
-  #playBtn,#menu .row,#giftBtn,#moreBtn{grid-column:2}
+  #playBtn,#menu .row,#giftBtn,#hubBtn{grid-column:2}
 }

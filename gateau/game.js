@@ -51,7 +51,7 @@ G.down = (x, y) => {
   best.back = 0.01; G.slaps++; G.combo++; G.comboT = 1.2; G.best = Math.max(G.best, G.combo);
   const m = Math.min(5, 1 + Math.floor(G.combo / 5)); K.add(best.pts * m, t.x, t.y - 30);
   if (best.dog) K.snd.tone('square', 700, 500, 0.15, 0.15);
-  if (G.combo % 10 === 0) { K.coin(2, t.x, t.y); K.banner(G.combo + (K.lang === 'fr' ? ' CLAQUES !' : ' SLAPS!')); if (G.combo >= 20) Portal.happy(); }
+  if (G.combo % 10 === 0) { K.coin(2, t.x, t.y); K.banner(G.combo + (K.lang === 'fr' ? ' CLAQUES !' : ' SLAPS!')); }
   else if (Math.random() < 0.1) K.coin(1, t.x, t.y);
 };
 G.key = () => false;

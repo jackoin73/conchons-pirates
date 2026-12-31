@@ -12,15 +12,3 @@ Du curling avec des meules de fromage, en un doigt :
 ## Progression
 - Améliorations : Balai turbo (le balayage porte plus loin), Main sûre (visée et jauge plus lentes), Meule bonus (une meule de plus), Fromager généreux (+20 % de pièces).
 - Meules : emmental, brie, mimolette, bleu qui pue, pizza, donut.
-
-## Monétisation (via le moteur commun)
-- Pubs récompensées : une meule de plus à la fin (une fois par partie), doubler les pièces.
-- Pub entre deux parties toutes les 3 parties. Cadeau du jour.
-
-## Fiche portails
-**Description (EN)** : Curling, but with cheese! Lock your aim, hold for power, release to throw and tap like crazy to sweep. Bounce off your previous wheels, hit the bullseye and unlock brie, stinky blue cheese, pizza and donut wheels.
-**Contrôles** : toucher / clic / Espace : toucher pour viser, maintenir pour la force, tapoter pour balayer.
-**Catégorie** : Sports / Casual. Tout public.
-
-## Zips
-`sh tools/build.sh [sortie]` fait les zips CrazyGames, Poki, GameDistribution et itch.io.

@@ -83,7 +83,7 @@ function step(dt) {
     else if (o.ty === 'shroom') {
       o.dead = true; G.shrooms++; A.Snd.tone('sine', 300, 1200, 0.3, 0.2); A.fx(sx, sy, 16, `hsl(${Math.random() * 360},90%,60%)`, 260, 0.7, 4, 0);
       if (G.nirvana > 0) G.nirvana += 1;
-      else if (G.trip >= 4) { G.nirvana = 6; G.trip = 5; A.Snd.fanfare(); A.banner(T.nirvana, T.nirvanaSub); Portal.happy(); }
+      else if (G.trip >= 4) { G.nirvana = 6; G.trip = 5; A.Snd.fanfare(); A.banner(T.nirvana, T.nirvanaSub); }
       else { G.trip++; A.banner(T.tripUp(1 + G.trip)); }
       G.maxTrip = Math.max(G.maxTrip, G.nirvana > 0 ? 10 : 1 + G.trip);
     } else if (o.ty === 'water') { o.dead = true; G.waters++; A.Snd.glug(); G.trip = Math.max(0, G.trip - 1); endInv(); A.R.hearts = Math.min(A.R.hearts + 1, 3 + A.lv('hearts')); A.banner(T.water); }

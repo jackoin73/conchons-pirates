@@ -4,5 +4,7 @@
   "name": { "fr": "Boulangerie Ninja", "en": "Bakery Ninja" },
   "desc": { "fr": "Tranche les baguettes au vol, pas les chaussettes", "en": "Slice flying baguettes, not the smelly socks" },
   "genre": "jeu loufoque : trancher au doigt les viennoiseries lancées en l'air",
-  "ordre": 390
+  "ordre": 390,
+  "cat": "adresse",
+  "record": { "cle": "lf_boulangerie", "unite": "" }
 }

@@ -63,7 +63,7 @@ G.update = dt => {
       if (G.air > 0 && t.fx !== 'grow') continue;
       t.done = true;
       if (t.fx === 'hit') { chunk(); t.done = false; t.y += 0; t.hit = true; }
-      else if (t.fx === 'crush') { G.crushed++; K.add(t.pts * (G.size), t.x, t.y - 30); G.flat.push({ x: t.x, y: t.y, e: t.e }); K.snd.tone('square', 300, 60, 0.2, 0.2); K.snd.pop(); K.shake(4); if (G.crushed % 10 === 0) { K.banner(K.lang === 'fr' ? G.crushed + ' TOURISTES APLATIS !' : G.crushed + ' TOURISTS FLATTENED!'); Portal.happy(); } }
+      else if (t.fx === 'crush') { G.crushed++; K.add(t.pts * (G.size), t.x, t.y - 30); G.flat.push({ x: t.x, y: t.y, e: t.e }); K.snd.tone('square', 300, 60, 0.2, 0.2); K.snd.pop(); K.shake(4); if (G.crushed % 10 === 0) { K.banner(K.lang === 'fr' ? G.crushed + ' TOURISTES APLATIS !' : G.crushed + ' TOURISTS FLATTENED!'); } }
       else if (t.fx === 'eat') { K.pop(K.lang === 'fr' ? 'Grignoté !' : 'Nibbled!', t.x, t.y - 30, '#ff5a3a', 22); chunk(); }
       else if (t.fx === 'grow') { if (G.size < 4) { G.size++; K.snd.win(); K.pop(K.lang === 'fr' ? 'Miam !' : 'Yum!', t.x, t.y - 30, '#ffcf3f', 24); } else { K.coin(3, t.x, t.y); } }
       else if (t.fx === 'ramp') { G.air = 0.9; K.snd.jump(); K.add(10, t.x, t.y - 30); }

@@ -19,11 +19,11 @@ const TXT = {
     stats: (b, r) => `Record : ${b} pts · Parties : ${r}`, tap: 'Touche pour sauter (2× = double saut)', best: 'Record',
     upTitle: 'Améliorations', hatTitle: 'Chapeaux', back: 'Retour', go: 'Courir !', max: 'MAX', wear: 'Porter', worn: 'Porté',
     res: ['Pas mal, moussaillon !', 'Joli run !', 'Pirate légendaire !', 'Dieu du rhum !'], over: 'Plouf !', time: 'Temps écoulé !',
-    rec: 'NOUVEAU RECORD !', x2: '📺 Doubler les pièces', x2done: 'Pièces doublées !', again: 'Rejouer', home: 'Menu',
-    gift: g => `🎁 Cadeau du jour : ${g} 🪙`, giftAd: '📺 Doubler le cadeau', noad: 'Pub indisponible, réessaie plus tard.', demo: 'Publicité (démo)',
+    rec: 'NOUVEAU RECORD !', again: 'Rejouer', home: 'Menu',
+    gift: g => `🎁 Cadeau du jour : ${g} 🪙`,
     info: (m, b) => `Multiplicateur max : x${m} · Bouteilles : ${b}`,
-    reviveT: 'Encore un petit verre ?', reviveTx: 'Regarde une pub pour repartir avec un cœur.', reviveAd: '📺 Continuer', reviveNo: 'Non merci',
-    cuite: 'GROSSE CUITE !', cuiteSub: 'Invincible, x10 !', more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons',
+    reviveT: 'Encore un petit verre ?', reviveTx: 'Repars avec un cœur, une seule fois !', reviveAd: '❤️ Continuer', reviveNo: 'Non merci',
+    cuite: 'GROSSE CUITE !', cuiteSub: 'Invincible, x10 !', hub: '🏠 Tous les jeux',
     U: { hearts: ['Cœurs', 'Un cœur de plus au départ'], time: ['Sablier', '+3 secondes au départ'], magnet: ['Aimant', 'Attire les pièces de plus loin'], rum: ['Tonneau de rhum', 'Plus de bouteilles sur le chemin'] },
     Hn: { none: 'Tout nu', bandana: 'Bandana', pirate: 'Tricorne', crown: 'Couronne', viking: 'Casque viking', top: 'Haut-de-forme', chef: 'Toque', gold: 'Cochon en or' },
   },
@@ -34,11 +34,11 @@ const TXT = {
     stats: (b, r) => `Best: ${b} pts · Runs: ${r}`, tap: 'Tap to jump (2× = double jump)', best: 'Best',
     upTitle: 'Upgrades', hatTitle: 'Hats', back: 'Back', go: 'Run!', max: 'MAX', wear: 'Wear', worn: 'Worn',
     res: ['Not bad, deckhand!', 'Nice run!', 'Legendary pirate!', 'God of rum!'], over: 'Splash!', time: 'Time’s up!',
-    rec: 'NEW RECORD!', x2: '📺 Double coins', x2done: 'Coins doubled!', again: 'Play again', home: 'Menu',
-    gift: g => `🎁 Daily gift: ${g} 🪙`, giftAd: '📺 Double the gift', noad: 'No ad available, try again later.', demo: 'Advertisement (demo)',
+    rec: 'NEW RECORD!', again: 'Play again', home: 'Menu',
+    gift: g => `🎁 Daily gift: ${g} 🪙`,
     info: (m, b) => `Max multiplier: x${m} · Bottles: ${b}`,
-    reviveT: 'One more round?', reviveTx: 'Watch an ad to keep running with one heart.', reviveAd: '📺 Continue', reviveNo: 'No thanks',
-    cuite: 'TOTALLY SMASHED!', cuiteSub: 'Invincible, x10!', more: '🐷 More pig games', moreT: 'Pig games',
+    reviveT: 'One more round?', reviveTx: 'Keep running with one heart, just this once!', reviveAd: '❤️ Continue', reviveNo: 'No thanks',
+    cuite: 'TOTALLY SMASHED!', cuiteSub: 'Invincible, x10!', hub: '🏠 All games',
     U: { hearts: ['Hearts', 'One more heart at start'], time: ['Hourglass', '+3 seconds at start'], magnet: ['Magnet', 'Pulls coins from further away'], rum: ['Rum barrel', 'More bottles on the way'] },
     Hn: { none: 'Naked', bandana: 'Bandana', pirate: 'Tricorn', crown: 'Crown', viking: 'Viking helmet', top: 'Top hat', chef: 'Chef hat', gold: 'Golden pig' },
   },
@@ -53,14 +53,14 @@ const HATS = [['none', 0], ['bandana', 100], ['pirate', 400], ['crown', 1000], [
 
 let save = { coins: 0, best: 0, runs: 0, lv: { hearts: 0, time: 0, magnet: 0, rum: 0 }, hats: ['none'], hat: 'pirate', gift: '', snd: true, lang: '' };
 save.hats.push('pirate');
-function load() { try { const s = JSON.parse(Portal.get('rr_save') || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({ hearts: 0, time: 0, magnet: 0, rum: 0 }, s.lv); } } catch (e) {} }
-function store() { Portal.set('rr_save', JSON.stringify(save)); }
+function load() { try { const s = JSON.parse(Socle.get('rr_save') || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({ hearts: 0, time: 0, magnet: 0, rum: 0 }, s.lv); } } catch (e) {} }
+function store() { Socle.set('rr_save', JSON.stringify(save)); }
 
 // ---------- Son ----------
 const Snd = {
   ac: null, master: null,
   init() {
-    if (this.ac) { if (this.ac.state === 'suspended' && !Portal.busy) this.ac.resume(); return; }
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
     try {
       this.ac = new (window.AudioContext || window.webkitAudioContext)();
       this.master = this.ac.createGain(); this.master.gain.value = save.snd ? 0.5 : 0; this.master.connect(this.ac.destination);
@@ -94,7 +94,6 @@ const Snd = {
   cuite() { [392, 494, 587, 784, 988].forEach((f, i) => this.tone('square', f, f * 1.01, 0.12, 0.13, i * 0.06)); },
   buy() { [523, 659, 784, 1046].forEach((f, i) => this.tone('triangle', f, f, 0.12, 0.2, i * 0.07)); },
 };
-Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
 
 // ---------- Jeu ----------
 const GRAV = 1900, JUMP = 660, JUMP2 = 600; // PX : position du cochon à l'écran
@@ -196,7 +195,7 @@ function step(dt) {
       else if (it.ty === 'rum') {
         G.bottles++; Snd.glug(); fx(it.x, it.y, 10, '#b06a2a', 200, 0.5, 4);
         if (G.cuite > 0) G.cuite += 1.5;
-        else if (G.drunk >= 4) { G.cuite = 6; Snd.cuite(); banner(t().cuite, t().cuiteSub); Portal.happy(); }
+        else if (G.drunk >= 4) { G.cuite = 6; Snd.cuite(); banner(t().cuite, t().cuiteSub); }
         else { G.drunk++; banner('x' + (1 + G.drunk)); }
       }
     }
@@ -333,11 +332,11 @@ function hudUpdate() {
 }
 
 // ---------- Interface ----------
-const PANELS = ['#menu', '#shop', '#result', '#revive', '#more'];
+const PANELS = ['#menu', '#shop', '#result', '#revive'];
 const show = id => { for (const s of PANELS) $(s).classList.toggle('hide', s !== id); const play = !id; $('#hud').classList.toggle('hide', !play && G.state !== 'revive'); $('#hud2').classList.toggle('hide', !play && G.state !== 'revive'); };
 function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2600); }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-const giftAmt = () => 60 + Math.round(save.best / 100);
+const giftAmt = () => 120 + Math.round(save.best / 50);
 function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); return; } h.textContent = s; h.classList.remove('hide'); }
 
 function texts() {
@@ -346,12 +345,10 @@ function texts() {
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#hatBtn').textContent = T.hats;
   $('#mStats').textContent = T.stats(save.best, save.runs); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#adTxt').textContent = T.demo; $('#hBest').textContent = T.best + (LANG === 'fr' ? ' : ' : ': ') + save.best;
+  $('#hBest').textContent = T.best + (LANG === 'fr' ? ' : ' : ': ') + save.best;
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
-  $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
-  $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'runner', Portal.kind, LANG));
-  // Le bouton reste visible tant que le doublement du cadeau est possible (même après une pub ratée)
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); $('#giftBtn').textContent = g ? T.gift(giftAmt()) : T.giftAd;
+  $('#hubBtn').textContent = T.hub;
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); $('#giftBtn').textContent = T.gift(giftAmt());
   const can = UPS.some(([k]) => save.lv[k] < maxLv(k) && save.coins >= cost(k, save.lv[k]));
   for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
 }
@@ -388,50 +385,48 @@ function renderShop() {
   }
 }
 
-// ---------- Pause automatique : onglet caché ou iframe du portail qui perd le focus (Portal.onHide) ----------
+// ---------- Pause automatique : onglet caché ou fenêtre quittée (Socle.onHide) ----------
 // La boucle n'avance plus la partie ; un toucher ou une touche reprend, sans saut (chrono remis à zéro).
 let paused = false, wasPlaying = false;
 const PAUSABLE = ['run'];
 function pause() {
   if (paused || !PAUSABLE.includes(G.state)) return;
-  paused = true; wasPlaying = Portal.playing; Portal.gameplayStop(); $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
+  paused = true; wasPlaying = Socle.playing; Socle.stop(); $('#pauseOv').textContent = t().paused; $('#pauseOv').classList.remove('hide');
 }
 function resume() {
   if (!paused) return;
-  paused = false; last = performance.now(); $('#pauseOv').classList.add('hide'); if (wasPlaying) Portal.gameplayStart();
+  paused = false; last = performance.now(); $('#pauseOv').classList.add('hide'); if (wasPlaying) Socle.start();
 }
-Portal.onHide = pause;
+Socle.onHide = pause;
 $('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
 addEventListener('keydown', e => { if (!paused) return; e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) resume(); }, true);
 
-let runsSinceAd = 0;
 function start() {
-  if (Portal.busy) return; // jamais de partie derrière une pub
   paused = false; $('#pauseOv').classList.add('hide');
   Snd.init(); newRun(); G.state = 'run'; show(null); hint(t().tap); setTimeout(() => hint(''), 2200);
-  texts(); hudUpdate(); Portal.gameplayStart();
+  texts(); hudUpdate(); Socle.start();
 }
-function relaunch() { if (Portal.busy) return; runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
+const relaunch = () => start();
 
-let lastEarn = 0, endByTime = false;
+let endByTime = false;
 function gameOver(byTime) {
   if (G.state !== 'run') return;
   endByTime = byTime;
-  if (!byTime && !G.revived) { G.state = 'revive'; Portal.gameplayStop(); show('#revive'); $('#vAd').disabled = false; return; }
+  if (!byTime && !G.revived) { G.state = 'revive'; Socle.stop(); show('#revive'); return; }
   finish();
 }
 function finish() {
-  G.state = 'result'; Portal.gameplayStop(); hint(''); cv.style.filter = ''; $('#banner').classList.add('hide');
-  const sc = Math.floor(G.score), earned = G.coins + Math.floor(sc / 100);
-  lastEarn = earned; save.coins += earned; save.runs++;
-  const rec = sc > save.best; if (rec) { save.best = sc; Portal.happy(); }
+  G.state = 'result'; Socle.stop(); hint(''); cv.style.filter = ''; $('#banner').classList.add('hide');
+  const sc = Math.floor(G.score), earned = 2 * (G.coins + Math.floor(sc / 100));
+  save.coins += earned; save.runs++;
+  const rec = sc > save.best; if (rec) save.best = sc;
   store();
   const T = t();
   $('#rTitle').textContent = (endByTime ? T.time : T.over) + ' ' + T.res[sc > 20000 ? 3 : sc > 9000 ? 2 : sc > 3500 ? 1 : 0];
   $('#rScore').textContent = sc + ' pts'; $('#rCoins').textContent = earned;
   $('#rRec').textContent = T.rec; $('#rRec').classList.toggle('hide', !rec);
   $('#rInfo').textContent = T.info(G.maxMult, G.bottles);
-  $('#x2Btn').disabled = earned < 5; $('#x2Btn').textContent = T.x2;
+
   texts(); show('#result');
 }
 
@@ -454,40 +449,23 @@ $('#shopBack').onclick = () => { texts(); show(shopFrom); };
 $('#shopGo').onclick = relaunch;
 $('#rAgain').onclick = relaunch;
 $('#rHome').onclick = () => { G.state = 'menu'; texts(); show('#menu'); };
-$('#moreBtn').onclick = () => show('#more');
-$('#moreBack').onclick = () => show('#menu');
+$('#hubBtn').onclick = Socle.hub;
 $('#langBtn').onclick = () => { LANG = LANG === 'fr' ? 'en' : 'fr'; save.lang = LANG; store(); texts(); };
 $('#sndBtn').onclick = () => { save.snd = !save.snd; Snd.init(); Snd.setOn(save.snd); store(); texts(); };
 $('#vAd').onclick = () => {
-  $('#vAd').disabled = true;
-  Portal.rewarded(ok => {
-    if (ok && G.state === 'revive') { G.revived = true; G.hearts = 1; G.inv = 2.5; G.safe = 2.5; G.pig.y = 160; G.pig.vy = 0; G.pig.jumps = 1; G.obs.forEach(o => { if (Math.abs(o.x - G.x) < 400) o.dead = true; }); G.state = 'run'; show(null); Portal.gameplayStart(); }
-    else { $('#vAd').disabled = false; toast(t().noad); }
-  });
+  if (G.state === 'revive') { G.revived = true; G.hearts = 1; G.inv = 2.5; G.safe = 2.5; G.pig.y = 160; G.pig.vy = 0; G.pig.jumps = 1; G.obs.forEach(o => { if (Math.abs(o.x - G.x) < 400) o.dead = true; }); G.state = 'run'; show(null); Socle.start(); }
 };
 $('#vAd').addEventListener('click', () => $('#banner').classList.add('hide'));
-$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') { G.state = 'run'; finish(); } };
-$('#x2Btn').onclick = () => {
-  const b = $('#x2Btn'); b.disabled = true;
-  Portal.rewarded(ok => {
-    if (ok) { save.coins += lastEarn; store(); $('#rCoins').textContent = lastEarn * 2; b.textContent = t().x2done; Snd.buy(); texts(); }
-    else { b.disabled = false; toast(t().noad); }
-  });
-};
-$('#giftBtn').onclick = function claim() {
-  const b = $('#giftBtn');
-  if (save.gift !== today()) {
-    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); b.dataset.g = g; texts(); toast('+' + g + ' 🪙'); return;
-  }
-  if (!b.dataset.g) return;
-  b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok) { const g = +b.dataset.g; save.coins += g; b.dataset.g = ''; store(); toast('+' + g + ' 🪙'); } else toast(t().noad); texts(); });
+$('#vNo').onclick = () => { if (G.state === 'revive') { G.state = 'run'; finish(); } };
+$('#giftBtn').onclick = () => {
+  if (save.gift === today()) return;
+  const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🪙');
 };
 
 (async () => {
-  await Portal.init(); load();
-  LANG = save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
-  texts(); Portal.loaded(); requestAnimationFrame(loop);
+  await Socle.init(); load();
+  LANG = save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
+  texts(); requestAnimationFrame(loop);
 })();
 
 window.__game = { G, get save() { return save; }, start, jump, finish, texts };
