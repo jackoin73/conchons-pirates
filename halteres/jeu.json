@@ -1,0 +1,13 @@
+{
+  "id": "halteres",
+  "icon": "🏋️",
+  "name": {
+    "fr": "Haltéro Cochon",
+    "en": "Weightlifting Pig"
+  },
+  "desc": {
+    "fr": "Soulève des vaches, des voitures… et la Terre",
+    "en": "Lift cows, cars… and the Earth"
+  },
+  "genre": "sport en un doigt : tapoter pour soulever, garder la barre en équilibre"
+}
