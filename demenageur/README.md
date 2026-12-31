@@ -12,15 +12,3 @@ Glisser le doigt (on peut garder le doigt appuyé et enchaîner les pas), ou fl�
 ## Progression
 - Améliorations : Gros chrono (+6 s au départ), Sablier (+1 s par niveau), Tirelire (+20 % de pièces).
 - Costumes : chef de chantier, livreur, gros bras, roi du carton.
-
-## Monétisation (via le moteur commun)
-- Pubs récompensées : +20 s quand le chrono tombe à zéro (une fois par partie), doubler les pièces à la fin.
-- Pub entre deux parties toutes les 3 parties. Cadeau du jour.
-
-## Fiche portails
-**Description (EN)** : Help the piggy movers! Push the truffle crates onto the mud before the clock runs out. Pigs can only push, never pull, so think before you shove. Endless solvable levels, express bonuses and silly outfits.
-**Contrôles** : swipe / arrow keys.
-**Catégorie** : Puzzle / Casual. Tout public.
-
-## Zips
-`sh tools/build.sh [sortie]` fait les zips CrazyGames, Poki, GameDistribution et itch.io.

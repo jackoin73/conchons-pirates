@@ -1,5 +1,5 @@
-// Kit commun des « jeux loufoques » : écran, boucle, tactile, sons, menus, boutique de skins, pubs récompensées, FR/EN.
-// SOURCE UNIQUE : modifier commun/loufoque-kit.js puis lancer `sh outils/synchro.sh` pour le recopier dans chaque jeu.
+// Kit commun des « jeux loufoques » : écran, boucle, tactile, sons, menus, boutique de skins, FR/EN.
+// Chargé directement par chaque jeu (../commun/) : une modification ici profite à tous.
 // Un jeu appelle Kit.start({ ...config, game: { reset, update, draw, down, move, up, revive } }).
 // Le jeu travaille dans un repère fixe (vw × vh, 400 × 700 par défaut) ; K.vis donne la zone visible réelle pour remplir le fond.
 'use strict';
@@ -8,8 +8,8 @@ const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, parent) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } if (parent) parent.append(e); return e; };
 
 const CSS = `
-@font-face{font-family:'Lilita One';font-display:swap;src:url(fonts/lilita-one.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:700 900;font-display:swap;src:url(fonts/nunito.woff2) format('woff2')}
+@font-face{font-family:'Lilita One';font-display:swap;src:url(../commun/fonts/lilita-one.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700 900;font-display:swap;src:url(../commun/fonts/nunito.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;overflow:hidden;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:#2a1a10;touch-action:none}
 canvas{position:fixed;inset:0;display:block}
@@ -32,7 +32,7 @@ h2{font-family:'Lilita One',cursive;font-weight:400;font-size:32px;color:var(--a
 .mid{font-size:17px}
 .go{background:#5ad16a;color:#fff;box-shadow:0 5px 0 #2f8a3b;-webkit-text-stroke:.5px #1a4a20}
 .gift{background:#ffcf3f;box-shadow:0 5px 0 #b88a10}
-.adbtn{background:#3fa9ff;color:#fff;box-shadow:0 5px 0 #1f6ab0;font-size:17px}
+.bonus{background:#3fa9ff;color:#fff;box-shadow:0 5px 0 #1f6ab0;font-size:17px}
 .link{background:none;box-shadow:none;text-decoration:underline;color:#7a4a24;min-height:40px}
 .wallet{font-size:20px}
 .list{display:flex;flex-direction:column;gap:8px;text-align:left}
@@ -55,11 +55,6 @@ h2{font-family:'Lilita One',cursive;font-weight:400;font-size:32px;color:var(--a
 #banner{position:fixed;left:50%;top:22%;transform:translateX(-50%);font-family:'Lilita One',cursive;font-size:clamp(26px,8vw,44px);color:var(--ac2);-webkit-text-stroke:2px #3a2010;text-shadow:0 4px 0 #3a2010;pointer-events:none;text-align:center;white-space:nowrap;animation:kpop .4s;z-index:2}
 #banner small{display:block;font-size:.55em;color:#fff}
 @keyframes kpop{from{transform:translateX(-50%) scale(.3)}}
-#adov{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;z-index:9;color:#fff;text-align:center}
-#adov b{font-size:60px}
-#adov i{display:block;width:200px;height:8px;background:#fff3;border-radius:4px;margin-top:10px;position:relative;overflow:hidden}
-#adov i::after{content:'';position:absolute;inset:0;background:#3fa9ff;animation:kfill 2s linear forwards;transform-origin:left}
-@keyframes kfill{from{transform:scaleX(0)}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3a2010;color:#fff;padding:10px 16px;border-radius:14px;z-index:10;font-size:15px;max-width:90vw;text-align:center}
 .gamelink{text-decoration:none;color:inherit}
 @media (prefers-reduced-motion:reduce){.big,#hint,.rec{animation:none}}
@@ -69,15 +64,15 @@ h2{font-family:'Lilita One',cursive;font-weight:400;font-size:32px;color:var(--a
 
 const COMMON = {
   fr: { play: 'JOUER !', skins: '🎨 Skins', best: 'Record', stats: (b, r) => `Record : ${b} · Parties : ${r}`, back: 'Retour', wear: 'Choisir', worn: 'Choisi',
-    rec: 'NOUVEAU RECORD !', x2: '📺 Doubler les pièces', x2done: 'Pièces doublées !', again: 'Rejouer', home: 'Menu',
-    gift: g => `🎁 Cadeau du jour : ${g} 🪙`, noad: 'Pub indisponible, réessaie plus tard.', demo: 'Publicité (démo)',
-    reviveT: 'Deuxième chance ?', reviveTx: 'Regarde une pub pour continuer ta partie.', reviveAd: '📺 Continuer', reviveNo: 'Non merci',
-    more: '🎮 Autres jeux', moreT: 'Autres jeux', over: 'Perdu !', skinT: 'Skins', need: n => `Encore ${n} 🪙` },
+    rec: 'NOUVEAU RECORD !', again: 'Rejouer', home: 'Menu',
+    gift: g => `🎁 Cadeau du jour : ${g} 🪙`,
+    reviveT: 'Deuxième chance ?', reviveTx: 'Continue ta partie, une seule fois !', reviveAd: '❤️ Continuer', reviveNo: 'Non merci',
+    hub: '🏠 Tous les jeux', over: 'Perdu !', skinT: 'Skins', need: n => `Encore ${n} 🪙` },
   en: { play: 'PLAY!', skins: '🎨 Skins', best: 'Best', stats: (b, r) => `Best: ${b} · Games: ${r}`, back: 'Back', wear: 'Pick', worn: 'Picked',
-    rec: 'NEW RECORD!', x2: '📺 Double coins', x2done: 'Coins doubled!', again: 'Play again', home: 'Menu',
-    gift: g => `🎁 Daily gift: ${g} 🪙`, noad: 'No ad available, try again later.', demo: 'Advertisement (demo)',
-    reviveT: 'Second chance?', reviveTx: 'Watch an ad to keep playing.', reviveAd: '📺 Continue', reviveNo: 'No thanks',
-    more: '🎮 More games', moreT: 'More games', over: 'Game over!', skinT: 'Skins', need: n => `${n} 🪙 to go` },
+    rec: 'NEW RECORD!', again: 'Play again', home: 'Menu',
+    gift: g => `🎁 Daily gift: ${g} 🪙`,
+    reviveT: 'Second chance?', reviveTx: 'Keep playing, just this once!', reviveAd: '❤️ Continue', reviveNo: 'No thanks',
+    hub: '🏠 All games', over: 'Game over!', skinT: 'Skins', need: n => `${n} 🪙 to go` },
 };
 
 const K = {
@@ -86,13 +81,13 @@ const K = {
   parts: [], pops: [], shakeA: 0, ptr: { down: false, x: 0, y: 0 }, cx: null,
   rnd: (a, b) => a + Math.random() * (b - a), pick: a => a[Math.random() * a.length | 0], clamp: (v, a, b) => Math.max(a, Math.min(b, v)),
 };
-let cfg, G, cv, cx, DPR = 1, runsSinceAd = 0, deadT = 0, lastHud = '';
+let cfg, G, cv, cx, DPR = 1, deadT = 0, lastHud = '';
 
 // ---------- Son ----------
 const Snd = {
   ac: null, master: null, noise: null,
   init() {
-    if (this.ac) { if (this.ac.state === 'suspended' && !Portal.busy) this.ac.resume(); return; }
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
     try {
       this.ac = new (window.AudioContext || window.webkitAudioContext)();
       this.master = this.ac.createGain(); this.master.gain.value = K.save.snd ? 0.5 : 0; this.master.connect(this.ac.destination);
@@ -136,10 +131,10 @@ const Snd = {
 // ---------- Sauvegarde ----------
 function load() {
   K.save = { coins: 0, best: 0, runs: 0, skins: [cfg.skins[0].id], skin: cfg.skins[0].id, gift: '', snd: true, lang: '', extra: {} };
-  try { const s = JSON.parse(Portal.get(cfg.key) || 'null'); if (s) Object.assign(K.save, s); } catch (e) {}
+  try { const s = JSON.parse(Socle.get(cfg.key) || 'null'); if (s) Object.assign(K.save, s); } catch (e) {}
   K.extra = K.save.extra = K.save.extra || {}; K.skin = K.save.skin;
 }
-function store() { Portal.set(cfg.key, JSON.stringify(K.save)); }
+function store() { Socle.set(cfg.key, JSON.stringify(K.save)); }
 
 // ---------- Écran ----------
 function resize() {
@@ -204,16 +199,14 @@ function build() {
 <div id="hud" class="hide"><div class="pill"><b id="hScore">0</b><small id="hBest"></small></div><div class="pill extra hide" id="hExtra"></div><div class="pill coins">🪙 <b id="hCoins">0</b></div></div>
 <div id="hint" class="hide"></div><div id="banner" class="hide"></div>
 <section id="menu" class="panel"><h1 id="mTitle"></h1><p id="mSub" class="sub"></p><p id="mHow" class="how"></p><p id="mStats" class="stats"></p>
- <button id="playBtn" class="big"></button><div class="row"><button id="skinBtn" class="mid"></button><button id="moreBtn" class="mid hide"></button></div>
+ <button id="playBtn" class="big"></button><div class="row"><button id="skinBtn" class="mid"></button><button id="hubBtn" class="mid"></button></div>
  <button id="giftBtn" class="gift hide"></button><div class="row small"><button id="langBtn">EN</button><button id="sndBtn">🔊</button></div></section>
 <section id="shop" class="panel hide"><h2 id="shopT"></h2><p class="wallet">🪙 <b id="sCoins">0</b></p><div id="shopList" class="list"></div><div class="row"><button id="shopBack" class="mid"></button><button id="shopGo" class="mid go"></button></div></section>
-<section id="revive" class="panel hide"><h2 id="vTitle"></h2><p id="vTxt" class="sub"></p><button id="vAd" class="adbtn"></button><button id="vNo" class="link"></button></section>
-<section id="result" class="panel hide"><h2 id="rTitle"></h2><p class="bigdist" id="rScore"></p><p id="rRec" class="rec hide"></p><p id="rInfo" class="goal"></p><p class="earn">🪙 +<b id="rCoins">0</b></p>
- <button id="x2Btn" class="adbtn"></button><div class="row"><button id="rSkin" class="mid"></button><button id="rAgain" class="mid go"></button></div><button id="rHome" class="link"></button></section>
-<section id="more" class="panel hide"><h2 id="moreT"></h2><div id="moreList" class="list"></div><button id="moreBack" class="mid"></button></section>
-<div id="adov" class="hide"><div><b>📺</b><p id="adTxt"></p><i></i></div></div><div id="toast" class="hide"></div>`);
+<section id="revive" class="panel hide"><h2 id="vTitle"></h2><p id="vTxt" class="sub"></p><button id="vAd" class="bonus"></button><button id="vNo" class="link"></button></section>
+<section id="result" class="panel hide"><h2 id="rTitle"></h2><p class="bigdist" id="rScore"></p><p id="rRec" class="rec hide"></p><p id="rInfo" class="goal"></p><p class="earn">🪙 +<b id="rCoins">0</b></p><div class="row"><button id="rSkin" class="mid"></button><button id="rAgain" class="mid go"></button></div><button id="rHome" class="link"></button></section>
+<div id="toast" class="hide"></div>`);
 }
-const PANELS = ['#menu', '#shop', '#revive', '#result', '#more'];
+const PANELS = ['#menu', '#shop', '#revive', '#result'];
 function show(id) { for (const p of PANELS) $(p).classList.toggle('hide', p !== id); $('#hud').classList.toggle('hide', K.state !== 'play' && K.state !== 'dead'); }
 const L = o => (o && typeof o === 'object' && !Array.isArray(o) && (o.fr !== undefined || o.en !== undefined)) ? (o[K.lang] ?? o.fr) : o;
 const fmt = v => cfg.fmt ? cfg.fmt(v) : String(Math.floor(v));
@@ -226,15 +219,14 @@ function texts() {
   const [a, bb] = L(cfg.title).split('|'); const h = $('#mTitle'); h.textContent = a; if (bb) el('span', { text: bb }, h);
   $('#mSub').textContent = L(cfg.sub); $('#mHow').textContent = L(cfg.how);
   $('#mStats').textContent = K.T.stats(fmt(K.save.best), K.save.runs);
-  $('#playBtn').textContent = L(cfg.playTxt) || K.T.play; $('#skinBtn').textContent = K.T.skins; $('#moreBtn').textContent = K.T.more;
+  $('#playBtn').textContent = L(cfg.playTxt) || K.T.play; $('#skinBtn').textContent = K.T.skins; $('#hubBtn').textContent = K.T.hub;
   $('#langBtn').textContent = K.lang === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = K.save.snd ? '🔊' : '🔇';
   const gb = $('#giftBtn'); gb.classList.toggle('hide', K.save.gift === today()); gb.textContent = K.T.gift(giftAmt());
   $('#shopT').textContent = K.T.skinT; $('#shopBack').textContent = K.T.back; $('#shopGo').textContent = K.T.again;
   $('#vTitle').textContent = K.T.reviveT; $('#vTxt').textContent = L(cfg.reviveTxt) || K.T.reviveTx; $('#vAd').textContent = K.T.reviveAd; $('#vNo').textContent = K.T.reviveNo;
-  $('#x2Btn').textContent = K.T.x2; $('#rSkin').textContent = K.T.skins; $('#rAgain').textContent = K.T.again; $('#rHome').textContent = K.T.home;
-  $('#moreT').textContent = K.T.moreT; $('#moreBack').textContent = K.T.back; $('#adTxt').textContent = K.T.demo;
+  $('#rSkin').textContent = K.T.skins; $('#rAgain').textContent = K.T.again; $('#rHome').textContent = K.T.home;
+
   $('#hBest').textContent = K.T.best + ' ' + fmt(K.save.best);
-  $('#moreBtn').classList.toggle('hide', !(typeof renderPigGames === 'function' && renderPigGames($('#moreList'), cfg.id, Portal.kind, K.lang)));
   if (G.texts) G.texts();
 }
 function shop() {
@@ -257,29 +249,29 @@ function hud() {
 // ---------- Déroulement ----------
 function start() {
   Snd.init(); K.score = 0; K.coins = 0; K.t = 0; K.revived = false; K.parts = []; K.pops = []; K.state = 'play';
-  G.reset(); show(null); texts(); hud(); Portal.gameplayStart();
+  G.reset(); show(null); texts(); hud(); Socle.start();
   K.hint(L(cfg.hint) || L(cfg.how)); clearTimeout(start.h); start.h = setTimeout(() => K.hint(''), 2600);
 }
-function relaunch() { runsSinceAd++; if (runsSinceAd >= 3) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
+const relaunch = () => start();
 K.over = (canRevive = true) => {
   if (K.state !== 'play') return;
-  K.state = 'dead'; deadT = 0; K.canRevive = canRevive && !K.revived && cfg.revive !== false; Portal.gameplayStop(); K.hint('');
+  K.state = 'dead'; deadT = 0; K.canRevive = canRevive && !K.revived && cfg.revive !== false; Socle.stop(); K.hint('');
 };
 function afterDeath() {
-  if (K.canRevive && K.t > 6) { K.state = 'revive'; show('#revive'); $('#vAd').disabled = false; }
+  if (K.canRevive && K.t > 6) { K.state = 'revive'; show('#revive'); }
   else finish();
 }
 function finish() {
-  K.state = 'result'; Portal.gameplayStop(); $('#banner').classList.add('hide');
-  const sc = Math.floor(K.score), earned = K.coins + Math.floor(sc * (cfg.coinRate ?? 0.1));
-  const rec = sc > K.save.best && sc > 0; if (rec) { K.save.best = sc; Portal.happy(); Snd.win(); } else Snd.lose();
+  K.state = 'result'; Socle.stop(); $('#banner').classList.add('hide');
+  const sc = Math.floor(K.score), earned = 2 * (K.coins + Math.floor(sc * (cfg.coinRate ?? 0.1)));
+  const rec = sc > K.save.best && sc > 0; if (rec) { K.save.best = sc; Snd.win(); } else Snd.lose();
   K.save.coins += earned; K.save.runs++; store();
   $('#rTitle').textContent = G.title ? G.title() : K.T.over; $('#rScore').textContent = fmt(sc); $('#rRec').textContent = K.T.rec; $('#rRec').classList.toggle('hide', !rec);
   $('#rInfo').textContent = (G.info ? G.info() + ' · ' : '') + K.T.best + ' ' + fmt(K.save.best);
-  $('#rCoins').textContent = earned; const x2 = $('#x2Btn'); x2.dataset.e = earned; x2.disabled = false; x2.textContent = K.T.x2; x2.classList.toggle('hide', earned <= 0);
+  $('#rCoins').textContent = earned;
   show('#result'); texts();
 }
-K.finish = () => { if (K.state === 'play' || K.state === 'dead') { K.state = 'dead'; K.canRevive = false; deadT = 9; Portal.gameplayStop(); } };
+K.finish = () => { if (K.state === 'play' || K.state === 'dead') { K.state = 'dead'; K.canRevive = false; deadT = 9; Socle.stop(); } };
 
 function loop(now) {
   requestAnimationFrame(loop);
@@ -310,7 +302,7 @@ function wire() {
   addEventListener('keydown', e => {
     if (e.repeat) return; Snd.init();
     if (K.state === 'play' && G.key) { if (G.key(e.code, true) !== false) e.preventDefault(); }
-    else if ((e.code === 'Space' || e.code === 'Enter') && (K.state === 'menu' || K.state === 'result') && !$('#adov').offsetParent) { e.preventDefault(); K.state === 'menu' ? start() : relaunch(); }
+    else if ((e.code === 'Space' || e.code === 'Enter') && (K.state === 'menu' || K.state === 'result')) { e.preventDefault(); K.state === 'menu' ? start() : relaunch(); }
   });
   addEventListener('keyup', e => { if (K.state === 'play' && G.key) G.key(e.code, false); });
   addEventListener('blur', () => { K.ptr.down = false; if (K.state === 'play' && G.up) G.up(K.ptr.x, K.ptr.y); });
@@ -319,33 +311,27 @@ function wire() {
   $('#skinBtn').onclick = () => { shop(); show('#shop'); }; $('#rSkin').onclick = () => { shop(); show('#shop'); };
   $('#shopBack').onclick = () => { if (K.state === 'result') show('#result'); else { show('#menu'); texts(); } };
   $('#rHome').onclick = () => { K.state = 'menu'; G.reset(); show('#menu'); texts(); };
-  $('#moreBtn').onclick = () => show('#more'); $('#moreBack').onclick = () => show('#menu');
+  $('#hubBtn').onclick = Socle.hub;
   $('#langBtn').onclick = () => { K.lang = K.save.lang = K.lang === 'fr' ? 'en' : 'fr'; store(); texts(); };
   $('#sndBtn').onclick = () => { K.save.snd = !K.save.snd; store(); Snd.init(); Snd.setOn(K.save.snd); texts(); };
-  $('#vAd').onclick = () => { const b = $('#vAd'); b.disabled = true; Portal.rewarded(ok => {
-    if (ok && K.state === 'revive') { K.revived = true; K.state = 'play'; show(null); G.revive(); Portal.gameplayStart(); }
-    else { b.disabled = false; if (!ok) toast(K.T.noad); } }); };
+  $('#vAd').onclick = () => { if (K.state === 'revive') { K.revived = true; K.state = 'play'; show(null); G.revive(); Socle.start(); } };
   $('#vNo').onclick = finish;
-  $('#x2Btn').onclick = () => { const b = $('#x2Btn'); b.disabled = true; Portal.rewarded(ok => {
-    if (ok && b.dataset.e) { const e = +b.dataset.e; K.save.coins += e; store(); $('#rCoins').textContent = e * 2; b.dataset.e = ''; b.textContent = K.T.x2done; Snd.coin(); }
-    else { b.disabled = false; toast(K.T.noad); } }); };
-  $('#giftBtn').onclick = () => { K.save.gift = today(); K.save.coins += giftAmt(); store(); Snd.win(); toast('+' + giftAmt() + ' 🪙'); texts(); };
-  Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
+  $('#giftBtn').onclick = () => { if (K.save.gift === today()) return; const g = giftAmt(); K.save.gift = today(); K.save.coins += g; store(); Snd.win(); toast('+' + g + ' 🪙'); texts(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) loop.last = 0; });
-  // Onglet caché ou iframe sans focus : pause (son coupé par portal.js)
-  Portal.onHide = () => {
+  // Onglet caché ou fenêtre quittée : pause (son coupé par socle.js)
+  Socle.onHide = () => {
     if (K.state !== 'play' || K.paused) return;
-    K.paused = true; K.ptr.down = false; if (G.up) G.up(K.ptr.x, K.ptr.y); Portal.gameplayStop();
-    Portal.pauseOverlay(K.lang, () => { K.paused = false; loop.last = 0; Portal.gameplayStart(); });
+    K.paused = true; K.ptr.down = false; if (G.up) G.up(K.ptr.x, K.ptr.y); Socle.stop();
+    Socle.pauseOverlay(K.lang, () => { K.paused = false; loop.last = 0; Socle.start(); });
   };
 }
 
 K.start = async c => {
   cfg = c; G = c.game; K.vw = c.vw || 400; K.vh = c.vh || 700;
   build(); resize(); wire();
-  await Portal.init(); load();
-  K.lang = K.save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
-  if (G.init) G.init(); G.reset(); texts(); show('#menu'); Portal.loaded(); requestAnimationFrame(loop);
+  await Socle.init(); load();
+  K.lang = K.save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
+  if (G.init) G.init(); G.reset(); texts(); show('#menu'); requestAnimationFrame(loop);
   window.__kit = K; K.G = G;
 };
 K.L = L;

@@ -12,15 +12,3 @@ Toucher un cochon : banc → plateau de droite → plateau de gauche (dès le ni
 ## Progression
 - Améliorations : Gros chrono (+6 s au départ), Sablier (+1 s par niveau), Tirelire (+20 % de pièces).
 - Balances : laiton, argent, bois, rose bonbon.
-
-## Monétisation (via le moteur commun)
-- Pubs récompensées : +20 s quand le chrono tombe à zéro (une fois par partie), doubler les pièces à la fin.
-- Pub entre deux parties toutes les 3 parties. Cadeau du jour.
-
-## Fiche portails
-**Description (EN)** : Balance the scales with pigs! Each pig shows its weight: pick the right ones to match the mystery object, then use both sides of the scales to add and subtract. A quick mental math puzzle against the clock.
-**Contrôles** : tap / click.
-**Catégorie** : Puzzle / Math. Tout public.
-
-## Zips
-`sh tools/build.sh [sortie]` fait les zips CrazyGames, Poki, GameDistribution et itch.io.

@@ -40,3 +40,5 @@ h1 span{font-size:.75em}
   .wheel{width:min(280px,calc(100vh - 175px));height:min(280px,calc(100vh - 175px))}
   #bomb{font-size:90px}
 }
+#cHome.ask{background:#ff6b6b;color:#fff}
+#toast{pointer-events:none}

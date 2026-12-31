@@ -134,7 +134,7 @@ function resolve(A, r, c) {
   // tableau vide ?
   if (!G.grid.some(row => row && row.some(x => x))) {
     G.cleared++; const c = Math.round((10 + G.level * 3) * (1 + A.lv('gold') * 0.2)); A.run.coins += c; A.run.score += 100;
-    A.banner(A.t().clear, '+' + c + ' 🪙'); A.Snd.win(); Portal.happy(); G.phase = 'clear';
+    A.banner(A.t().clear, '+' + c + ' 🪙'); A.Snd.win(); G.phase = 'clear';
     A.after(() => { if (A.state === 'play' && G) nextBoard(A); }, 1300); return;
   }
   if (G.grid.some((row, ri) => ri >= MAXR && row && row.some(x => x))) { G.phase = 'dead'; A.Snd.lose(); A.FX.shake = 12; A.after(() => A.die(), 600); return; }

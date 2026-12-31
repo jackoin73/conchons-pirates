@@ -1,13 +1,9 @@
 {
   "id": "lancer-saucisse",
   "icon": "🌭",
-  "name": {
-    "fr": "Lancer de Saucisse",
-    "en": "Sausage Throw"
-  },
-  "desc": {
-    "fr": "Le javelot, mais avec une saucisse",
-    "en": "Javelin, but with a sausage"
-  },
-  "genre": "sport en un doigt : tapoter pour courir, viser, lancer une saucisse le plus loin possible"
+  "name": { "fr": "Lancer de Saucisse", "en": "Sausage Throw" },
+  "desc": { "fr": "Le javelot, mais avec une saucisse", "en": "Javelin, but with a sausage" },
+  "genre": "sport en un doigt : tapoter pour courir, viser, lancer une saucisse le plus loin possible",
+  "cat": "sport",
+  "record": { "cle": "lancer-saucisse_save", "unite": " m" }
 }

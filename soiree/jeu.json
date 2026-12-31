@@ -1,15 +1,11 @@
 {
   "id": "soiree",
   "icon": "🥴",
-  "name": {
-    "fr": "Retour de Soirée",
-    "en": "Drunk Way Home"
-  },
-  "desc": {
-    "fr": "Rentre chez toi bourré sans tomber",
-    "en": "Stagger home without falling"
-  },
-  "genre": "équilibre arcade : rentrer bourré à 4 h du matin (adultes, voir son README pour les portails)",
+  "name": { "fr": "Retour de Soirée", "en": "Drunk Way Home" },
+  "desc": { "fr": "Rentre chez toi bourré sans tomber", "en": "Stagger home without falling" },
+  "genre": "équilibre arcade : rentrer bourré à 4 h du matin",
   "ordre": 110,
-  "adulte": true
+  "adulte": true,
+  "cat": "soiree",
+  "record": { "cle": "so_save", "unite": " pts" }
 }

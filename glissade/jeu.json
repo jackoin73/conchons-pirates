@@ -1,14 +1,10 @@
 {
   "id": "glissade",
   "icon": "🧊",
-  "name": {
-    "fr": "Cochon sur Glace",
-    "en": "Pig on Ice"
-  },
-  "desc": {
-    "fr": "Puzzle express : fais glisser le cochon dans la boue",
-    "en": "Speed puzzle: slide the pig into the mud"
-  },
+  "name": { "fr": "Cochon sur Glace", "en": "Pig on Ice" },
+  "desc": { "fr": "Puzzle express : fais glisser le cochon dans la boue", "en": "Speed puzzle: slide the pig into the mud" },
   "genre": "puzzle express contre la montre : faire glisser le cochon jusqu'à la boue",
-  "ordre": 180
+  "ordre": 180,
+  "cat": "reflexion",
+  "record": { "cle": "glissade_save", "unite": "" }
 }

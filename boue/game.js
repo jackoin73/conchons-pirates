@@ -80,7 +80,7 @@ function capture(e) {
   while (q.length) { const c = q.pop(), x = c % N, y = c / N | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= N || Y >= N) continue; const k = idx(X, Y); if (!seen[k] && G.own[k] !== id) { seen[k] = 1; q.push(k); } } }
   let gained = 0;
   for (let i = 0; i < N * N; i++) if (!seen[i] && G.own[i] !== id) { G.own[i] = id; gained++; if (G.trail[i] && G.trail[i] !== id) { const v = G.ents.find(o => o.id === G.trail[i]); if (v) kill(v, e); } }
-  if (e.me) { const p = pct(1); A.run.score = Math.floor(p); A.Snd.up(); A.FX.text(A.W / 2, A.H / 2 - 60, '+' + (gained + e.trailN) + ' 🟫', '#fff', 26);  if (p >= 50 && !G.won) { G.won = true; A.banner(A.t().win); Portal.happy(); } }
+  if (e.me) { const p = pct(1); A.run.score = Math.floor(p); A.Snd.up(); A.FX.text(A.W / 2, A.H / 2 - 60, '+' + (gained + e.trailN) + ' 🟫', '#fff', 26);  if (p >= 50 && !G.won) { G.won = true; A.banner(A.t().win); } }
   e.trailN = 0;
 }
 

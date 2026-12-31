@@ -56,7 +56,7 @@ function boom(b) {
     }
   }
   for (const it of G.items) if (!it.dead && Math.hypot(it.x - b.tx, it.y - b.ty) < b.r + 16) { it.dead = true; G.mega = 3; K.snd.win(); K.banner('🌶️ MEGA ATCHOUM x3'); }
-  if (n >= 3) { K.pop('COMBO x' + n + ' !', b.tx, b.ty - 40, '#ffcf3f', 30); Portal.happy(); K.coin(n); }
+  if (n >= 3) { K.pop('COMBO x' + n + ' !', b.tx, b.ty - 40, '#ffcf3f', 30); K.coin(n); }
   G.best = Math.max(G.best, n);
 }
 G.update = dt => {

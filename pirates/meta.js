@@ -31,21 +31,7 @@ function readProfile(txt) {
 const profile = readProfile((() => { try { return localStorage.getItem(PROFILE_KEY); } catch (e) { return null; } })());
 function saveProfile() {
   const txt = JSON.stringify(profile);
-  if (Ads.cloud) { try { Ads.cloud.setItem(PROFILE_KEY, txt); return; } catch (e) { Ads.cloud = null; } }
   try { localStorage.setItem(PROFILE_KEY, txt); } catch (e) { /* rien */ }
-}
-// Sur CrazyGames, la sauvegarde passe par leur module Data (lié au compte du joueur), appelé quand le SDK est prêt.
-// Leur sauvegarde l'emporte ; s'il n'y en a pas encore, on y dépose le profil local.
-function useCloudSave(data) {
-  let txt;
-  try { txt = data.getItem(PROFILE_KEY); } catch (e) { return; } // module désactivé : on reste en local
-  Ads.cloud = data;
-  if (!txt) { saveProfile(); return; }
-  const p = readProfile(txt);
-  for (const k of Object.keys(profile)) delete profile[k];
-  Object.assign(profile, p);
-  if (typeof game !== 'undefined' && profile.tutoDone) game.tuto = null;
-  refreshWallet();
 }
 
 // ---------- Cosmétiques ----------
@@ -182,7 +168,6 @@ function openDailyChest() {
   profile.lastChest = todayKey();
   const reward = 200 + profile.streak * 100 + Math.floor(Math.random() * 150);
   profile.coins += reward;
-  profile.chestReward = reward;
   saveProfile();
   toast('🎁', 'Coffre du jour (série ' + profile.streak + ' j)', '+' + reward + ' 🪙');
   if (typeof Sound !== 'undefined') Sound.pickup();
@@ -199,17 +184,6 @@ function renderDaily() {
   chest.disabled = !dailyChestReady();
   chest.onclick = openDailyChest;
   box.appendChild(chest);
-  // pub récompensée : doubler le coffre du jour (une fois par jour)
-  if (!dailyChestReady() && profile.chestDoubled !== todayKey() && profile.chestReward && typeof Ads !== 'undefined' && Ads.available()) {
-    const dbl = document.createElement('button');
-    dbl.className = 'adbtn';
-    dbl.innerHTML = '📺 Regarder une pub : doubler le coffre <b>+' + profile.chestReward + ' 🪙</b>';
-    dbl.onclick = () => Ads.rewarded(() => {
-      profile.coins += profile.chestReward; profile.chestDoubled = todayKey(); saveProfile();
-      toast('🎁', 'Coffre doublé !', '+' + profile.chestReward + ' 🪙'); refreshWallet(); renderDaily();
-    }, () => toast('📺', 'Pas de pub disponible', 'Réessaie un peu plus tard'));
-    box.appendChild(dbl);
-  }
   profile.daily.missions.forEach((m, i) => {
     const row = document.createElement('div'); row.className = 'mission' + (m.claimed ? ' done' : '');
     const t = document.createElement('span'); t.textContent = MISSION_POOL.find(p => p.id === m.id).txt(m.goal);
@@ -225,6 +199,9 @@ function renderDaily() {
   });
 }
 
+// contenu déjanté (gore, joints, mode GAB) : activé d'office, à couper dans les réglages
+function isWild() { try { const v = localStorage.getItem('cp_wild'); return v === null ? true : JSON.parse(v); } catch (e) { return true; } }
+
 // ---------- Codes secrets ----------
 const CHEATS = {
   GROUIK: () => { profile.coins += 100000; return '+100 000 doublons'; },
@@ -239,7 +216,6 @@ const CHEATS = {
   RAZ: () => { localStorage.removeItem(PROFILE_KEY); setTimeout(() => location.reload(), 600); return 'Profil remis à zéro'; },
 };
 function tryCheat(code) {
-  if (STRICT) return false;
   const c = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
   const fn = CHEATS[c];
   if (!fn) { toast('❌', 'Code inconnu', ''); return false; }
@@ -288,8 +264,6 @@ const ACHIEVEMENTS = [
   { id: 'untouched', ic: '🛡️', name: 'Intouchable', desc: 'Finir une vague sans dégâts', coins: 400 },
 ];
 
-// succès liés aux joints : impossibles à obtenir sur les portails tout public
-if (STRICT) for (const id of ['rasta', 'badtrip', 'cocktail']) ACHIEVEMENTS.splice(ACHIEVEMENTS.findIndex(a => a.id === id), 1);
 for (const a of ACHIEVEMENTS) { a.coins = (a.coins || 0) + (a.gems || 0) * 40; a.gems = 0; }
 
 function unlock(id) {

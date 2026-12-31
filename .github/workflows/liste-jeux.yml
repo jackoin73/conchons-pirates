@@ -1,5 +1,5 @@
-# Après chaque fusion sur main : régénère la liste des jeux (commun/games.js, copies dans chaque jeu,
-# tableau du README) à partir des <dossier>/jeu.json, et l'enregistre sur main.
+# Après chaque fusion sur main : réécrit le menu des jeux, le tableau du README et les aperçus de liens
+# à partir des <dossier>/jeu.json, et l'enregistre sur main.
 # Grâce à ça, une PR de jeu ne touche que son propre dossier : plus de conflits entre PR.
 name: Liste des jeux
 on:

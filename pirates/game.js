@@ -41,8 +41,6 @@ function applyWild() {
   opts.wild = isWild();
   document.body.classList.toggle('safe', !opts.wild);
   $('optWild').checked = opts.wild;
-  // sur un portail, l'interrupteur reste caché tant que le code secret n'a pas été tapé
-  $('optWildRow').classList.toggle('hidden', PORTAL && !opts.wild);
   if (typeof refreshName === 'function') refreshName();
 }
 $('optDrunk').checked = opts.drunk;
@@ -2431,15 +2429,13 @@ function gameOver() {
   const g0 = goals.find(g => g[0] > profile.coins);
   if (goals.length && goals[0][0] <= profile.coins) $('overText').innerHTML += `<div class="full goal">🛒 ${T('Tu peux débloquer')} ${T(goals[0][1])}${LANG === 'fr' ? ' !' : '!'}</div>`;
   else if (g0) $('overText').innerHTML += `<div class="full goal">🎯 ${T('Encore')} ${(g0[0] - profile.coins).toLocaleString(LOCALE)} 🪙 ${T('pour débloquer')} ${T(g0[1])}</div>`;
-  if (record) Ads.happy();
   $('tuto').className = 'hidden';
   showOnly('over');
-  renderAdOffers();
+  renderOffers();
 }
 
-// ---------- Offres après la mort : continuer, doubler le butin ----------
+// ---------- Après la mort : continuer contre des doublons ----------
 function continueCost() { return Math.round((800 + game.wave * 250) / 50) * 50; }
-function adFail() { toast('📺', 'Pas de pub disponible', 'Réessaie un peu plus tard'); }
 function doContinue() {
   const P = game.player;
   if (!P || game.state !== 'over') return;
@@ -2451,32 +2447,20 @@ function doContinue() {
   Sound.bigBoom(1); shake(12);
   announce('🏴‍☠️ DE RETOUR !', '#9be564');
 }
-function renderAdOffers() {
-  const box = $('adOffers'); if (!box) return;
+function renderOffers() {
+  const box = $('offers');
   box.innerHTML = '';
   const add = (html, cls, fn, disabled) => { const b = document.createElement('button'); b.className = cls; b.innerHTML = html; b.disabled = !!disabled; b.onclick = fn; box.appendChild(b); };
   const P = game.player;
   // une seule seconde chance par partie, et seulement si le navire a coulé
   if (P && P.dead && !game.continued) {
-    if (Ads.available()) add('📺 Pub : <b>continuer la partie</b>', 'adbtn', () => Ads.rewarded(doContinue, adFail));
     const cost = continueCost();
     add('🪙 Continuer pour <b>' + cost.toLocaleString(LOCALE) + '</b>', 'coinbtn', () => {
       if (profile.coins < cost) { toast('🪙', 'Pas assez de doublons', ''); return; }
       profile.coins -= cost; saveProfile(); refreshWallet(); doContinue();
     }, profile.coins < cost);
   }
-  if (!game.doubled && game.lastEarned > 0 && Ads.available()) {
-    add('📺 Pub : <b>doubler le butin (+' + game.lastEarned.toLocaleString(LOCALE) + ' 🪙)</b>', 'adbtn', () => Ads.rewarded(() => {
-      game.doubled = true; profile.coins += game.lastEarned; saveProfile(); refreshWallet();
-      toast('💰', 'Butin doublé !', '+' + game.lastEarned.toLocaleString(LOCALE) + ' 🪙');
-      renderAdOffers();
-    }, adFail));
-  }
   box.classList.toggle('hidden', !box.children.length);
-}
-function refreshAdButtons() {
-  if (game.state === 'over') renderAdOffers();
-  if (game.state === 'menu') renderDaily();
 }
 function toMenu() {
   game.state = 'menu';
@@ -2497,7 +2481,7 @@ $('title').addEventListener('pointerup', e => {
   const now = Date.now();
   titleTaps = now - titleT < 1000 ? titleTaps + 1 : 1; titleT = now;
   if (titleTaps >= 3 && titleTaps < 5) { $('title').classList.remove('wiggle'); void $('title').offsetWidth; $('title').classList.add('wiggle'); }
-  if (titleTaps >= 5 && !STRICT) { $('cheatBox').classList.remove('hidden'); setTimeout(() => $('cheatInput').focus(), 50); titleTaps = 0; Sound.init(); Sound.oink(1); }
+  if (titleTaps >= 5) { $('cheatBox').classList.remove('hidden'); setTimeout(() => $('cheatInput').focus(), 50); titleTaps = 0; Sound.init(); Sound.oink(1); }
 });
 $('cheatOk').onclick = () => { if (tryCheat($('cheatInput').value)) { $('cheatInput').value = ''; $('cheatBox').classList.add('hidden'); } };
 $('cheatInput').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('cheatOk').click(); });
@@ -2506,9 +2490,10 @@ function refreshName() { $('gabHint').classList.toggle('hidden', !isGab()); $('t
 $('nameInput').addEventListener('input', e => { profile.name = e.target.value.replace(/[<>]/g, '').slice(0, 16); saveProfile(); refreshName(); });
 $('nameInput').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') e.target.blur(); });
 refreshName();
-$('playBtn').onclick = startGame;
-// pub entre deux parties (jamais quand une offre « continuer » vient d'être proposée)
-$('againBtn').onclick = () => { const P = game.player; if (P && P.dead && !game.continued) startGame(); else Ads.midgame(startGame); };
+// « Joués récemment » du menu des jeux : juste le nom du dossier et l'heure, sur cet appareil
+function noteRecent() { try { const r = JSON.parse(localStorage.getItem('hub_recents') || '{}'); r.pirates = Date.now(); localStorage.setItem('hub_recents', JSON.stringify(r)); } catch (e) {} }
+$('playBtn').onclick = () => { noteRecent(); startGame(); };
+$('againBtn').onclick = startGame;
 $('menuBtn').onclick = toMenu;
 let navFrom = 'menu';
 function openShop(from) { navFrom = from; showOnly('shop'); renderShop(); }
@@ -2562,9 +2547,9 @@ function drawPreview(cv, tab, id) {
 }
 $('resumeBtn').onclick = () => setPause(false);
 $('quitBtn').onclick = () => { game.state = 'play'; gameOver(); };
-// Onglet caché ou iframe du portail qui perd le focus : pause et tout le son coupé (règle des portails)
+// Onglet caché ou fenêtre quittée : pause et tout le son coupé
 function awayOn() { setPause(true); if (Sound.ac && Sound.ac.state === 'running') { Sound.ac.suspend(); Sound.away = true; } }
-function awayOff() { if (document.hidden) return; if (Sound.away && Sound.ac && !Ads.busy) Sound.ac.resume(); Sound.away = false; }
+function awayOff() { if (document.hidden) return; if (Sound.away && Sound.ac) Sound.ac.resume(); Sound.away = false; }
 document.addEventListener('visibilitychange', () => { if (document.hidden) awayOn(); else awayOff(); });
 addEventListener('blur', awayOn); addEventListener('focus', awayOff);
 
@@ -2582,25 +2567,17 @@ function frame(now) {
     game.t += dt; updateParts(dt); updateSwimmers(dt); updateSharks(dt);
   }
   render();
-  // prévient le portail quand on joue / quand on ne joue plus
-  const playing = game.state === 'play';
-  // (on attend que le SDK soit prêt : sinon le gameplayStart de la toute première partie était perdu)
-  if (Ads.ready && playing !== wasPlaying) { wasPlaying = playing; playing ? Ads.gameplayStart() : Ads.gameplayStop(); }
   requestAnimationFrame(frame);
 }
-let wasPlaying = false;
 toMenu();
-// sur un portail, la toute première visite atterrit directement en jeu
-if (PORTAL && !profile.stats.games) startGame();
 requestAnimationFrame(frame);
 
 // Hors-ligne / installation sur l'écran d'accueil
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !PORTAL) {
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 // Accès pour les tests
 window.__game = game;
 $('optLang').value = LANG;
-if (DONATE_URL && !PORTAL) { $('donateBtn').href = DONATE_URL; $('donateBtn').classList.remove('hidden'); }
 $('optLang').onchange = e => setLang(e.target.value);

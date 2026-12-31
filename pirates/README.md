@@ -81,7 +81,7 @@ Touche 5 fois de suite le titre **COCHONS PIRATES** dans le menu (il tremble à 
 | `TOUTDEBLOQUE` | Débloque toute la boutique |
 | `MAXOUT` | Toutes les améliorations permanentes au maximum |
 | `KRAKEN` | La prochaine partie commence à la vague 10 (boss) |
-| `DEJANTE` | Active ou coupe le contenu déjanté (gore, joints, mode GAB). N'existe pas sur CrazyGames, Poki et GameDistribution |
+| `DEJANTE` | Active ou coupe le contenu déjanté (gore, joints, mode GAB). |
 | `RAZ` | Remet le profil à zéro |
 
 ## Langues
@@ -92,25 +92,6 @@ Le jeu existe en **français** et en **anglais** (titre anglais : *Pirate Pigs*)
 
 Un petit tutoriel guide la première partie : diriger, tirer, couler les navires. À la fin de chaque partie, le jeu affiche le prochain objet de la boutique à débloquer et combien il manque.
 
-## Portails, pubs et dons
-
-Le jeu est prêt pour CrazyGames, Poki, GameDistribution et itch.io. Les guides sont dans [docs/CRAZYGAMES.md](docs/CRAZYGAMES.md) et [docs/PORTAILS.md](docs/PORTAILS.md).
-
-- **Contenu déjanté** : le gore, les joints et le mode GAB (avec les Catapénis) sont regroupés derrière un seul réglage, « 🔞 Contenu déjanté ». Il est activé par défaut sur GitHub Pages. Sur CrazyGames, Poki et GameDistribution, le jeu est toujours en version tout public (PEGI 12) : ce contenu et les codes secrets sont désactivés, et `gab.js` n'est pas dans le zip. Sur itch.io, il faut le code `DEJANTE`.
-- **Pubs récompensées** (uniquement sur les portails à pub, toujours au choix) : continuer la partie après un naufrage (une fois par partie, ou en payant des doublons), doubler le butin de fin de partie, doubler le coffre du jour.
-- **Pub entre deux parties** quand on appuie sur Rejouer, au plus une toutes les 3 minutes.
-- `portal.js` gère les SDK de CrazyGames, Poki et GameDistribution. Sur GitHub Pages, aucun ne fait rien.
-- `sh tools/build.sh crazygames|poki|gd|itch` (depuis le dossier `pirates/`) crée le zip de chaque portail. `tools/covers.js` fait les couvertures et `tools/video.js` les vidéos de présentation.
-- **Dons** : un bouton « ❤️ Soutenir le jeu » apparaît dans le menu de la version GitHub dès qu'un lien est mis dans `DONATE_URL` (`portal.js`). Jamais sur les portails.
-
-## Google Play
-
-Mis de côté pour le moment. Le guide [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md) reste disponible (avec `docs/android/`), mais il décrit l'ancienne boutique avec achats réels, qui a été retirée.
-
-## Les autres jeux
-
-Cochons Pirates fait partie d'une série de jeux de cochons rangés dans le même dépôt : voir le [README principal](../README.md).
-
 ## Technique
 
-HTML5 Canvas + JavaScript pur, aucune dépendance (à part le SDK CrazyGames, facultatif) : sons et musique sont synthétisés avec la Web Audio API. `game.js` contient le moteur, `meta.js` la progression (profil, boutique, succès, contrats, codes), `gab.js` le mode GAB, `portal.js` les portails et les pubs, `i18n.js` la traduction anglaise. Fonctionne hors-ligne une fois chargé (service worker `sw.js` : changer le numéro de version du cache à chaque mise à jour) et s'installe comme une appli (manifest PWA).
+HTML5 Canvas + JavaScript pur, aucune dépendance : sons et musique sont synthétisés avec la Web Audio API. `game.js` contient le moteur, `meta.js` la progression (profil, boutique, succès, contrats, codes), `gab.js` le mode GAB, `i18n.js` la traduction anglaise. Fonctionne hors-ligne une fois chargé (service worker `sw.js` : changer le numéro de version du cache à chaque mise à jour) et s'installe comme une appli (manifest PWA).

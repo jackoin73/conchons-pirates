@@ -1,14 +1,10 @@
 {
   "id": "duel",
   "icon": "🍅",
-  "name": {
-    "fr": "Duel de Cochons",
-    "en": "Pig Duel"
-  },
-  "desc": {
-    "fr": "Duel d'artillerie : vise, gare au vent, tomates pourries",
-    "en": "Artillery duel: aim, mind the wind, rotten tomatoes"
-  },
+  "name": { "fr": "Duel de Cochons", "en": "Pig Duel" },
+  "desc": { "fr": "Duel d'artillerie : vise, gare au vent, tomates pourries", "en": "Artillery duel: aim, mind the wind, rotten tomatoes" },
   "genre": "duel d'artillerie au tour par tour contre 8 adversaires loufoques, vent, tirs en pleine tête",
-  "ordre": 320
+  "ordre": 320,
+  "cat": "action",
+  "record": { "cle": "duel_save", "unite": "" }
 }

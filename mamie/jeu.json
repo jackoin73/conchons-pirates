@@ -1,14 +1,10 @@
 {
   "id": "mamie",
   "icon": "🦽",
-  "name": {
-    "fr": "Mamie Turbo",
-    "en": "Turbo Granny"
-  },
-  "desc": {
-    "fr": "Une mamie en fauteuil à réaction esquive tout",
-    "en": "A rocket wheelchair granny dodges everything"
-  },
+  "name": { "fr": "Mamie Turbo", "en": "Turbo Granny" },
+  "desc": { "fr": "Une mamie en fauteuil à réaction esquive tout", "en": "A rocket wheelchair granny dodges everything" },
   "genre": "esquive arcade en fauteuil roulant à réaction, à un doigt",
-  "ordre": 120
+  "ordre": 120,
+  "cat": "adresse",
+  "record": { "cle": "mt_save", "unite": " pts" }
 }

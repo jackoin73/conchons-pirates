@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#5a3a7a">
 <title>Mamie Turbo</title>
-<meta name="claude:search" content="Jeu d'arcade pour téléphone où une mamie s'évade de sa maison de retraite dans un fauteuil roulant à réaction, avec son cochon Saucisse sur les genoux. On glisse le doigt pour esquiver les voitures, les bus, les chiens et les autres mamies. Frôler les obstacles et boire du jus de pruneau remplit le TURBO PRUNEAU qui rend invincible. Dessin cartoon, en français et en anglais.">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Jeu d'arcade pour téléphone où une mamie s'évade de sa maison de retraite dans un fauteuil roulant à réaction, avec son cochon Saucisse sur les genoux. On glisse le doigt pour esquiver les voitures, les bus, les chiens et les autres mamies. Frôler les obstacles et boire du jus de pruneau remplit le TURBO PRUNEAU qui rend invincible. Dessin cartoon, en français et en anglais.">
+<link rel="stylesheet" href="../commun/menus.css">
 <link rel="stylesheet" href="mamie.css">
-<!--WEB--><meta name="description" content="Une mamie en fauteuil à réaction esquive tout. Jeu gratuit, sans téléchargement ni inscription, sur téléphone et ordinateur."><link rel="canonical" href="https://jackoin73.github.io/conchons-pirates/mamie/"><meta property="og:type" content="website"><meta property="og:site_name" content="Jackoin Studio"><meta property="og:title" content="Mamie Turbo"><meta property="og:description" content="Une mamie en fauteuil à réaction esquive tout. Jeu gratuit, sans téléchargement ni inscription, sur téléphone et ordinateur."><meta property="og:url" content="https://jackoin73.github.io/conchons-pirates/mamie/"><meta property="og:image" content="https://jackoin73.github.io/conchons-pirates/mamie/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<!--SDK-->
+<!--WEB--><meta property="og:type" content="website"><meta property="og:title" content="Mamie Turbo"><meta property="og:description" content="Une mamie en fauteuil à réaction esquive tout"><meta property="og:url" content="https://jackoin73.github.io/conchons-pirates/mamie/"><meta property="og:image" content="https://jackoin73.github.io/conchons-pirates/mamie/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -33,13 +32,13 @@
   <p id="mSub" class="sub"></p>
   <p id="mStats" class="stats"></p>
   <button id="playBtn" class="big"></button>
-  <button id="rocketBtn" class="adbtn"></button>
+  <button id="rocketBtn" class="bonus"></button>
   <div class="row">
     <button id="upBtn" class="mid"></button>
     <button id="skinBtn" class="mid"></button>
   </div>
   <button id="giftBtn" class="gift hide"></button>
-  <button id="moreBtn" class="mid hide"></button>
+  <button id="hubBtn" class="mid"></button>
   <div class="row small">
     <button id="langBtn">EN</button>
     <button id="sndBtn">🔊</button>
@@ -59,7 +58,7 @@
 <section id="revive" class="panel hide">
   <h2 id="vTitle"></h2>
   <p id="vTxt" class="sub"></p>
-  <button id="vAd" class="adbtn"></button>
+  <button id="vAd" class="bonus"></button>
   <button id="vNo" class="link"></button>
 </section>
 
@@ -69,7 +68,6 @@
   <p id="rRec" class="rec hide"></p>
   <p id="rInfo" class="goal"></p>
   <p class="earn">🍬 +<b id="rCoins">0</b></p>
-  <button id="x2Btn" class="adbtn"></button>
   <div class="row">
     <button id="rUp" class="mid"></button>
     <button id="rAgain" class="mid go"></button>
@@ -77,17 +75,9 @@
   <button id="rHome" class="link"></button>
 </section>
 
-<section id="more" class="panel hide">
-  <h2 id="moreTitle"></h2>
-  <div id="moreList" class="list"></div>
-  <button id="moreBack" class="mid"></button>
-</section>
-
-<div id="adov" class="hide"><div><b>📺</b><p id="adTxt"></p><i></i></div></div>
 <div id="toast" class="hide"></div>
 
-<script src="portal.js"></script>
-<script src="games.js"></script>
+<script src="../commun/socle.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

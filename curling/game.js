@@ -143,7 +143,7 @@ function settle(A) {
 }
 
 // bonus de fin : chaque meule restée dans la cible rapporte encore ses points.
-// Après une pub pour continuer, on ne donne que ce qui s'ajoute (G.bonusGiven), sinon les meules comptent deux fois.
+// Après « Continuer », on ne donne que ce qui s'ajoute (G.bonusGiven), sinon les meules comptent deux fois.
 function bonusEnd(A) {
   const tot = G.stones.reduce((s, st) => s + ringPts(st), 0), b = Math.max(0, tot - (G.bonusGiven || 0));
   G.bonusGiven = Math.max(tot, G.bonusGiven || 0);

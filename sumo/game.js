@@ -123,7 +123,6 @@ function endBout(A, won) {
     G.fly = { foe: true, x: mid + 70 * s, y: gy - 70 * s, vx: rnd(500, 800) * s, vy: -rnd(600, 900) * s, r: 0, vr: rnd(6, 14) };
     A.Snd.boom(); A.Snd.win(); A.FX.shake = 16; A.banner(A.t().win, '+' + pts + ' · +' + c + ' 🪙');
     for (let i = 0; i < 26; i++) G.bits.push({ x: mid + 60 * s, y: gy - 50 * s, vx: rnd(-200, 500), vy: rnd(-600, -100), l: rnd(0.5, 1.1), c: pick(['#e8d0a0', '#fff', '#c8a070']), r: rnd(2, 6) });
-    if (G.round % 5 === 0) Portal.happy();
   } else {
     G.lives--;
     G.fly = { foe: false, x: mid - 70 * s, y: gy - 70 * s, vx: -rnd(500, 800) * s, vy: -rnd(600, 900) * s, r: 0, vr: -rnd(6, 14) };

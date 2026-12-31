@@ -18,10 +18,10 @@ const TXT = {
     stats: (c, w) => `Trophées : ${c} · Victoires : ${w}`, tracks: 'Circuits', back: 'Retour', go: 'Courir !', max: 'MAX', wear: 'Choisir', worn: 'Choisi',
     lap: 'Tour', last: 'DERNIER TOUR !', place: ['1er', '2e', '3e', '4e', '5e', '6e'], res: ['VICTOIRE !', 'Bien joué !', 'Sur le podium !', 'Pas mal…', 'Aïe…', 'Lanterne rouge !'],
     hint: 'Touche à gauche / à droite pour tourner', hint2: 'Tiens le virage = dérapage, lâche = TURBO', go1: 'GO !', rocket: 'DÉPART CANON !',
-    x2: '📺 Doubler les pièces', x2done: 'Pièces doublées !', again: 'Rejouer', next: 'Circuit suivant ▶', home: 'Menu', upT: 'Améliorations', kartT: 'Karts',
-    gift: g => `🎁 Cadeau du jour : ${g} 🪙`, giftAd: '📺 Doubler le cadeau', noad: 'Pub indisponible, réessaie plus tard.', demo: 'Publicité (démo)',
+    again: 'Rejouer', next: 'Circuit suivant ▶', home: 'Menu', upT: 'Améliorations', kartT: 'Karts',
+    gift: g => `🎁 Cadeau du jour : ${g} 🪙`,
     locked: 'Monte sur le podium du circuit d’avant', unlock: n => `Nouveau circuit : ${n} !`, rec: 'NOUVEAU TROPHÉE !',
-    bonus: '📺 Partir avec un Cochon géant', bonusOn: '🐷 Cochon géant prêt !', more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons',
+    bonus: '🎁 Partir avec un Cochon géant (1 par jour)', bonusOn: '🐷 Cochon géant prêt !', hub: '🏠 Tous les jeux',
     turbo: ['', 'Turbo !', 'SUPER TURBO !', 'ULTRA TURBO !'],
     It: { poo: 'Bouse !', sausage: 'Saucisse guidée !', rum: 'Rhum turbo !', fart: 'PET ATOMIQUE !', giant: 'COCHON GÉANT !' },
     hitBy: { poo: 'Glissade !', sausage: 'Saucissé !', fart: 'Asphyxié !', giant: 'Écrasé !', bump: '' },
@@ -37,10 +37,10 @@ const TXT = {
     stats: (c, w) => `Trophies: ${c} · Wins: ${w}`, tracks: 'Tracks', back: 'Back', go: 'Race!', max: 'MAX', wear: 'Pick', worn: 'Picked',
     lap: 'Lap', last: 'FINAL LAP!', place: ['1st', '2nd', '3rd', '4th', '5th', '6th'], res: ['VICTORY!', 'Well done!', 'On the podium!', 'Not bad…', 'Ouch…', 'Dead last!'],
     hint: 'Tap left / right to steer', hint2: 'Hold a turn = drift, let go = TURBO', go1: 'GO!', rocket: 'ROCKET START!',
-    x2: '📺 Double coins', x2done: 'Coins doubled!', again: 'Play again', next: 'Next track ▶', home: 'Menu', upT: 'Upgrades', kartT: 'Karts',
-    gift: g => `🎁 Daily gift: ${g} 🪙`, giftAd: '📺 Double the gift', noad: 'No ad available, try again later.', demo: 'Advertisement (demo)',
+    again: 'Play again', next: 'Next track ▶', home: 'Menu', upT: 'Upgrades', kartT: 'Karts',
+    gift: g => `🎁 Daily gift: ${g} 🪙`,
     locked: 'Finish on the podium of the previous track', unlock: n => `New track: ${n}!`, rec: 'NEW TROPHY!',
-    bonus: '📺 Start with a Giant Pig', bonusOn: '🐷 Giant Pig ready!', more: '🐷 More pig games', moreT: 'Pig games',
+    bonus: '🎁 Start with a Giant Pig (1 a day)', bonusOn: '🐷 Giant Pig ready!', hub: '🏠 All games',
     turbo: ['', 'Turbo!', 'SUPER TURBO!', 'ULTRA TURBO!'],
     It: { poo: 'Cow pie!', sausage: 'Homing sausage!', rum: 'Rum turbo!', fart: 'ATOMIC FART!', giant: 'GIANT PIG!' },
     hitBy: { poo: 'Slipped!', sausage: 'Sausaged!', fart: 'Gassed!', giant: 'Squashed!', bump: '' },
@@ -62,8 +62,8 @@ const ITEMS = { poo: '💩', sausage: '🌭', rum: '🍾', fart: '💨', giant: 
 const LAPS = 3, HW = 100;
 
 let save = { coins: 0, wins: 0, races: 0, lv: { engine: 0, tires: 0, turbo: 0, luck: 0 }, karts: ['kart'], kart: 'kart', best: [], track: 0, gift: '', snd: true, lang: '' };
-function load() { try { const s = JSON.parse(Portal.get('ck_save') || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({ engine: 0, tires: 0, turbo: 0, luck: 0 }, s.lv); } } catch (e) {} }
-function store() { Portal.set('ck_save', JSON.stringify(save)); }
+function load() { try { const s = JSON.parse(Socle.get('ck_save') || 'null'); if (s) { save = Object.assign(save, s); save.lv = Object.assign({ engine: 0, tires: 0, turbo: 0, luck: 0 }, s.lv); } } catch (e) {} }
+function store() { Socle.set('ck_save', JSON.stringify(save)); }
 const unlocked = i => i === 0 || (save.best[i - 1] || 9) <= 3;
 
 // ---------- Circuits ----------
@@ -136,7 +136,7 @@ function nearest(T, x, y, hint) {
 const Snd = {
   ac: null, master: null, eng: null,
   init() {
-    if (this.ac) { if (this.ac.state === 'suspended' && !Portal.busy) this.ac.resume(); return; }
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
     try {
       this.ac = new (window.AudioContext || window.webkitAudioContext)();
       this.master = this.ac.createGain(); this.master.gain.value = save.snd ? 0.5 : 0; this.master.connect(this.ac.destination);
@@ -181,7 +181,6 @@ const Snd = {
   win() { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this.tone('square', f, f * 1.01, 0.14, 0.13, i * 0.1)); },
   buy() { [523, 659, 784, 1046].forEach((f, i) => this.tone('triangle', f, f, 0.12, 0.2, i * 0.07)); },
 };
-Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
 
 // ---------- Course ----------
 const BOT_COL = ['#3fa9ff', '#5ad16a', '#ffcf3f', '#b05aff', '#ff9a2a'];
@@ -251,7 +250,7 @@ function useItem(k) {
     for (const o of G.karts) if (o !== k && Math.hypot(o.x - k.x, o.y - k.y) < 260) spinOut(o, 'fart');
     if (me || Math.hypot(G.me.x - k.x, G.me.y - k.y) < 500) Snd.fart();
   }
-  else if (it === 'giant') { k.giant = 5.5; k.boost = Math.max(k.boost, 1); if (me) { Snd.oink(); Snd.boost(); Portal.happy(); } }
+  else if (it === 'giant') { k.giant = 5.5; k.boost = Math.max(k.boost, 1); if (me) { Snd.oink(); Snd.boost(); } }
   if (me) banner(t().It[it]);
 }
 
@@ -540,7 +539,7 @@ addEventListener('pointerdown', e => {
 addEventListener('pointermove', e => { if (touches.has(e.pointerId)) touches.set(e.pointerId, e.clientX); });
 for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => touches.delete(e.pointerId));
 addEventListener('blur', () => { touches.clear(); keys.l = keys.r = false; pause(); });
-// Pause automatique (onglet caché, iframe du portail qui perd le focus) : la course s'arrête et le son se coupe
+// Pause automatique (onglet caché, fenêtre quittée) : la course s'arrête et le son se coupe
 let paused = false;
 function pause() {
   if (document.hidden && Snd.ac) Snd.ac.suspend();
@@ -551,15 +550,14 @@ function pause() {
 function resume() {
   if (!paused) return;
   paused = false; last = performance.now(); $('#pauseOv').classList.add('hide');
-  if (Snd.ac && !Portal.busy) Snd.ac.resume();
+  if (Snd.ac) Snd.ac.resume();
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pause();
-  else if (!paused && Snd.ac && !Portal.busy) Snd.ac.resume();
+  else if (!paused && Snd.ac) Snd.ac.resume();
 });
 $('#pauseOv').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); resume(); });
 addEventListener('keydown', e => {
-  if (Portal.busy) { e.preventDefault(); return; } // pas de relance de course derrière une pub
   if (paused) { resume(); e.preventDefault(); return; }
   const c = e.code;
   if (['ArrowLeft', 'KeyA', 'KeyQ'].includes(c)) keys.l = true;
@@ -573,13 +571,13 @@ addEventListener('contextmenu', e => e.preventDefault());
 $('#itemBtn').addEventListener('pointerdown', e => { e.preventDefault(); Snd.init(); if (G.state === 'race') useItem(G.me); });
 
 // ---------- Interface ----------
-const PANELS = ['#menu', '#shop', '#result', '#more', '#tracks'];
+const PANELS = ['#menu', '#shop', '#result', '#tracks'];
 const show = id => { for (const s of PANELS) $(s).classList.toggle('hide', s !== id); const play = !id; for (const s of ['#hud', '#hud2', '#itemBtn', '#steerL', '#steerR']) $(s).classList.toggle('hide', !play); };
 function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2600); }
 function count(v) { const c = $('#count'); c.textContent = v; c.classList.remove('hide'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; clearTimeout(count.t); count.t = setTimeout(() => c.classList.add('hide'), 800); }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 const trophies = () => save.best.filter(b => b && b <= 3).length;
-const giftAmt = () => 80 + trophies() * 30;
+const giftAmt = () => 160 + trophies() * 60;
 function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); return; } h.textContent = s; h.classList.remove('hide'); }
 
 function hud() {
@@ -597,11 +595,10 @@ function texts() {
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#kartBtn').textContent = T.karts;
   $('#mStats').textContent = T.stats(trophies(), save.wins); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home; $('#rNext').textContent = T.next;
-  $('#adTxt').textContent = T.demo; $('#tTitle').textContent = T.tracks; $('#tBack').textContent = T.back;
-  $('#bonusBtn').textContent = G.bonus ? T.bonusOn : T.bonus; $('#bonusBtn').disabled = G.bonus;
-  $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
-  $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'kart', Portal.kind, LANG));
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); if (g) $('#giftBtn').textContent = T.gift(giftAmt());
+  $('#tTitle').textContent = T.tracks; $('#tBack').textContent = T.back;
+  $('#bonusBtn').textContent = G.bonus ? T.bonusOn : T.bonus; $('#bonusBtn').disabled = G.bonus; $('#bonusBtn').classList.toggle('hide', !G.bonus && save.giant === today());
+  $('#hubBtn').textContent = T.hub;
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); if (g) $('#giftBtn').textContent = T.gift(giftAmt());
   const can = UPS.some(([k]) => save.lv[k] < maxLv(k) && save.coins >= cost(k, save.lv[k]));
   for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
 }
@@ -647,20 +644,19 @@ function renderShop() {
     }
   }
 }
-
-let racesSinceAd = 0, lastEarn = 0;
+;
 function race(i) {
   Snd.init(); newRace(i); G.got = 0; G.me.skin = save.kart; G.state = 'race'; show(null); hud(); texts();
   hint(t().hint); setTimeout(() => hint(t().hint2), 2600); setTimeout(() => hint(''), 6000);
-  Portal.gameplayStart();
+  Socle.start();
 }
-function relaunch(i) { const ti = typeof i === 'number' ? i : save.track; racesSinceAd++; if (racesSinceAd >= 3) { racesSinceAd = 0; Portal.midgame(() => race(ti)); } else race(ti); }
-function finishMe() { Snd.engine(false); const p = G.me.place; if (p === 1) { Snd.win(); Portal.happy(); } else if (p <= 3) Snd.lap(); count(t().place[p - 1]); hint(''); }
+function relaunch(i) { const ti = typeof i === 'number' ? i : save.track; race(ti); }
+function finishMe() { Snd.engine(false); const p = G.me.place; if (p === 1) { Snd.win(); } else if (p <= 3) Snd.lap(); count(t().place[p - 1]); hint(''); }
 function results() {
-  G.state = 'result'; Portal.gameplayStop(); Snd.engine(false); cv.style.filter = ''; $('#banner').classList.add('hide');
+  G.state = 'result'; Socle.stop(); Snd.engine(false); cv.style.filter = ''; $('#banner').classList.add('hide');
   const T = t(), me = G.me, p = me.place, ti = TR.i;
-  const earned = Math.round([120, 80, 60, 40, 25, 15][p - 1] * (1 + 0.5 * ti)) + G.got * 2;
-  lastEarn = earned; save.coins += earned; save.races++; if (p === 1) save.wins++;
+  const earned = Math.round([120, 80, 60, 40, 25, 15][p - 1] * (1 + 0.5 * ti)) * 2 + G.got * 4;
+  save.coins += earned; save.races++; if (p === 1) save.wins++;
   const wasUnlocked = unlocked(ti + 1), prev = save.best[ti];
   const rec = !prev || p < prev; if (rec) save.best[ti] = p;
   store();
@@ -670,7 +666,7 @@ function results() {
   const order = G.karts.slice().sort((a, b) => (a.done ? a.finT - 1e6 : -a.p) - (b.done ? b.finT - 1e6 : -b.p));
   const R = $('#rRank'); R.innerHTML = '';
   order.forEach((k, i) => { const d = document.createElement('div'); if (k === me) d.className = 'me'; const n = document.createElement('i'); n.textContent = i + 1; const s = document.createElement('span'); s.textContent = k.name; s.style.color = k === me ? '' : k.col; d.append(n, s); R.append(d); });
-  $('#rCoins').textContent = earned; $('#x2Btn').disabled = false; $('#x2Btn').textContent = T.x2;
+  $('#rCoins').textContent = earned;
   const nx = ti + 1 < TRACKS.length && unlocked(ti + 1); $('#rNext').classList.toggle('hide', !nx);
   if (nx && !wasUnlocked) setTimeout(() => toast(T.unlock(T.T[ti + 1])), 400);
   texts(); show('#result');
@@ -686,38 +682,21 @@ $('#tBack').onclick = () => { texts(); show('#menu'); };
 $('#rAgain').onclick = () => relaunch();
 $('#rNext').onclick = () => relaunch(save.track + 1);
 $('#rHome').onclick = () => { G.state = 'menu'; texts(); show('#menu'); };
-$('#moreBtn').onclick = () => show('#more');
-$('#moreBack').onclick = () => show('#menu');
+$('#hubBtn').onclick = Socle.hub;
 $('#langBtn').onclick = () => { LANG = LANG === 'fr' ? 'en' : 'fr'; save.lang = LANG; store(); texts(); };
 $('#sndBtn').onclick = () => { save.snd = !save.snd; Snd.init(); Snd.setOn(save.snd); store(); texts(); };
-$('#bonusBtn').onclick = () => {
-  const b = $('#bonusBtn'); b.disabled = true;
-  Portal.rewarded(ok => { if (ok) { G.bonus = true; Snd.buy(); } else toast(t().noad); texts(); });
-};
-$('#x2Btn').onclick = () => {
-  const b = $('#x2Btn'); b.disabled = true;
-  Portal.rewarded(ok => {
-    if (ok) { save.coins += lastEarn; store(); $('#rCoins').textContent = lastEarn * 2; b.textContent = t().x2done; Snd.buy(); texts(); }
-    else { b.disabled = false; toast(t().noad); }
-  });
-};
-$('#giftBtn').onclick = function claim() {
-  const b = $('#giftBtn');
-  if (save.gift !== today()) {
-    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); toast('+' + g + ' 🪙');
-    b.dataset.g = g; b.textContent = t().giftAd; texts(); return;
-  }
-  if (!b.dataset.g) return;
-  b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok) { save.coins += +b.dataset.g; toast('+' + b.dataset.g + ' 🪙'); b.dataset.g = ''; store(); } else toast(t().noad); texts(); });
+$('#bonusBtn').onclick = () => { save.giant = today(); G.bonus = true; store(); Snd.init(); Snd.buy(); texts(); };
+$('#giftBtn').onclick = () => {
+  if (save.gift === today()) return;
+  const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🪙');
 };
 
 (async () => {
-  await Portal.init(); load();
-  LANG = save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
+  await Socle.init(); load();
+  LANG = save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
   // course de démo derrière le menu
   newRace(Math.min(save.track || 0, TRACKS.length - 1)); G.cd = 0; G.state = 'menu';
-  texts(); Portal.loaded(); requestAnimationFrame(loop);
+  texts(); requestAnimationFrame(loop);
 })();
 
 window.__game = { G, step, stepKart, TRACKS, get TR() { return TR; }, get save() { return save; }, race, results, useItem, nearest, buildTrack, texts, stats };

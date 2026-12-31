@@ -25,13 +25,13 @@ const TXT = {
     stats: (t, k) => `Record : ${t} · ${k} gnomes cassés`, move: 'Glisse le doigt pour bouger', kills: 'gnomes',
     upTitle: 'Améliorations', heroTitle: 'Héros', back: 'Retour', go: 'Jouer !', max: 'MAX', pickHero: 'Choisir', picked: 'Choisi',
     lvTitle: n => `Niveau ${n} !`, newT: 'NOUVEAU', evoT: 'ÉVOLUTION', lvl: n => `Niv. ${n}`,
-    reroll: n => `🎲 Relancer (${n})`, rerollAd: '📺 Relancer', pause: 'Pause', resume: 'REPRENDRE', quit: 'Abandonner la partie',
+    reroll: n => `🎲 Relancer (${n})`, rerollFree: '🎁 Relance offerte', pause: 'Pause', resume: 'REPRENDRE', quit: 'Abandonner la partie',
     win: 'Le jardin est sauvé !', lose: 'Écrabouillé par les gnomes…',
-    rec: 'NOUVEAU RECORD !', x2: '📺 Doubler les pièces', x2done: 'Pièces doublées !', again: 'Rejouer', home: 'Menu',
+    rec: 'NOUVEAU RECORD !', again: 'Rejouer', home: 'Menu',
     info: (k, l, b) => `${k} gnomes cassés · niveau ${l} · ${b} boss`,
-    gift: g => `🎁 Cadeau du jour : ${g} 🪙`, giftAd: '📺 Doubler le cadeau', noad: 'Pub indisponible, réessaie plus tard.', demo: 'Publicité (démo)',
-    reviveT: 'Pas encore enterré !', reviveTx: 'Regarde une pub pour revenir avec toute ta vie et une onde de choc.', reviveAd: '📺 Revenir', reviveNo: 'Non merci',
-    more: '🐷 Autres jeux de cochons', moreT: 'Jeux de cochons',
+    gift: g => `🎁 Cadeau du jour : ${g} 🪙`,
+    reviveT: 'Pas encore enterré !', reviveTx: 'Reviens avec toute ta vie et une onde de choc, une seule fois !', reviveAd: '❤️ Revenir', reviveNo: 'Non merci',
+    hub: '🏠 Tous les jeux',
     ev: { horde: ['HORDE !', 'Ils arrivent en masse'], ring: ['ENCERCLÉ !', 'Fonce dans le tas'], flam: ['RUÉE DE FLAMANTS !', 'Attention à gauche'], boss: 'BOSS !', chest: ['COFFRE !', 'Améliorations gratuites'], frenzy: ['CHAMPIGNON MAGIQUE !', 'Dégâts x2'], bomb: ['FRAPPE DE COCHONS !', ''], magnet: ['AIMANT !', ''], heal: ['TARTE AUX POMMES !', '+40 PV'], last: ['DERNIÈRE MINUTE !', 'Tiens bon !'] },
     bossN: ['Le Roi Gnome', 'Gnomezilla', 'Le Grand Gnome Doré'],
     Wn: {
@@ -63,13 +63,13 @@ const TXT = {
     stats: (t, k) => `Best: ${t} · ${k} gnomes smashed`, move: 'Drag your finger to move', kills: 'gnomes',
     upTitle: 'Upgrades', heroTitle: 'Heroes', back: 'Back', go: 'Play!', max: 'MAX', pickHero: 'Pick', picked: 'Picked',
     lvTitle: n => `Level ${n}!`, newT: 'NEW', evoT: 'EVOLUTION', lvl: n => `Lv. ${n}`,
-    reroll: n => `🎲 Reroll (${n})`, rerollAd: '📺 Reroll', pause: 'Paused', resume: 'RESUME', quit: 'Give up this run',
+    reroll: n => `🎲 Reroll (${n})`, rerollFree: '🎁 Free reroll', pause: 'Paused', resume: 'RESUME', quit: 'Give up this run',
     win: 'The garden is saved!', lose: 'Crushed by gnomes…',
-    rec: 'NEW RECORD!', x2: '📺 Double coins', x2done: 'Coins doubled!', again: 'Play again', home: 'Menu',
+    rec: 'NEW RECORD!', again: 'Play again', home: 'Menu',
     info: (k, l, b) => `${k} gnomes smashed · level ${l} · ${b} bosses`,
-    gift: g => `🎁 Daily gift: ${g} 🪙`, giftAd: '📺 Double the gift', noad: 'No ad available, try again later.', demo: 'Advertisement (demo)',
-    reviveT: 'Not buried yet!', reviveTx: 'Watch an ad to come back with full health and a shockwave.', reviveAd: '📺 Come back', reviveNo: 'No thanks',
-    more: '🐷 More pig games', moreT: 'Pig games',
+    gift: g => `🎁 Daily gift: ${g} 🪙`,
+    reviveT: 'Not buried yet!', reviveTx: 'Come back with full health and a shockwave, just this once!', reviveAd: '❤️ Come back', reviveNo: 'No thanks',
+    hub: '🏠 All games',
     ev: { horde: ['HORDE!', 'Here they come'], ring: ['SURROUNDED!', 'Break through'], flam: ['FLAMINGO STAMPEDE!', 'Watch out'], boss: 'BOSS!', chest: ['CHEST!', 'Free upgrades'], frenzy: ['MAGIC MUSHROOM!', 'Damage x2'], bomb: ['PIG AIRSTRIKE!', ''], magnet: ['MAGNET!', ''], heal: ['APPLE PIE!', '+40 HP'], last: ['LAST MINUTE!', 'Hold on!'] },
     bossN: ['The Gnome King', 'Gnomezilla', 'The Great Golden Gnome'],
     Wn: {
@@ -119,14 +119,14 @@ const HEROES = [['gaston', 0, 'radis'], ['mamie', 400, 'abeilles'], ['bob', 900,
 
 let save = { coins: 0, bestT: 0, bestK: 0, total: 0, runs: 0, wins: 0, lv: {}, heroes: ['gaston'], hero: 'gaston', gift: '', snd: true, lang: '' };
 for (const [k] of UPS) save.lv[k] = 0;
-function load() { try { const s = JSON.parse(Portal.get('gn_save') || 'null'); if (s) { const lv = Object.assign({}, save.lv, s.lv); save = Object.assign(save, s); save.lv = lv; } } catch (e) {} }
-function store() { Portal.set('gn_save', JSON.stringify(save)); }
+function load() { try { const s = JSON.parse(Socle.get('gn_save') || 'null'); if (s) { const lv = Object.assign({}, save.lv, s.lv); save = Object.assign(save, s); save.lv = lv; } } catch (e) {} }
+function store() { Socle.set('gn_save', JSON.stringify(save)); }
 
 // ---------- Son ----------
 const Snd = {
   ac: null, master: null, last: {},
   init() {
-    if (this.ac) { if (this.ac.state === 'suspended' && !Portal.busy) this.ac.resume(); return; }
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
     try {
       this.ac = new (window.AudioContext || window.webkitAudioContext)();
       this.master = this.ac.createGain(); this.master.gain.value = save.snd ? 0.45 : 0; this.master.connect(this.ac.destination);
@@ -162,7 +162,6 @@ const Snd = {
   buy() { [523, 659, 784, 1046].forEach((f, i) => this.tone('triangle', f, f, 0.12, 0.2, i * 0.07)); },
   win() { [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => this.tone('square', f, f, 0.16, 0.12, i * 0.12)); },
 };
-Portal.onMute = m => { if (!Snd.ac) return; m ? Snd.ac.suspend() : Snd.ac.resume(); };
 
 // ---------- Sprites (dessinés une fois, puis copiés : rapide même avec 300 gnomes) ----------
 const SS = 3; // sur-échantillonnage des sprites
@@ -250,7 +249,7 @@ function newRun() {
   const hero = HEROES.find(h => h[0] === save.hero) || HEROES[0];
   const maxHp = 100 + 15 * save.lv.vie + (hero[0] === 'bob' ? 30 : 0);
   Object.assign(G, { t: 0, time: 0, kills: 0, coins: 0, bosses: 0, shake: 0, flash: 0, frenzy: 0, rerolls: save.lv.reroll, revived: false,
-    E: [], B: [], EB: [], gems: [], picks: [], parts: [], decals: [], nums: [], fxs: [], bees: [], rakes: [], pending: 0, chest: 0, spawnAcc: 0, boss: null, wt: {}, adReroll: false });
+    E: [], B: [], EB: [], gems: [], picks: [], parts: [], decals: [], nums: [], fxs: [], bees: [], rakes: [], pending: 0, chest: 0, spawnAcc: 0, boss: null, wt: {}, freeReroll: false });
   G.P = { x: 0, y: 0, hp: maxHp, max: maxHp, inv: 0, face: 1, walk: 0, vx: 0, vy: 0, lvl: 1, xp: 0, next: 5, weap: {}, pass: {}, hero: hero[0] };
   G.P.weap[hero[2]] = 1;
   G.events = [[30, 'horde', 25], [62, 'horde', 40], [90, 'boss', 0], [125, 'ring', 36], [150, 'flam', 30], [180, 'boss', 1], [205, 'horde', 70], [228, 'ring', 60], [240, 'last'], [255, 'flam', 50], [270, 'boss', 2], [285, 'ring', 80]];
@@ -357,7 +356,7 @@ function kill(e) {
   if (e.ty === 'dynamite') boom(e.x, e.y, 60, 30 * S.dmg, '#ff7a2a');
   // butin
   if (big) {
-    G.picks.push({ ty: 'chest', x: e.x, y: e.y }); G.boss = null; $('#boss').classList.add('hide'); Portal.happy();
+    G.picks.push({ ty: 'chest', x: e.x, y: e.y }); G.boss = null; $('#boss').classList.add('hide');
     for (let i = 0; i < 12; i++) G.gems.push({ x: e.x + rnd(-40, 40), y: e.y + rnd(-40, 40), v: 10 });
     G.shake = 18; return;
   }
@@ -600,10 +599,9 @@ function renderLevel() {
     d.append(i, tx); d.onclick = () => choose(o); L.append(d);
   }
   $('#rerollBtn').textContent = T.reroll(G.rerolls); $('#rerollBtn').disabled = G.rerolls <= 0;
-  $('#rerollAd').textContent = T.rerollAd; $('#rerollAd').classList.toggle('hide', G.adReroll);
+  $('#rerollFree').textContent = T.rerollFree; $('#rerollFree').classList.toggle('hide', G.freeReroll);
 }
 function choose(o) {
-  if (Portal.busy) return;
   const P = G.P;
   if (o.k === 'w') { P.weap[o.id] = o.lv; if (o.lv === 5) { banner(t().evoT + ' !', t().Wn[o.id][0]); G.shake = 8; } }
   else if (o.k === 'p') { P.pass[o.id] = o.lv; if (o.id === 'potager') { P.max += 25; P.hp = Math.min(P.max, P.hp + 40); } }
@@ -800,11 +798,11 @@ function hudUpdate() {
 }
 
 // ---------- Interface ----------
-const PANELS = ['#menu', '#shop', '#result', '#revive', '#more', '#lvl', '#pause'];
+const PANELS = ['#menu', '#shop', '#result', '#revive', '#lvl', '#pause'];
 const show = id => { for (const s of PANELS) $(s).classList.toggle('hide', s !== id); const inGame = !id || id === '#lvl' || id === '#pause' || id === '#revive'; $('#hud').classList.toggle('hide', !inGame); };
 function toast(msg) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hide'), 2600); }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-const giftAmt = () => 60 + Math.round(save.total / 50);
+const giftAmt = () => 120 + Math.round(save.total / 25);
 function hint(s) { const h = $('#hint'); if (!s) { h.classList.add('hide'); return; } h.textContent = s; h.classList.remove('hide'); }
 
 function texts() {
@@ -813,12 +811,11 @@ function texts() {
   $('#mSub').textContent = T.sub; $('#playBtn').textContent = T.play; $('#upBtn').textContent = T.up; $('#heroBtn').textContent = T.heroes;
   $('#mStats').textContent = T.stats(fmt(save.bestT), save.total); $('#langBtn').textContent = LANG === 'fr' ? 'EN' : 'FR'; $('#sndBtn').textContent = save.snd ? '🔊' : '🔇';
   $('#shopBack').textContent = T.back; $('#shopGo').textContent = T.go; $('#rUp').textContent = T.up; $('#rAgain').textContent = T.again; $('#rHome').textContent = T.home;
-  $('#adTxt').textContent = T.demo; $('#hKillsL').textContent = T.kills;
+  $('#hKillsL').textContent = T.kills;
   $('#vTitle').textContent = T.reviveT; $('#vTxt').textContent = T.reviveTx; $('#vAd').textContent = T.reviveAd; $('#vNo').textContent = T.reviveNo;
   $('#pTitle').textContent = T.pause; $('#pResume').textContent = T.resume; $('#pQuit').textContent = T.quit;
-  $('#moreBtn').textContent = T.more; $('#moreTitle').textContent = T.moreT; $('#moreBack').textContent = T.back;
-  $('#moreBtn').classList.toggle('hide', !renderPigGames($('#moreList'), 'gnomes', Portal.kind, LANG));
-  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g && !$('#giftBtn').dataset.g); if (g) $('#giftBtn').textContent = T.gift(giftAmt()); // dataset.g : bouton « doubler le cadeau » à garder
+  $('#hubBtn').textContent = T.hub;
+  const g = save.gift !== today(); $('#giftBtn').classList.toggle('hide', !g); if (g) $('#giftBtn').textContent = T.gift(giftAmt()); // dataset.g : bouton « doubler le cadeau » à garder
   const can = UPS.some(([k]) => save.lv[k] < maxLv(k) && save.coins >= cost(k, save.lv[k]));
   for (const b of ['#upBtn', '#rUp']) $(b).classList.toggle('gift', can);
 }
@@ -855,43 +852,40 @@ function renderShop() {
   }
 }
 
-let runsSinceAd = 0;
 function start() {
-  if (Portal.busy) return; // jamais de partie derrière une pub
   Snd.init(); newRun(); G.state = 'run'; show(null); hint(t().move); setTimeout(() => hint(''), 2500);
-  $('#boss').classList.add('hide'); texts(); invUpdate(); hudUpdate(); Portal.gameplayStart();
+  $('#boss').classList.add('hide'); texts(); invUpdate(); hudUpdate(); Socle.start();
 }
-function relaunch() { if (Portal.busy) return; runsSinceAd++; if (runsSinceAd >= 2) { runsSinceAd = 0; Portal.midgame(start); } else start(); }
+const relaunch = () => start();
 
 function die() {
   if (G.state !== 'run') return;
-  if (!G.revived) { G.state = 'revive'; input.on = false; Portal.gameplayStop(); show('#revive'); $('#vAd').disabled = false; return; }
+  if (!G.revived) { G.state = 'revive'; input.on = false; Socle.stop(); show('#revive'); return; }
   finish(false);
 }
 function victory() {
-  G.state = 'win'; Snd.win(); Portal.happy();
+  G.state = 'win'; Snd.win();
   for (const e of G.E) { parts(e.x, e.y - e.r, 6, SHARDS[e.ty], 200, 1, 4, 300); e.dead = true; }
   G.E = []; G.shake = 20; banner(t().win);
   setTimeout(() => finish(true), 1600);
 }
-let lastEarn = 0, won = false;
+let won = false;
 function finish(win) {
-  won = win; G.state = 'result'; Portal.gameplayStop(); hint(''); cv.style.filter = ''; $('#banner').classList.add('hide'); $('#boss').classList.add('hide');
-  const earned = G.coins + Math.floor(G.kills / 8) + Math.floor(G.time / 10) + (win ? 150 : 0);
-  lastEarn = earned; save.coins += earned; save.runs++; save.total += G.kills; if (win) save.wins++;
+  won = win; G.state = 'result'; Socle.stop(); hint(''); cv.style.filter = ''; $('#banner').classList.add('hide'); $('#boss').classList.add('hide');
+  const earned = 2 * (G.coins + Math.floor(G.kills / 8) + Math.floor(G.time / 10) + (win ? 150 : 0));
+  save.coins += earned; save.runs++; save.total += G.kills; if (win) save.wins++;
   const rec = G.time > save.bestT + 0.5 || (win && G.kills > save.bestK); if (G.time > save.bestT) save.bestT = Math.min(WIN_T, G.time); if (G.kills > save.bestK) save.bestK = G.kills;
-  if (rec) Portal.happy();
   store();
   const T = t();
   $('#rTitle').textContent = win ? T.win : T.lose;
   $('#rScore').textContent = fmt(G.time); $('#rCoins').textContent = earned;
   $('#rRec').textContent = T.rec; $('#rRec').classList.toggle('hide', !rec);
   $('#rInfo').textContent = T.info(G.kills, G.P.lvl, G.bosses);
-  $('#x2Btn').disabled = earned < 5; $('#x2Btn').textContent = T.x2;
+
   texts(); show('#result');
 }
-function pause() { if (G.state !== 'run') return; G.state = 'pause'; input.on = false; Portal.gameplayStop(); invUpdate(); show('#pause'); }
-function resume() { if (G.state !== 'pause') return; G.state = 'run'; Portal.gameplayStart(); show(null); last = performance.now(); }
+function pause() { if (G.state !== 'run') return; G.state = 'pause'; input.on = false; Socle.stop(); invUpdate(); show('#pause'); }
+function resume() { if (G.state !== 'pause') return; G.state = 'run'; Socle.start(); show(null); last = performance.now(); }
 
 // ---------- Contrôles ----------
 cv.addEventListener('pointerdown', e => { Snd.init(); if (G.state !== 'run') return; input.on = true; input.id = e.pointerId; input.ox = input.x = e.clientX; input.oy = input.y = e.clientY; });
@@ -908,8 +902,8 @@ addEventListener('keydown', e => {
   if (e.code.startsWith('Arrow')) e.preventDefault();
 });
 addEventListener('keyup', e => { input.keys[e.code] = false; });
-// Onglet caché ou iframe du portail qui perd le focus : portal.js coupe le son et appelle Portal.onHide → pause
-Portal.onHide = () => { input.keys = {}; input.on = false; pause(); };
+// Onglet caché ou fenêtre quittée : socle.js coupe le son et appelle Socle.onHide → pause
+Socle.onHide = () => { input.keys = {}; input.on = false; pause(); };
 addEventListener('contextmenu', e => e.preventDefault());
 
 $('#playBtn').onclick = start;
@@ -920,51 +914,30 @@ $('#shopBack').onclick = () => { texts(); show(shopFrom); };
 $('#shopGo').onclick = relaunch;
 $('#rAgain').onclick = relaunch;
 $('#rHome').onclick = () => { G.state = 'menu'; G.P = null; G.E = []; G.bees = []; G.rakes = []; G.B = []; G.fxs = []; texts(); show('#menu'); };
-$('#moreBtn').onclick = () => show('#more');
-$('#moreBack').onclick = () => show('#menu');
+$('#hubBtn').onclick = Socle.hub;
 $('#langBtn').onclick = () => { LANG = LANG === 'fr' ? 'en' : 'fr'; save.lang = LANG; store(); texts(); };
 $('#sndBtn').onclick = () => { save.snd = !save.snd; Snd.init(); Snd.setOn(save.snd); store(); texts(); };
 $('#pauseBtn').onclick = pause;
 $('#pResume').onclick = resume;
 $('#pQuit').onclick = () => { if (G.state !== 'pause') return; G.state = 'run'; G.revived = true; finish(false); };
 $('#rerollBtn').onclick = () => { if (G.rerolls <= 0) return; G.rerolls--; curOpts = options(); renderLevel(); Snd.gem(); };
-$('#rerollAd').onclick = () => {
-  const b = $('#rerollAd'); b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok && G.state === 'lvl') { G.adReroll = true; curOpts = options(); renderLevel(); } else if (!ok) toast(t().noad); });
-};
+$('#rerollFree').onclick = () => { if (G.state !== 'lvl' || G.freeReroll) return; G.freeReroll = true; curOpts = options(); renderLevel(); Snd.gem(); };
 $('#vAd').onclick = () => {
-  $('#vAd').disabled = true;
-  Portal.rewarded(ok => {
-    if (ok && G.state === 'revive') {
-      const P = G.P; G.revived = true; P.hp = P.max; P.inv = 2.5; G.state = 'run'; show(null); Portal.gameplayStart(); last = performance.now();
+  if (G.state !== 'revive') return;
+      const P = G.P; G.revived = true; P.hp = P.max; P.inv = 2.5; G.state = 'run'; show(null); Socle.start(); last = performance.now();
       buildGrid(); boom(P.x, P.y, 160, 200, '#3fa9ff'); for (const e of G.E) { const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy) || 1; if (d < 300) { e.kx += dx / d * 700; e.ky += dy / d * 700; } }
       G.EB = [];
-    } else { $('#vAd').disabled = false; toast(t().noad); }
-  });
 };
-$('#vNo').onclick = () => { if (!Portal.busy && G.state === 'revive') { G.state = 'run'; G.revived = true; finish(false); } };
-$('#x2Btn').onclick = () => {
-  const b = $('#x2Btn'); b.disabled = true;
-  Portal.rewarded(ok => {
-    if (ok) { save.coins += lastEarn; store(); $('#rCoins').textContent = lastEarn * 2; b.textContent = t().x2done; Snd.buy(); texts(); }
-    else { b.disabled = false; toast(t().noad); }
-  });
-};
-$('#giftBtn').onclick = function claim() {
-  const b = $('#giftBtn');
-  if (save.gift !== today()) {
-    const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🪙');
-    b.classList.remove('hide'); b.textContent = t().giftAd; b.dataset.g = g; return;
-  }
-  if (!b.dataset.g) return;
-  b.disabled = true;
-  Portal.rewarded(ok => { b.disabled = false; if (ok) { save.coins += +b.dataset.g; toast('+' + b.dataset.g + ' 🪙'); b.dataset.g = ''; store(); } else toast(t().noad); texts(); });
+$('#vNo').onclick = () => { if (G.state === 'revive') { G.state = 'run'; G.revived = true; finish(false); } };
+$('#giftBtn').onclick = () => {
+  if (save.gift === today()) return;
+  const g = giftAmt(); save.gift = today(); save.coins += g; store(); Snd.init(); Snd.buy(); texts(); toast('+' + g + ' 🪙');
 };
 
 (async () => {
-  await Portal.init(); load();
-  LANG = save.lang || (/^fr/i.test(Portal.lang()) ? 'fr' : 'en');
-  texts(); Portal.loaded(); requestAnimationFrame(loop);
+  await Socle.init(); load();
+  LANG = save.lang || (/^fr/i.test(Socle.lang()) ? 'fr' : 'en');
+  texts(); requestAnimationFrame(loop);
 })();
 
 window.__game = { G, input, get save() { return save; }, start, step, choose, options, finish, texts, stats: () => S, spawnBoss, pickup };

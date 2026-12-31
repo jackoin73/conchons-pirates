@@ -1,14 +1,10 @@
 {
   "id": "peche",
   "icon": "🎣",
-  "name": {
-    "fr": "Pêche Profonde",
-    "en": "Deep Fishing"
-  },
-  "desc": {
-    "fr": "Descends sans rien toucher, remonte en attrapant tout",
-    "en": "Dive without touching anything, catch it all going up"
-  },
+  "name": { "fr": "Pêche Profonde", "en": "Deep Fishing" },
+  "desc": { "fr": "Descends sans rien toucher, remonte en attrapant tout", "en": "Dive without touching anything, catch it all going up" },
   "genre": "pêche à améliorations : descendre sans toucher, remonter en attrapant tout",
-  "ordre": 310
+  "ordre": 310,
+  "cat": "sport",
+  "record": { "cle": "peche_save", "unite": " 🐟" }
 }

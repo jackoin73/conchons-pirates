@@ -81,7 +81,7 @@ G.update = dt => {
       it.dead = true;
       if (it.ty === 'coin') K.coin(1, PX, G.y);
       else if (it.ty === 'bean') { G.gas = Math.min(1, G.gas + 0.4); G.beans++; K.snd.pop(); K.pop('+GAZ', PX, G.y - 40, '#9be15d', 22); }
-      else if (it.ty === 'chili') { G.turbo = 3.5; K.snd.boom(); K.banner(K.lang === 'fr' ? '🌶️ TURBO PROUT !' : '🌶️ TURBO FART!', K.lang === 'fr' ? 'Invincible !' : 'Invincible!'); Portal.happy(); }
+      else if (it.ty === 'chili') { G.turbo = 3.5; K.snd.boom(); K.banner(K.lang === 'fr' ? '🌶️ TURBO PROUT !' : '🌶️ TURBO FART!', K.lang === 'fr' ? 'Invincible !' : 'Invincible!'); }
     }
   }
   const gone = K.vis.x0 - 120; G.obs = G.obs.filter(o => sx(o.x) > gone); G.items = G.items.filter(i => sx(i.x) > gone && !i.dead); G.birds = G.birds.filter(b => sx(b.x) > gone);

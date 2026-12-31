@@ -70,8 +70,8 @@ const EN = {
   'Grappin magnétique': 'Magnetic Grapple', 'Attire les objets flottants de loin': 'Pulls floating loot from afar',
   // --- Fin de partie, pubs ---
   'points': 'points', 'vague': 'wave', 'navires coulés': 'ships sunk', 'doublons': 'doubloons', '🏆 NOUVEAU RECORD !': '🏆 NEW RECORD!',
-  'Pas de pub disponible': 'No ad available', 'Réessaie un peu plus tard': 'Try again a bit later', 'Pas assez de doublons': 'Not enough doubloons',
-  'Butin doublé !': 'Loot doubled!', 'Coffre doublé !': 'Chest doubled!', 'continuer la partie': 'keep playing',
+  'Pas assez de doublons': 'Not enough doubloons',
+  '🏠 Tous les jeux': '🏠 All games', '⚓ Menu': '⚓ Menu',
   // --- Boutique ---
   'Le navire de base. Il pue le lard.': 'The starter ship. Smells like bacon.', 'La Boucherie': 'The Butcher Shop', 'Voiles tachées de sang, coque rouge sombre.': 'Blood-stained sails, dark red hull.',
   'Corsaire Royal': 'Royal Privateer', 'Bleu marine et voiles rayées.': 'Navy blue with striped sails.', 'Le Lingot': 'The Gold Bar', 'Coque plaquée or. Ça brille, ça coule pareil.': 'Gold-plated hull. Shiny, still sinks.',
@@ -158,8 +158,7 @@ const EN_RX = [
   [/^(.+) \((\d+)\/(\d+)\)$/, (m, a, b, c) => `${T(a)} (${b}/${c})`],
   [/^Succès : (.+)$/, (m, a) => 'Achievement: ' + T(a)], [/^Coffre du jour \(série (\d+) j\)$/, 'Daily chest (streak: $1 days)'],
   [/^🎁 Coffre du jour ouvert \(série (\d+) j\)\. Reviens demain !$/, '🎁 Chest opened (streak: $1 days). Come back tomorrow!'],
-  [/^📺 Regarder une pub : doubler le coffre $/, '📺 Watch an ad: double the chest '], [/^📺 Pub : $/, '📺 Ad: '],
-  [/^doubler le butin \(\+(.+) 🪙\)$/, 'double the loot (+$1 🪙)'], [/^🪙 Continuer pour $/, '🪙 Continue for '],
+  [/^🪙 Continuer pour $/, '🪙 Continue for '],
   [/^Couler (\d+) navires$/, 'Sink $1 ships'], [/^Vaincre (\d+) boss$/, 'Defeat $1 bosses'], [/^Remonter (\d+) trésors$/, 'Haul up $1 treasures'],
   [/^Boire (\d+) rhums$/, 'Drink $1 rums'], [/^Fumer (\d+) joints$/, 'Smoke $1 joints'], [/^Faire un combo x(\d+)$/, 'Get a x$1 combo'],
   [/^Atteindre la vague (\d+)$/, 'Reach wave $1'], [/^Faire dévorer (\d+) pirates$/, 'Feed $1 pirates to the sharks'], [/^Éperonner (\d+) navires$/, 'Ram $1 ships'],
@@ -170,36 +169,8 @@ const EN_RX = [
   [/^(.+) 🪙 JACKPOT$/, '$1 🪙 JACKPOT'], [/^(\d+) \/ (\d+)$/, '$1 / $2'],
 ];
 
-// Portails à pub (PEGI 12) : boire de l'alcool relève plutôt du PEGI 16, donc le rhum y devient une potion qui donne le tournis.
-// Les règles s'appliquent au texte final, en français et en anglais. Notre site et itch.io gardent le rhum.
-const SOFT = ['crazygames', 'poki', 'gd'].includes(window.CP_PLATFORM);
-const SOFT_RX = [
-  [/🍾/gu, '🧪'], [/🍺/gu, '🌀'], [/🥴/gu, '😵'],
-  [/Rhums bus/g, 'Potions bues'], [/Rhum\b/g, 'Potion'], [/RHUM\b/g, 'POTION'], [/Cave à rhum/g, 'Cave à potions'], [/rhums\b/g, 'potions'], [/rhum\b/g, 'potion'],
-  [/Mode bourré permanent/g, 'Tournis permanent'], [/l'ivresse monte/g, 'le tournis monte'], [/Ivresse/g, 'Tournis'],
-  [/est un peu pompette/g, 'a un peu le tournis'], [/Capitaine Pompette/g, 'Capitaine Tournis'], [/complètement bourré/g, 'en plein tournis'],
-  [/Alcoolique anonyme/g, 'Amateur de potions'], [/Foie de pirate/g, 'Estomac de pirate'], [/À LA VÔTRE !/g, 'ÇA PÉTILLE !'], [/CUL SEC !/g, 'ÇA PIQUE !'],
-  [/HIPS !|\*hic\*|HIC !/g, LANG === 'fr' ? 'OUH LÀ !' : 'WHOA!'], [/Mer de Sang/g, 'Mer Rouge'], [/tachées de sang/g, 'tachées de rouge'],
-  [/Rums drunk/g, 'Potions'], [/Always drunk/g, 'Always dizzy'], [/get drunk/g, 'get dizzy'], [/completely drunk/g, 'completely dizzy'], [/\bDrunk\b/g, 'Dizzy'],
-  [/\bRum\b/g, 'Potion'], [/\bRUM\b/g, 'POTION'], [/\brums\b/g, 'potions'], [/\brum\b/g, 'potion'], [/\btipsy\b/g, 'dizzy'], [/\bTipsy\b/g, 'Dizzy'],
-  [/, weed,/g, ','], [/, herbe,/g, ','],
-  [/Pirate's Liver/g, "Pirate's Stomach"], [/CHEERS!/g, 'FIZZY!'], [/BOTTOMS UP!/g, 'SPICY!'], [/HIC HIC!|HIC!/g, 'WHOA!'], [/Sea of Blood/g, 'Red Sea'], [/[Bb]lood-stained/g, 'Red-stained'],
-];
-const _softCache = new Map();
-function T(s) {
-  const t = translate(s);
-  if (!SOFT || typeof t !== 'string' || !t) return t;
-  let o = _softCache.get(t);
-  if (o === undefined) {
-    o = t; for (const [rx, rep] of SOFT_RX) o = o.replace(rx, rep);
-    if (_softCache.size > 3000) _softCache.clear();
-    _softCache.set(t, o);
-  }
-  return o;
-}
-
 const _tCache = new Map();
-function translate(s) {
+function T(s) {
   if (LANG === 'fr' || typeof s !== 'string' || !s) return s;
   const hit = EN[s]; if (hit !== undefined) return hit;
   if (!/[A-Za-zÀ-ÿ]{2}/.test(s)) return s;
@@ -216,7 +187,7 @@ function translate(s) {
 // Traduction automatique de tout ce qui s'affiche
 (function installI18n() {
   document.documentElement.lang = LANG;
-  if (LANG === 'fr' && !SOFT) return;
+  if (LANG === 'fr') return;
   const ATTRS = ['placeholder', 'aria-label', 'title'];
   const fixNode = n => {
     if (n.nodeType === 3) { const v = n.data, t = T(v); if (t !== v) n.data = t; return; }

@@ -129,7 +129,6 @@ function clearStage(A) {
   const s = G.stage, bonus = Math.round((G.boss ? 25 : 5 + s) * (1 + A.lv('gold') * 0.2));
   A.run.coins += bonus; A.run.score += G.boss ? 20 : 5;
   G.clearT = 1.1; A.Snd.boom(); A.Snd.win(); A.FX.shake = 14;
-  if (G.boss) Portal.happy();
   A.banner(A.t().clear, '+' + bonus + ' 🪙');
   G.debris = [];
   for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; G.debris.push({ x: cx, y: cy, vx: Math.cos(a) * rnd(200, 420), vy: Math.sin(a) * rnd(200, 420) - 300, r: a, vr: rnd(-6, 6), a0: a }); }

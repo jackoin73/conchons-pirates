@@ -68,7 +68,7 @@ function sink(c, bounce) {
   const pts = 100 * G.combo * (bounce ? 2 : 1); A.R.score += pts; A.R.coins += 1 + (bounce ? 1 : 0);
   A.Snd.glug(); A.Snd.coin(); const p = proj(cupX(c), 0.12, c.z); A.fx(p.x, p.y, 18, '#ffb82a', 240, 0.7, 4);
   A.banner(bounce ? T.bounce : G.combo > 1 ? T.combo(G.combo) : T.hit, '+' + pts);
-  if (G.cups.every(q => q.dead)) { A.R.score += 500 * G.rack + G.balls * 80; A.Snd.fanfare(); Portal.happy(); setTimeout(() => { if (A.state === 'run') { A.banner(A.T().clear); newRack(); } }, 900); }
+  if (G.cups.every(q => q.dead)) { A.R.score += 500 * G.rack + G.balls * 80; A.Snd.fanfare(); setTimeout(() => { if (A.state === 'run') { A.banner(A.T().clear); newRack(); } }, 900); }
 }
 function step(dt) {
   const T = A.T();

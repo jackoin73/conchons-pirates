@@ -80,7 +80,7 @@ function endThrow() {
   const n = G.pins.filter(p => p.down).length, strike = n === 10;
   let pts = n * 10 * (1 + Math.floor(G.frame / 4)); if (strike) { pts *= 2; G.strikes++; }
   K.add(pts); G.hist.push(strike ? 'X' : n);
-  if (strike) { K.banner('STRIKE !', K.lang === 'fr' ? 'Bêêêêê !' : 'Baaaaa!'); K.snd.win(); K.coin(3); Portal.happy(); K.fx(200, 120, 40, ['#fff', '#ffcf3f', '#ff6aa8'], 380, 1, 6); }
+  if (strike) { K.banner('STRIKE !', K.lang === 'fr' ? 'Bêêêêê !' : 'Baaaaa!'); K.snd.win(); K.coin(3); K.fx(200, 120, 40, ['#fff', '#ffcf3f', '#ff6aa8'], 380, 1, 6); }
   else if (n >= 7) { K.banner(n + (K.lang === 'fr' ? ' quilles !' : ' pins!')); K.coin(1); }
   else if (n === 0) K.banner(K.lang === 'fr' ? 'Mouton perdu…' : 'Lost sheep…');
   else K.pop(n + (K.lang === 'fr' ? ' quilles' : ' pins'), 200, 260, '#fff', 30);

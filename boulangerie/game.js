@@ -51,7 +51,7 @@ function slice(it, ax, ay, bx, by) {
   K.fx(it.x, it.y, 10, ['#f4d8a8', '#c8862a', '#fff'], 220, 0.6, 4);
   G.splats.push({ x: it.x, y: it.y, life: 2 });
   if (Math.random() < 0.12) K.coin(1, it.x, it.y);
-  if (it.gold) { G.frenzy = 5; K.banner(K.lang === 'fr' ? 'FRÉNÉSIE DU BOULANGER !' : 'BAKER FRENZY!'); Portal.happy(); K.snd.win(); }
+  if (it.gold) { G.frenzy = 5; K.banner(K.lang === 'fr' ? 'FRÉNÉSIE DU BOULANGER !' : 'BAKER FRENZY!'); K.snd.win(); }
 }
 G.down = (x, y) => { G.trail = [{ x, y, t: K.time }]; };
 G.move = (x, y) => {

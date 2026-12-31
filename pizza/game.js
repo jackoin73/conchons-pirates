@@ -69,7 +69,7 @@ G.update = dt => {
           K.add(pts, w.x, w.y - 40); K.snd.win(); w.who = null; w.happy = 0.8; K.fx(w.x, w.y, 14, sk().top, 200, 0.6, 5);
           if (fast > 0.6) K.coin(2, w.x, w.y); else K.coin(1);
           if (G.combo >= 3) K.pop('x' + Math.min(5, G.combo), w.x + 30, w.y - 60, '#ffcf3f', 24);
-          if (G.combo === 10) { K.banner(K.lang === 'fr' ? 'LIVREUR DE LÉGENDE !' : 'LEGENDARY COURIER!'); Portal.happy(); }
+          if (G.combo === 10) { K.banner(K.lang === 'fr' ? 'LIVREUR DE LÉGENDE !' : 'LEGENDARY COURIER!'); }
         }
         break;
       }

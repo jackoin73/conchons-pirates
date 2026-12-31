@@ -126,7 +126,7 @@ function update(A, dt) {
 function win(A) {
   G.phase = 'win'; G.won++; A.run.score = G.won;
   const c = Math.round((G.n + 10 + G.level * 5) * (1 + A.lv('gold') * 0.2)); A.run.coins += c;
-  A.banner(A.t().win, '+' + c + ' 🪙'); A.Snd.win(); Portal.happy();
+  A.banner(A.t().win, '+' + c + ' 🪙'); A.Snd.win();
   const p = proj(0, 3, G.boss.z); A.FX.emo(p.x, p.y, '🥩', 10, 400, 1.2, 26); A.FX.emo(p.x, p.y, '🎉', 6, 300, 1.2, 26);
   A.after(() => { if (A.state === 'play' && G) { G.level++; startLevel(A, 3 + A.lv('start') * 3); } }, 1800);
 }

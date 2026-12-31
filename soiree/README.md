@@ -11,32 +11,5 @@ Il est 4 h du matin et le cochon a trop bu. Il rentre chez lui à pied sur un tr
 - Le trottoir rétrécit et le cochon accélère avec la distance.
 
 **Améliorations** (pièces) : Foie en acier (+1 cœur), Jambes de marin (tangue moins), Aimant, Kebab du coin (plus de kebabs).
-**Pubs** (via `portal.js`) : continuer avec un cœur, doubler les pièces, doubler le cadeau du jour, pub entre deux parties toutes les 3 parties. Sans portail (GitHub Pages, itch.io) : fausse pub de démo de 2 s.
 
 Contrôles : maintenir gauche / droite ; clavier ← → (ou Q/A et D).
-
-## Portails
-
-Thème alcool, pensé pour un public adulte (mention « Jeu humoristique pour adultes. L'abus d'alcool est dangereux pour la santé. » dans le menu).
-
-| Portail | Avis |
-|---|---|
-| GitHub Pages | ✅ en ligne dès la fusion |
-| itch.io | ✅ accepte ce thème ; cocher la case de contenu adulte / « alcohol » dans les questions de contenu du jeu |
-| Newgrounds | ✅ accepte les jeux pour adultes (choisir la classification « Teen » ou « Mature ») |
-| CrazyGames | ⚠️ risqué : public large, les références appuyées à l'alcool sont souvent refusées. À tenter seulement en dernier |
-| Poki | ❌ portail familial, à ne pas soumettre |
-
-Ces avis viennent des règles générales de ces portails (pas d'une vérification au cas par cas) : relire leurs conditions au moment de soumettre.
-
-## Fichiers
-
-| Fichier | Rôle |
-|---|---|
-| `index.html` | page du jeu ; `<!--SDK-->` est remplacé par le SDK du portail au build |
-| `game.js` | le jeu (équilibre, trottoir, obstacles, rendu) |
-| `arcade.js` / `arcade.css` | moteur commun des jeux « soirée » : menus, boutique, résultat, pubs, son, sauvegarde, FR/EN. Même fichier dans chaque jeu de la série : le recopier si on le modifie |
-| `style.css` | style commun des écrans (même fichier que Cochon Canon et Rhum Runner) |
-| `portal.js` | pubs et SDK CrazyGames v3 / Poki v2 |
-| `games.js` | menu « Autres jeux de cochons ». **Ne pas modifier ici** : copie de `../commun/games.js` |
-| `tools/build.sh` | zips itch.io, CrazyGames et Poki : `sh tools/build.sh <dossier>` |

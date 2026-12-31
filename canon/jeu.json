@@ -1,14 +1,10 @@
 {
   "id": "canon",
   "icon": "💥",
-  "name": {
-    "fr": "Cochon Canon",
-    "en": "Pig Cannon"
-  },
-  "desc": {
-    "fr": "Tire le cochon le plus loin possible",
-    "en": "Launch the pig as far as you can"
-  },
+  "name": { "fr": "Cochon Canon", "en": "Pig Cannon" },
+  "desc": { "fr": "Tire le cochon le plus loin possible", "en": "Launch the pig as far as you can" },
   "genre": "lancer de cochon au canon et améliorations",
-  "ordre": 20
+  "ordre": 20,
+  "cat": "adresse",
+  "record": { "cle": "cc_save", "unite": " m" }
 }

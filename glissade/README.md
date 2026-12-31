@@ -12,15 +12,3 @@ Glisser le doigt (ou flèches / ZQSD / WASD). 💡 ou H : indice (montre le bon 
 ## Progression
 - Améliorations : Gros chrono (+6 s au départ), Sablier (+0,75 s par niveau), Flair de truffe (un indice de plus), Tirelire (+20 % de pièces).
 - Costumes : casquette, cow-cochon, gentleman, cochon yéti, roi de la patinoire.
-
-## Monétisation (via le moteur commun)
-- Pubs récompensées : +20 s quand le chrono tombe à zéro (une fois par partie), doubler les pièces à la fin.
-- Pub entre deux parties toutes les 3 parties. Cadeau du jour.
-
-## Fiche portails
-**Description (EN)** : Slide the pig across the ice and land it in the mud! It only stops when it hits a rock, so every move counts. Solve as many puzzles as you can before the clock runs out, chase perfect solutions, dodge the ice holes and unlock silly hats.
-**Contrôles** : swipe / arrow keys.
-**Catégorie** : Puzzle / Casual. Tout public.
-
-## Zips
-`sh tools/build.sh [sortie]` fait les zips CrazyGames, Poki, GameDistribution et itch.io.

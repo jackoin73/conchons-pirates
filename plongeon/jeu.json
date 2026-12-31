@@ -1,14 +1,10 @@
 {
   "id": "plongeon",
   "icon": "🤿",
-  "name": {
-    "fr": "Plongeon Cochon",
-    "en": "Pig Dive"
-  },
-  "desc": {
-    "fr": "Saltos du grand plongeoir, sans faire de plat",
-    "en": "High-dive flips without a belly flop"
-  },
+  "name": { "fr": "Plongeon Cochon", "en": "Pig Dive" },
+  "desc": { "fr": "Saltos du grand plongeoir, sans faire de plat", "en": "High-dive flips without a belly flop" },
   "genre": "sport et réflexes en un doigt : saltos du grand plongeoir sans faire de plat",
-  "ordre": 160
+  "ordre": 160,
+  "cat": "sport",
+  "record": { "cle": "plongeon_save", "unite": "" }
 }
