@@ -1,0 +1,16 @@
+{
+  "id": "duo-gloutons",
+  "icon": "👅",
+  "name": {
+    "fr": "Langues Gloutonnes",
+    "en": "Greedy Tongues"
+  },
+  "desc": {
+    "fr": "Attrape les friandises avec ta langue, pas les piments",
+    "en": "Snatch treats with your tongue, not the peppers"
+  },
+  "genre": "à deux sur le même téléphone : adresse et visée, façon hippos gloutons",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 650
+}

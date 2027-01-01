@@ -1,0 +1,16 @@
+{
+  "id": "duo-trappe",
+  "icon": "🕳️",
+  "name": {
+    "fr": "Passe-Trappe",
+    "en": "Sling Pigs"
+  },
+  "desc": {
+    "fr": "Vide ton camp par le petit trou du milieu",
+    "en": "Empty your side through the tiny middle gap"
+  },
+  "genre": "à deux sur le même téléphone : jeu en bois du passe-trappe, en temps réel",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 630
+}

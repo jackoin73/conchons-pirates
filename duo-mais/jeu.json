@@ -1,0 +1,16 @@
+{
+  "id": "duo-mais",
+  "icon": "🌽",
+  "name": {
+    "fr": "Labyrinthe de Maïs",
+    "en": "Corn Maze"
+  },
+  "desc": {
+    "fr": "Même labyrinthe pour tous les deux, premier au centre",
+    "en": "Same maze for both, first to the centre"
+  },
+  "genre": "à deux sur le même téléphone : course dans un labyrinthe tiré au hasard",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 670
+}

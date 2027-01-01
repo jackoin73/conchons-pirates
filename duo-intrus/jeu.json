@@ -1,0 +1,16 @@
+{
+  "id": "duo-intrus",
+  "icon": "🔍",
+  "name": {
+    "fr": "Trouve l’Intrus",
+    "en": "Odd One Out"
+  },
+  "desc": {
+    "fr": "Repère le dessin différent avant l’autre",
+    "en": "Spot the odd picture before your rival"
+  },
+  "genre": "à deux sur le même téléphone : observation, grille qui grandit",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 665
+}

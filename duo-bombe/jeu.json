@@ -1,0 +1,16 @@
+{
+  "id": "duo-bombe",
+  "icon": "💣",
+  "name": {
+    "fr": "Patate Chaude",
+    "en": "Hot Potato"
+  },
+  "desc": {
+    "fr": "Renvoie la bombe avant qu’elle explose chez toi",
+    "en": "Fling the bomb away before it blows on your side"
+  },
+  "genre": "à deux sur le même téléphone : lancer de bombe au doigt, mèche surprise",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 625
+}

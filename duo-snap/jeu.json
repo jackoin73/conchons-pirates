@@ -1,0 +1,16 @@
+{
+  "id": "duo-snap",
+  "icon": "🃏",
+  "name": {
+    "fr": "Cartes Jumelles",
+    "en": "Twin Cards"
+  },
+  "desc": {
+    "fr": "Tape le premier quand les cartes sont pareilles",
+    "en": "Tap first when the cards match"
+  },
+  "genre": "à deux sur le même téléphone : observation et réflexes, façon bataille corse",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 655
+}

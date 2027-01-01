@@ -1,0 +1,16 @@
+{
+  "id": "duo-reversi",
+  "icon": "🔄",
+  "name": {
+    "fr": "Cochons Retournés",
+    "en": "Flipped Pigs"
+  },
+  "desc": {
+    "fr": "Encadre les cochons de l’autre pour les retourner",
+    "en": "Trap your rival’s pigs to flip them"
+  },
+  "genre": "à deux sur le même téléphone : reversi rapide sur 6 cases par 6",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 690
+}

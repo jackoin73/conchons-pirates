@@ -1,0 +1,16 @@
+{
+  "id": "duo-boue",
+  "icon": "🐾",
+  "name": {
+    "fr": "Traces de Boue",
+    "en": "Mud Trails"
+  },
+  "desc": {
+    "fr": "Enferme l’autre dans tes traces de boue",
+    "en": "Trap your rival inside your muddy trails"
+  },
+  "genre": "à deux sur le même téléphone : serpents façon Tron, éponge qui efface tout",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 620
+}

@@ -1,0 +1,16 @@
+{
+  "id": "duo-sumo",
+  "icon": "🥋",
+  "name": {
+    "fr": "Sumo à Deux",
+    "en": "Sumo for Two"
+  },
+  "desc": {
+    "fr": "Charge et pousse l’autre cochon à l’eau",
+    "en": "Charge and shove the other pig into the water"
+  },
+  "genre": "à deux sur le même téléphone : sumo en vue de dessus, plateforme qui rétrécit",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 615
+}

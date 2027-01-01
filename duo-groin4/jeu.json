@@ -1,0 +1,16 @@
+{
+  "id": "duo-groin4",
+  "icon": "🟡",
+  "name": {
+    "fr": "Groin 4",
+    "en": "Snout Four"
+  },
+  "desc": {
+    "fr": "Aligne 4 cochons dans un puissance 4 couché",
+    "en": "Line up 4 pigs in a sideways connect four"
+  },
+  "genre": "à deux sur le même téléphone : puissance 4 lisible des deux côtés",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 675
+}

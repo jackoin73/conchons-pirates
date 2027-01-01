@@ -1,0 +1,16 @@
+{
+  "id": "duo-enclos",
+  "icon": "🚧",
+  "name": {
+    "fr": "Les Enclos",
+    "en": "Pig Pens"
+  },
+  "desc": {
+    "fr": "Ferme les enclos et capture les cochons",
+    "en": "Close the pens and capture the pigs"
+  },
+  "genre": "à deux sur le même téléphone : points et carrés, cochons dorés qui comptent double",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 685
+}

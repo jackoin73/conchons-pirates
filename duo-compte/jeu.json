@@ -1,0 +1,16 @@
+{
+  "id": "duo-compte",
+  "icon": "🔢",
+  "name": {
+    "fr": "Compte les Cochons",
+    "en": "Count the Pigs"
+  },
+  "desc": {
+    "fr": "Compte les animaux qui courent, réponds en premier",
+    "en": "Count the running animals and answer first"
+  },
+  "genre": "à deux sur le même téléphone : observation et calcul rapide",
+  "cat": "deux",
+  "joueurs": 2,
+  "ordre": 660
+}
