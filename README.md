@@ -7,7 +7,7 @@ Des petits jeux web rigolos, pour téléphone et ordinateur, à jouer entre copa
 Le menu permet de choisir un jeu, d'en chercher un, d'en tirer un au hasard, et montre les derniers jeux joués et les records. Chaque jeu a un bouton « 🏠 Tous les jeux » pour y revenir. Aucune pub, aucun compte : records et réglages restent sur l'appareil du joueur.
 
 <!-- JEUX:DEBUT (tableau généré par outils/genere.js à partir des <dossier>/jeu.json : ne pas modifier à la main) -->
-55 jeux.
+75 jeux.
 
 | Jeu | Dossier | Lien | Genre |
 |---|---|---|---|
@@ -54,6 +54,26 @@ Le menu permet de choisir un jeu, d'en chercher un, d'en tirer un au hasard, et 
 | 🐑 **Mouton Bowling** (Sheep Bowling) | [`mouton/`](mouton/) | [Jouer](https://jackoin73.github.io/conchons-pirates/mouton/) | jeu loufoque : bowling avec un mouton, 10 lancers, obstacles absurdes |
 | 🥖 **Boulangerie Ninja** (Bakery Ninja) | [`boulangerie/`](boulangerie/) | [Jouer](https://jackoin73.github.io/conchons-pirates/boulangerie/) | jeu loufoque : trancher au doigt les viennoiseries lancées en l'air |
 | 🎂 **Pas Touche au Gâteau** (Hands Off the Cake) | [`gateau/`](gateau/) | [Jouer](https://jackoin73.github.io/conchons-pirates/gateau/) | jeu loufoque de réflexes : taper les mains voleuses de gâteau (façon tape-taupe) |
+| 🏒 **Hockey Groin** (Snout Hockey) | [`duo-hockey/`](duo-hockey/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-hockey/) | à deux sur le même téléphone : air hockey, 2e palet si la manche dure |
+| 🏴‍☠️ **Duel de Pirates** (Pirate Duel) | [`duo-pirates/`](duo-pirates/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-pirates/) | à deux sur le même téléphone : duel de tir, tonneaux de rhum, triple tir, réparations |
+| 🚜 **Tracteurs de Combat** (Battle Tractors) | [`duo-tanks/`](duo-tanks/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-tanks/) | à deux sur le même téléphone : duel de chars à un doigt, tirs qui ricochent |
+| 🥋 **Sumo à Deux** (Sumo for Two) | [`duo-sumo/`](duo-sumo/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-sumo/) | à deux sur le même téléphone : sumo en vue de dessus, plateforme qui rétrécit |
+| 🐾 **Traces de Boue** (Mud Trails) | [`duo-boue/`](duo-boue/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-boue/) | à deux sur le même téléphone : serpents façon Tron, éponge qui efface tout |
+| 💣 **Patate Chaude** (Hot Potato) | [`duo-bombe/`](duo-bombe/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-bombe/) | à deux sur le même téléphone : lancer de bombe au doigt, mèche surprise |
+| 🕳️ **Passe-Trappe** (Sling Pigs) | [`duo-trappe/`](duo-trappe/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-trappe/) | à deux sur le même téléphone : jeu en bois du passe-trappe, en temps réel |
+| 🪢 **Tir à la Corde** (Tug of Pig) | [`duo-corde/`](duo-corde/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-corde/) | à deux sur le même téléphone : tapotage et un, deux, trois, soleil |
+| 🤠 **Cochons du Far West** (Wild West Pigs) | [`duo-western/`](duo-western/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-western/) | à deux sur le même téléphone : duel de réflexes avec des leurres |
+| 🎨 **Guerre de Peinture** (Paint War) | [`duo-peinture/`](duo-peinture/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-peinture/) | à deux sur le même téléphone : tapotage de cases, bombes de peinture |
+| 👅 **Langues Gloutonnes** (Greedy Tongues) | [`duo-gloutons/`](duo-gloutons/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-gloutons/) | à deux sur le même téléphone : adresse et visée, façon hippos gloutons |
+| 🃏 **Cartes Jumelles** (Twin Cards) | [`duo-snap/`](duo-snap/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-snap/) | à deux sur le même téléphone : observation et réflexes, façon bataille corse |
+| 🔢 **Compte les Cochons** (Count the Pigs) | [`duo-compte/`](duo-compte/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-compte/) | à deux sur le même téléphone : observation et calcul rapide |
+| 🔍 **Trouve l’Intrus** (Odd One Out) | [`duo-intrus/`](duo-intrus/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-intrus/) | à deux sur le même téléphone : observation, grille qui grandit |
+| 🌽 **Labyrinthe de Maïs** (Corn Maze) | [`duo-mais/`](duo-mais/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-mais/) | à deux sur le même téléphone : course dans un labyrinthe tiré au hasard |
+| 🟡 **Groin 4** (Snout Four) | [`duo-groin4/`](duo-groin4/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-groin4/) | à deux sur le même téléphone : puissance 4 lisible des deux côtés |
+| ❌ **Morpion Fuyard** (Runaway Tic-Tac-Toe) | [`duo-morpion/`](duo-morpion/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-morpion/) | à deux sur le même téléphone : morpion à 3 pions, jamais de match nul |
+| 🚧 **Les Enclos** (Pig Pens) | [`duo-enclos/`](duo-enclos/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-enclos/) | à deux sur le même téléphone : points et carrés, cochons dorés qui comptent double |
+| 🔄 **Cochons Retournés** (Flipped Pigs) | [`duo-reversi/`](duo-reversi/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-reversi/) | à deux sur le même téléphone : reversi rapide sur 6 cases par 6 |
+| 🐖 **Pétanque au Cochonnet** (Piglet Pétanque) | [`duo-petanque/`](duo-petanque/) | [Jouer](https://jackoin73.github.io/conchons-pirates/duo-petanque/) | à deux sur le même téléphone : pétanque à la fronde, 3 boules chacun |
 | 🍻 **Apéro Cochon** (Pig Party) | [`apero/`](apero/) | [Jouer](https://jackoin73.github.io/conchons-pirates/apero/) | jeu d'apéro à plusieurs sur un seul téléphone : cartes, bombe, duel de réflexes, mode sans alcool |
 | 🫧 **Bulles à Cochons** (Piggy Bubbles) | [`bulles/`](bulles/) | [Jouer](https://jackoin73.github.io/conchons-pirates/bulles/) | tir de bulles : viser, grouper 3 couleurs, faire tomber les grappes |
 | 🍺 **Concours de Descente** (Chug Contest) | [`descente/`](descente/) | [Jouer](https://jackoin73.github.io/conchons-pirates/descente/) | tapotage en rythme : tournoi de descente de chope contre 8 adversaires |
